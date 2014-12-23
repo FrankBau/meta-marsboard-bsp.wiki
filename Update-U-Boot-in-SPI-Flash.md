@@ -1,10 +1,13 @@
 # Update U-Boot in SPI Flash
 
+The stock U-Boot is too old to be used with a newer Linux kernel like 3.10.17 which uses a [[Device Tree Blob]]. Therefore, U-Boot needs to be updated. 
+Note: **this probably voids your warranty**, so be careful. You might want to save the original U-Boot first (extract it form SPI flash and save it on a microSD card)
+
 Note: Only a known-good (tested!) U-boot should be put in SPI flash because otherwise, the board might not boot at all.  
 
 Prerequisites: 
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
-* A u-boot.imx file which can be build by bitbake virtule/bootloader , see [[building U-Boot]]
+* A u-boot.imx file, see [[Building U-Boot]]
 
 ## on the build host
 
@@ -29,7 +32,7 @@ Prerequisites:
     OPTIONS: I18n 
     Compiled on Jan  1 2014, 17:13:19.
     Port /dev/ttyUSB1, 11:29:17
-    Press CTRL-A Z for help on special keys
+    Press CTRL-A Z for help on special keysflashed 
     ==> 
 
 ### in the terminal, check u-boot version and find the u-boot.imx file on sd-card:
