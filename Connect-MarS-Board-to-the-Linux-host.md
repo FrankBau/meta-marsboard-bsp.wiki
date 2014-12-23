@@ -16,4 +16,6 @@ Save sertup as default
 
 Exit minicom by pressing Ctrl+A X
 
-After pressing the reset button on the MarS Board, the U-Boot bootlaoder should show-up. Yo umay interrupt the boot process now by presing any key on the Linux host.
+After pressing the reset button on the MarS Board, the U-Boot bootlaoder should show-up. You may interrupt the boot process now by presing any key on the Linux host. 
+
+Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port.
