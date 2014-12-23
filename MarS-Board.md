@@ -1,6 +1,6 @@
 # MarS Board
 
-a not so expensive little board with Freescale iMX6 ARM Cortex A9 dual-core CPU, lots of interfaces and two extension headers
+an unexpensive little board with Freescale iMX6 ARM Cortex A9 dual-core CPU, lots of interfaces (USB-OTG, Network, UART, microSD, HDMI, LVDS,...) and two 40-pin extension headers running Linux, especially [[Yocto]]
 
 * Product Homepage: http://www.embest-tech.com/shop/star/marsboard.html
 * Community: http://www.embest-tech.com/community/index.php?board=16.0
