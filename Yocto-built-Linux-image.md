@@ -16,7 +16,7 @@ Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-ma
 
 Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzy
 
-Read and follow the README from the repo website on how to set up repo tool.
+Read and follow the README from the repo websichangedte on how to set up repo tool.
 
 Now, get the "meta" sources:
 
@@ -58,3 +58,5 @@ Go, have a coffee or two and "after a while" the image is built. Read about [[Pr
 Later, switch to a more involved image which is included in the meta-fsl-demos or meta-marsboard-bsp layer like
 
     $ bitbake image-multimedia-full
+
+and [[Configure the Image]] to your needs.
