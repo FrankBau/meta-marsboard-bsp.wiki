@@ -23,3 +23,5 @@ For repeated use (when build is already present), simply enter:
     $ source setup-environment build
 
 Do not forget the `source` because you want to change the environment of the _current_ shell.
+
+The MACHINE name can also be set by editing the file local.conf in the build/conf folder.
