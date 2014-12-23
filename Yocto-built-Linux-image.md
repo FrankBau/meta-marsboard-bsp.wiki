@@ -20,7 +20,7 @@ Read and follow the README from the repo website on how to set up repo tool.
 
 Now, get the "meta" sources:
 
-    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b daisy
+    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b dizzy
     repo sync 
 
 You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work!
