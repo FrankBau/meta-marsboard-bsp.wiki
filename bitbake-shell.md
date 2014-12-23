@@ -5,13 +5,13 @@ In a terminal window, go to the top-level folder of the installed Yocto build en
 The `ls` command shows a folder structure like:
 
     .
-    ├── build                  <---- all bitbake artefacts (including images, extracted package sources,...)
+    ├── build                  <---- config files, bitbake artefacts (including images, extracted package sources,...)
     ├── downloads              <---- download cache for packages source archives
     ├── README
     ├── setup-environment
     └── sources                <---- all bitbake layers (meta-*) and recipes (.bb)
 
-For the first time enter:
+For the first time (when there is no build folder) enter:
 
     $ export MACHINE=marsboard
     $ source setup-environment build
