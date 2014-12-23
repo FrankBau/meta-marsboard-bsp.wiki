@@ -20,8 +20,8 @@ When U-Boot starts, quickly press any key in the Linux host console. This will p
     mmcinfo
     fatload mmc 0:1 0x10800000 uImage 
     fatload mmc 0:1 0x12000000 imx6q-marsboard.dtb 
-    setenv bootargs console=ttymxc1,115200 vmalloc=400M consoleblank=0 rootwait root=/dev/mmcblk0p2 video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24 fbmem=10M 
-    bootm 0x10800000 – 0x12000000
+    setenv bootargs console=ttymxc1,115200 consoleblank=0 rootwait root=/dev/mmcblk0p2 video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24 fbmem=32M 
+    bootm 0x10800000 - 0x12000000
 
 Now, the kernel will start:
 
