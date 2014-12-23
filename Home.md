@@ -1,2 +1,2 @@
-[Update U-Boot in SPI Flash]
+[[Update U-Boot in SPI Flash]]
  
