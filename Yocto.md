@@ -1,0 +1,1 @@
+see http://www.yoctoproject.org
