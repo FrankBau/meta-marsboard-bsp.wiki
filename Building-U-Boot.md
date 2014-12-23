@@ -2,9 +2,7 @@ You can build U-Boot in serveral ways.
 
 ## From the Yocto build shell
 
-Open a Yocto build shell as described here: 
-
-In the terminal window, enter:
+Open a [[bitbake shell]] and enter:
 
     bitbake virtual/bootloader 
 
