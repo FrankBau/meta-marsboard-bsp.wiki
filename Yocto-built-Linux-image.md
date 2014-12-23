@@ -25,28 +25,13 @@ Now, get the "meta" sources:
 
 You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work!
 
-## Open bitbake shell
+## Open [[bitbake shell]]
 
-Yocto uses the OpenEmbedded **bitbake** mechanism to build things (images, packages, ...).
-
-In a terminal window, go to the top-level folder (like /home/<username>/fsl-community-bsp-platform).
-
-For the first time enter:
-
-    $ export MACHINE=marsboard
-    $ source setup-environment build
-
-this will ask you to accept a Freescale EULA and create the build subfolder where all build results are written to.
-
-For repeated use (when build is already present), simply enter:
-
-    $ source setup-environment build
-
-## Adding the MarS Board layer
+## Add the MarS Board layer
 
 The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install the MarS Board layer from https://github.com/FrankBau/meta-marsboard-bsp :
 
-Open a bitbake shell (which puts you in the build folder of the whole tree), enter:
+Open a [[bitbake shell]] (which puts you in the build folder of the whole tree), enter:
 
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
