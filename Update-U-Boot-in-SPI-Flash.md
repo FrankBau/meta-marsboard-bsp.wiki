@@ -11,20 +11,20 @@ Prerequisites:
 
 ## on the build host
 
-### copy u-boot.imx on a microSD card (ext2 compatible or fat file system partition)
+Copy u-boot.imx on a microSD card (ext2 compatible or fat file system partition)
 
     sudo cp '.../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx' /media/...
     sync
     lsblk
     sudo umount /dev/...
 
-### remove the card and insert it in the target (Mars Board)
+Remove the card and insert it in the target (Mars Board)
 
-### connect MarS Board via USB-OTG and download u-boot.imx via USB (see [[USB-OTG Boot]]) 
+Connect MarS Board via USB-OTG and download u-boot.imx via USB (see [[USB-OTG Boot]]) 
 
     sudo .../imx_usb .../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx
 
-### connect to MarS Board using the othe mini USB ("debug") port and a terminal program minicom
+Connect to MarS Board using the othe mini USB ("debug") port and a terminal program minicom
 
     sudo minicom -D/dev/ttyUSB0
     Welcome to minicom 2.7
@@ -35,16 +35,16 @@ Prerequisites:
     Press CTRL-A Z for help on special keysflashed 
     ==> 
 
-### in the terminal, check u-boot version and find the u-boot.imx file on sd-card:
+In the terminal, check u-boot version and find the u-boot.imx file on sd-card:
 
     ==> ver
     ==> ext2ls mmc 0:2 / 
 
 The device:partion may vary, depending on u-boot version. If u-boot "hangs", re-boot and try other device:partition
 
-Note: u-boot could also be on partition 1 (FAT). In that case use fatload mmc 0:1
+Note: U-Boot could also be on partition 1 (FAT). In that case use fatload mmc 0:1
 
-### load u-boot.imx file into memory, starting at address 10800000
+Load u-boot.imx file into memory, starting at address 10800000
 
 This is the address normally used for the linux kernel, so we know there is plenty of free memory available. 
 (Advanced: use bdinfo to locate memory.)
@@ -52,7 +52,7 @@ This is the address normally used for the linux kernel, so we know there is plen
     ==> ext2load mmc 0:2 10800000 /u-boot.imx                               
     295172 bytes read in 133 ms (2.1 MiB/s)   
 
-### erase SPI-NOR flash and write u-boot.imx
+Erase SPI-NOR flash and write u-boot.imx
 
 The sf len parameter is the rounded-up size of u-boot.imx in hex
 
@@ -60,4 +60,4 @@ The sf len parameter is the rounded-up size of u-boot.imx in hex
     sf erase 0 +0x50000  
     sf write 0x10800000 0x400 0x50000   
 
-### Switch boot mode to "SPI-NOR boot", reset board and the newly updated u-boot should boot.
+Switch boot mode to "SPI-NOR boot", reset board and the newly updated u-boot should boot.
