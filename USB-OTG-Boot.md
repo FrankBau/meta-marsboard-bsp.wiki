@@ -39,5 +39,5 @@ Prerequisites: u-boot.imx, see [[Building U-Boot]]
 Now, from the u-boot shell its possible to 
 
 * [[Boot Linux]]
-* [[Update U-Boot]]
+* [[Update U-Boot in SPI Flash]]
 * have more fun
