@@ -1,3 +1,3 @@
-[[MarS Board]]
-[[Update U-Boot in SPI Flash]]
+* [[MarS Board]]
+* [[Update U-Boot in SPI Flash]]
  
