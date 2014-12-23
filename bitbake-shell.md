@@ -1,8 +1,8 @@
 [[Yocto]] uses the [OpenEmbedded](http://www.openembedded.org/) **bitbake** mechanism to build things (images, packages, ...).
 
-In a terminal window, go to the top-level folder of the installed Yocto build environment (like /home/<username>/fsl-community-bsp-platform).
+In a terminal window, go to the top-level folder of the installed Yocto build environment (like /home/username/fsl-community-bsp-platform).
 
-The `ls` command shows a folder structure like:
+The ls command shows a folder structure like:
 
     .
     ├── build                  <---- config files, bitbake artefacts (including images, extracted package sources,...)
