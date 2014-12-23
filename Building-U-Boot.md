@@ -12,4 +12,4 @@ This will build U-boot and the final result **u-boot.imx** can be found in the d
 
 You may now
 * directly download and execute this file by using [[USB-OTG boot]]
-* put the file on a microSD card (lets say to the boot partition), insert the card into the marS Board and [[Updtae U-Boot in SPI flash]]
+* put the file on a microSD card (lets say to the boot partition), insert the card into the marS Board and [[Update U-Boot in SPI Flash]]
