@@ -1,4 +1,4 @@
-# Connect MarS Board to the Linux host
+# Connect using USB
 
 On the Linux host you need a serial console program like **minicom**.
 
@@ -19,3 +19,21 @@ Exit minicom by pressing Ctrl+A X
 After pressing the reset button on the MarS Board, the U-Boot bootlaoder should show-up. You may interrupt the boot process now by presing any key on the Linux host. 
 
 Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port.
+
+# Connect using Network
+
+This assumes that you have included a ssh server in the MarS Board image, see [[Customize the image]].
+
+Connect host and target to the same network with a dHCP server. 
+Find target ip v4 address, say x.y.z.t,  e.g. by using a USB connection and the ifconfig command or
+checking the DHCP server log. 
+
+On the host use the command
+
+    ssh -l root x.y.z.t
+
+to connect to the target or 
+
+    scp myfile root@x.y.z.t:/home/root
+
+to copy files to or from the target.
