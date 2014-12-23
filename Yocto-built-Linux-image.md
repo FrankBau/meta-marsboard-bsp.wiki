@@ -25,13 +25,39 @@ Now, get the "meta" sources:
 
 You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work!
 
-## adding the MarS Board layer
+## Open bitbake shell
 
-The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install a little more stuff:
+Yocto uses the OpenEmbedded **bitbake** mechanism to build things (images, packages, ...).
 
-## Bitbake shell
+In a terminal window, go to the top-level folder (like /home/<username>/fsl-community-bsp-platform).
 
-Yocto uses the OpenEmbedded **bitbake** mechanism to build things (images, packages, ...)
+For the first time enter:
+
+    $ export MACHINE=marsboard
+    $ source setup-environment build
+
+this will create the build subfolder where all build results are written to.
+
+For repeated use (when build is present), simply enter:
+
+    $ source setup-environment build
+
+## Adding the MarS Board layer
+
+The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install the MarS Board layer from https://github.com/FrankBau/meta-marsboard-bsp :
+
+Open a bitbake shell (which puts you in the build folder of the whole tree), enter:
+
+    cd ../sources
+    git clone https://github.com/FrankBau/meta-marsboard-bsp
+
+This will create a meta-marsboard-bsp folder parallel to the existing meta-* folders. Now, return to the build folder and edit the bblayers.conf file in the conf subfolder. In the bblayers.conf file, add a last line to the list of layser describing the meta-marsboard-bsp layer as follows:
+
+      ${BSPDIR}/sources/meta-fsl-arm \
+      ${BSPDIR}/sources/meta-fsl-arm-extra \
+      ${BSPDIR}/sources/meta-fsl-demos \  
+      ${BSPDIR}/sources/meta-marsboard-bsp \
+    "
 
 ## Building an image
 
@@ -41,4 +67,8 @@ open a bitbake shell and enter:
 
     $ bitbake core-image-minimal
 
-Go, have a coffee or two and "after a while" the image is built.
+Go, have a coffee or two and "after a while" the image is built. Read how to perpare a SD card and boot Linux.
+
+Later, switch to a more involved image which is included in the meta-marsboard-bsp layer
+
+    $ bitbake image-multimedia-full
