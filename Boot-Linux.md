@@ -4,7 +4,7 @@ Prerequsites:
 
 * [[Yocto built Linux image]] on a microSD card
 * [[Connect MarS Board to the Linux host]]
-* A newer U-Boot bootloader in the on-board SPI flash [[Update U-Boot in SPI Flash]]
+* A newer U-Boot bootloader in the on-board SPI flash: [[Update U-Boot in SPI Flash]]
 
 ## Manually boot Linux from a microSD card
 
