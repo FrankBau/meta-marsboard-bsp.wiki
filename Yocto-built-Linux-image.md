@@ -4,7 +4,7 @@ There are many ways to build a Linux image, we use the [[Yocto]] approach with w
 
 The user on the Linux host must be able to get root access for 
 * installing software (sudo apt-get install ...)
-* [[Preparing SD card]] (dd, mount, fdisk, ...)
+* [[Prepare SD card]] (dd, mount, fdisk, ...)
 
 For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB memory and fast SDD disks were used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more. But: it's really worth it.
 
@@ -14,7 +14,7 @@ Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-ma
 
     $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
 
-Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzy
+Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzyi
 
 Read and follow the README from the repo websichangedte on how to set up repo tool.
 
