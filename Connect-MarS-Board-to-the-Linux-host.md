@@ -12,7 +12,7 @@ Configure minicom (Ctrl+A O)
 
 You may also want to use the minicom logging option (Ctrl+A L)
 
-Save sertup as default
+Save your setup as default.
 
 Exit minicom by pressing Ctrl+A X
 
