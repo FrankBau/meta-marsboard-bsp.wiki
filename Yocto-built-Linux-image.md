@@ -36,9 +36,9 @@ For the first time enter:
     $ export MACHINE=marsboard
     $ source setup-environment build
 
-this will create the build subfolder where all build results are written to.
+this will ask you to accept a Freescale EULA and create the build subfolder where all build results are written to.
 
-For repeated use (when build is present), simply enter:
+For repeated use (when build is already present), simply enter:
 
     $ source setup-environment build
 
@@ -58,6 +58,7 @@ This will create a meta-marsboard-bsp folder parallel to the existing meta-* fol
       ${BSPDIR}/sources/meta-fsl-demos \  
       ${BSPDIR}/sources/meta-marsboard-bsp \
     "
+There is another importanat file in the conf subfolder: local.conf. It contains may settings (like the MACHINE name) and may also be used to add more packages to images. 
 
 ## Building an image
 
