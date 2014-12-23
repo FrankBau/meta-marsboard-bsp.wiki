@@ -24,7 +24,8 @@ Two green LEDs on the board (rx and tx) will flash for each symbol which is pass
 
 This assumes that you have included a ssh server in the MarS Board image, see [[Configure the Image]].
 
-Connect host and target to the same network with a dHCP server. 
+Connect host and target to the same network with a DHCP server. 
+
 Find target ip v4 address, say x.y.z.t,  e.g. by using a USB connection and the ifconfig command or
 checking the DHCP server log. 
 
