@@ -10,7 +10,7 @@ Prerequisites:
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
 * A u-boot.imx file, see [[Building U-Boot]]
 
-## on the build host
+On the build host:
 
 Copy u-boot.imx on a microSD card (ext2 compatible or fat file system partition)
 
