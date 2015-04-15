@@ -36,7 +36,7 @@ Open a [[bitbake shell]] (which puts you in the build folder of the whole tree),
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
 
-This will create a meta-marsboard-bsp folder parallel to the existing meta-* folders. Now, return to the build folder and edit the bblayers.conf file in the conf subfolder. In the bblayers.conf file, add a last line to the list of layser describing the meta-marsboard-bsp layer as follows:
+This will create a `meta-marsboard-bsp` folder parallel to the existing meta-* folders. Now, return to the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
 
       ${BSPDIR}/sources/meta-fsl-arm \
       ${BSPDIR}/sources/meta-fsl-arm-extra \
@@ -44,9 +44,9 @@ This will create a meta-marsboard-bsp folder parallel to the existing meta-* fol
       ${BSPDIR}/sources/meta-marsboard-bsp \
     "
 
-There is another important file in the conf subfolder: local.conf. It contains many settings (like the MACHINE name) and may also be used to add more packages to images. 
+There is another important file in the conf subfolder: `local.conf`. It contains many settings (like the MACHINE name) and may also be used to add more packages to images. 
 
-Change the machine definition to:
+Change the machine definition in `local.conf` to:
 
       MACHINE ??= 'marsboard'
 
@@ -60,7 +60,7 @@ open a bitbake shell and enter:
 
 Go, have a coffee or two and "after a while" the image is built. Read about [[Prepare SD card]] and [[Boot Linux]].
 
-Later, switch to a more involved image which is included in the meta-fsl-demos or meta-marsboard-bsp layer like
+Later, switch to a more involved image which is included in the `meta-fsl-demosv or `meta-marsboard-bsp` layer like
 
     $ bitbake image-multimedia-full
 
