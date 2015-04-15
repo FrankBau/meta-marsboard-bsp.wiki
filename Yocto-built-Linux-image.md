@@ -11,7 +11,6 @@ For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB mem
 ## First Setup
 
 Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html) and install some basic tools:
-
     $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
 
 Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzy
@@ -19,10 +18,8 @@ Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-co
 Read and follow the README from the repo websichangedte on how to set up repo tool.
 
 Now, get the "meta" sources:
-
     repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b dizzy
     repo sync 
-
 You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work!
 
 ## Open [[bitbake shell]]
@@ -32,12 +29,9 @@ You may repeat repo sync later to stay in touch with remote updates. But, be car
 The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install the MarS Board layer from https://github.com/FrankBau/meta-marsboard-bsp :
 
 Open a [[bitbake shell]] (which puts you in the build folder of the whole tree), enter:
-
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
-changed
 This will create a meta-marsboard-bsp folder parallel to the existing meta-* folders. Now, return to the build folder and edit the bblayers.conf file in the conf subfolder. In the bblayers.conf file, add a last line to the list of layser describing the meta-marsboard-bsp layer as follows:
-
       ${BSPDIR}/sources/meta-fsl-arm \
       ${BSPDIR}/sources/meta-fsl-arm-extra \
       ${BSPDIR}/sources/meta-fsl-demos \  
@@ -46,8 +40,7 @@ This will create a meta-marsboard-bsp folder parallel to the existing meta-* fol
 There is another important file in the conf subfolder: local.conf. It contains many settings (like the MACHINE name) and may also be used to add more packages to images. 
 
 Change the machine definition to:
-
-MACHINE ??= 'marsboard'
+      MACHINE ??= 'marsboard'
 
 ## Building an image
 
