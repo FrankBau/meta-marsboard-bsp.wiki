@@ -17,17 +17,13 @@ Currently 8 running tasks (655 of 1886):
 
 Each recipe consists of a number of tasks. For a simple application this could be:
 
-| do_fetch | download source code from an online repository (git, svn, tgz, ...) |
-| do_unpack | unpack that code to its local folder | 
-| do_patch | apply specific patches |
-| do_populate_lic | handle license file |
-| do_configure | configure source code for build environment and target (like "configure") |
-| do_compile | do cross-compilation (like "make") |
-| do_install | install build artefacts (like "make install") |
-| do_package | 
-| do_packagedata | 
-| do_package_write_rpm | 
-| do_populate_sysroot |
+do_fetch: download source code from an online repository (git, svn, tgz, ...)
+do_unpack: unpack that code to its local folder
+do_patch: apply specific patches
+do_populate_lic: handle license file
+do_configure: configure source code for build environment and target (like "configure")
+do_compile: do cross-compilation (like "make")
+do_install: install build artefacts (like "make install")
 
 _Recipes_ (.bb) already exist for many applications, drivers, etc..
 Most common build technologies (make, cmake, autotools, configure,...) are already 
