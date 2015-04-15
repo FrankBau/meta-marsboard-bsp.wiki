@@ -2,9 +2,7 @@ This is a Yocto BSP Layer for Embest Tech iMX6 MarS Board.
 
 MarS Board: http://www.embest-tech.com/shop/star/marsboard.html
 
-This Yocto layer is based on a buildroot build environment for the MarS Board by Hariharan Veerappan:
-
-https://gitorious.org/u-boot-2013-04-port-on-imx6-marsboard/u-boot-2013-04-port-on-imx6-marsboard/source/389452b8485c4398e3a62d6db16db36920f4c53a
+This Yocto layer is based on a [buildroot build environment](https://gitorious.org/u-boot-2013-04-port-on-imx6-marsboard/u-boot-2013-04-port-on-imx6-marsboard/source/389452b8485c4398e3a62d6db16db36920f4c53a) for the MarS Board by Hariharan Veerappan.
 
 This layer extends the [Freescale Community BSP](http://freescale.github.io) to work with the MarS Board.
 
