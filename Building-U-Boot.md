@@ -1,6 +1,6 @@
 You can build U-Boot in serveral ways. 
 
-## From the Yocto build shell
+## Build U-Boot from the bitbake shell
 
 Open a [[bitbake shell]] and enter:
 
@@ -9,5 +9,7 @@ Open a [[bitbake shell]] and enter:
 This will build U-boot and the final result **u-boot.imx** can be found in the deployment folder $(BSPDIR)/build/tmp/deploy/images/marsboard/u-boot.imx
 
 You may now
-* directly download and execute this file by using [[USB-OTG boot]]
-* put the file on a microSD card (lets say to the boot partition), insert the card into the marS Board and [[Update U-Boot in SPI Flash]]
+* directly download and execute this file by using [[USB-OTG boot]] or
+* put the file on a microSD card (lets say to the boot partition), insert the card into the marS Board and [[Update U-Boot in SPI Flash]] using the existing U-Boot from SPI Flash.
+
+A current U-Boot version is needed to boot Linux.
