@@ -35,6 +35,9 @@ Open a [[bitbake shell]] (which puts you in the build folder of the whole tree),
 
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
+    git checkout dizzy
+
+(Use the same branch as for the Freescale Community BSP)
 
 This will create a `meta-marsboard-bsp` folder parallel to the existing meta-* folders. Now, return to the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
 
