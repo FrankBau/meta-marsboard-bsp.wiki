@@ -27,8 +27,6 @@ The last instructions will setup the fsl-community-bsp source code:
 
 You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work! You may also change to a newer branch as they become available.
 
-## Open [[bitbake shell]]
-
 ## Add the MarS Board layer
 
 The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install the MarS Board layer from https://github.com/FrankBau/meta-marsboard-bsp :
