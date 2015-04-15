@@ -19,13 +19,12 @@ Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-ma
 The source code from the Freescale Community BSP located at https://github.com/Freescale/fsl-community-bsp-platform/tree/master will be used for development plus a tiny board specific layer (meta-marsboard) from this repository. 
 
 Read and follow the README from https://github.com/Freescale/fsl-community-bsp-platform/tree/master.
-were
-The last instructions will setup the fsl-community-bsp source code:
+The last instructions will setup the fsl-community-bsp (meta-)source code:
 
-    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b dizzy
+    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b fido
     repo sync 
 
-You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work! You may also change to a newer branch as they become available.
+You may repeat `repo sync` later to stay in touch with remote updates. But, be careful not to loose your current work! You may also change to a newer branch as they become available.
 
 ## Add the MarS Board layer
 
@@ -35,7 +34,7 @@ Open a [[bitbake shell]] (which puts you in the build folder of the whole tree),
 
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
-    git checkout dizzy
+    git checkout fido
 
 (Use the same branch as for the Freescale Community BSP)
 
