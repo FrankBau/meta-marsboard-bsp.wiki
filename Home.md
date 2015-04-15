@@ -1,8 +1,8 @@
 Welcome to `meta-marsboard-bsp` which
 
-* can be used to build the [U-Boot](http://www.denx.de/wiki/U-Boot) bootloader and customized Linux images for this board.
+* can be used to build the [U-Boot](http://www.denx.de/wiki/U-Boot) bootloader and customized Linux images for the [Embest Tech iMX6 MarS Board](http://www.embest-tech.com/shop/star/marsboard.html) board.
 
-* is a [Yocto](http://www.yoctoproject.org) BSP Layer for [Embest Tech iMX6 MarS Board](http://www.embest-tech.com/shop/star/marsboard.html)  
+* is a [Yocto](http://www.yoctoproject.org) BSP Layer for this board.
 
 * is based on a [buildroot build environment](https://gitorious.org/u-boot-2013-04-port-on-imx6-marsboard/u-boot-2013-04-port-on-imx6-marsboard/source/389452b8485c4398e3a62d6db16db36920f4c53a) for the MarS Board by Hariharan Veerappan.
 
