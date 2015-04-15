@@ -1,4 +1,4 @@
-`meta-marsboard-bsp` 
+Welcome to meta-marsboard-bsp! It
 
 * is a [Yocto](http://www.yoctoproject.org) BSP Layer for [Embest Tech iMX6 MarS Board](http://www.embest-tech.com/shop/star/marsboard.html) which can be used to build the [U-Boot](http://www.denx.de/wiki/U-Boot) bootloader and customized Linux images for this board.
 
