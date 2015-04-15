@@ -8,22 +8,24 @@ The user on the Linux host must be able to get root access for
 
 For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB memory and fast SDD disks were used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more. But: it's really worth it.
 
-## First Setup
+## Setup Linux Build Host
 
 Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html) and install some basic tools:
 
     $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
 
-Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzy
+## Get the Freescale Community BSP Source Code
 
-Read and follow the README from the repo websichangedte on how to set up repo tool.
+The source code from the Freescale Community BSP located at https://github.com/Freescale/fsl-community-bsp-platform/tree/master will be used for development plus a tiny board specific layer (meta-marsboard) from this repository. 
 
-Now, get the "meta" sources:
+Read and follow the README from https://github.com/Freescale/fsl-community-bsp-platform/tree/master.
+
+The last instructions will setup the fsl-community-bsp source code:
 
     repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b dizzy
     repo sync 
 
-You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work!
+You may repeat repo sync later to stay in touch with remote updates. But, be careful not to loose your work! You may also change to a newer branch as they become available.
 
 ## Open [[bitbake shell]]
 
