@@ -45,12 +45,11 @@ While bitbake is running, it's a great time to check the `../source` folder for 
 
 # Further reading
 
-* Introduction to the Yocto Project https://www.yoctoproject.org/sites/default/files/elc-e_2013_devday_introyocto_0.pdf
+* https://www.yoctoproject.org/sites/default/files/elc-e_2013_devday_introyocto_0.pdf
+* http://www.yoctoproject.org/docs/latest/dev-manual/dev-manual.html
+* http://www.yoctoproject.org/docs/latest/bitbake-user-manual/bitbake-user-manual.html
 * (iMX6) Yocto Training https://community.freescale.com/docs/DOC-94849
 * http://aosabook.org/en/yocto.html
-* http://www.yoctoproject.org/docs/1.6.1/mega-manual/mega-manual.html
-* http://www.yoctoproject.org/docs/1.6/bitbake-user-manual/bitbake-user-manual.html
-* http://www.yoctoproject.org/docs/1.6.1/kernel-dev/kernel-dev.html
 * http://www.openembedded.org/wiki/
 * http://elinux.org/Bitbake_Cheat_Sheet
 * http://www.crashcourse.ca/wiki/index.php/BitBake_Tutorial
