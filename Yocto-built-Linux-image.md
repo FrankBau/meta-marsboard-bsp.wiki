@@ -61,10 +61,6 @@ open a bitbake shell and enter:
 
     $ bitbake core-image-minimal
 
-Go, have a coffee or two. Read  [[Prepare SD card]] and [[Boot Linux]].
- 
-Later, switch to a more involved image like
+This is a tiny "hello world" type of image. Later you might want to use more involved images like `fsl-image-multimedia-full` and [[Configure the Image]] to your needs.
 
-    $ bitbake image-multimedia-full
-
-and [[Configure the Image]] to your needs.
+While bitbake is baking your image, have a coffee or two and read [[Building U-Boot]] because the bootloader on the MarS Board needs to updated before you Linux image can boot.  
