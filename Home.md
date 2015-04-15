@@ -1,4 +1,4 @@
-This is a Yocto BSP Layer for Embest Tech iMX6 MarS Board.
+This is a Yocto BSP Layer for Embest Tech iMX6 MarS Board which can be used to build U-Boot bootloader and customized Linux images for this board.
 
 MarS Board: http://www.embest-tech.com/shop/star/marsboard.html
 
