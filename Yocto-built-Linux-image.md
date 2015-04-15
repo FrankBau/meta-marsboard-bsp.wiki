@@ -30,7 +30,7 @@ You may repeat `repo sync` later to stay in touch with remote updates. But, be c
 
 The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install the MarS Board layer from https://github.com/FrankBau/meta-marsboard-bsp :
 
-Open a [[bitbake shell]] (which puts you in the build folder of the whole tree), enter:
+Open a [[bitbake shell]] (which puts you in the `build` folder of the whole tree), enter:
 
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
