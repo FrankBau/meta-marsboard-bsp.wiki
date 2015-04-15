@@ -17,13 +17,13 @@ Currently 8 running tasks (655 of 1886):
 
 Each recipe consists of a number of tasks. For a simple application this could be:
 
-do_fetch: download source code from an online repository (git, svn, tgz, ...)
-do_unpack: unpack that code to its local folder
-do_patch: apply specific patches
-do_populate_lic: handle license file
-do_configure: configure source code for build environment and target (like "configure")
-do_compile: do cross-compilation (like "make")
-do_install: install build artefacts (like "make install")
+    do_fetch: download source code from an online repository (git, svn, tgz, ...)
+    do_unpack: unpack that code to a local folder (WORKDIR)
+    do_patch: apply specific patches (listed in the recipe)
+    do_configure: configure source code for build environment and target (like "configure")
+    do_compile: do cross-compilation (like "make")
+    do_install: install build artefacts (like "make install")
+    ...
 
 _Recipes_ (.bb) already exist for many applications, drivers, etc..
 Most common build technologies (make, cmake, autotools, configure,...) are already 
@@ -35,13 +35,13 @@ While bitbake is running, it's a great time to check the `../source` folder for 
 
 # Bitbake Tips
 
-| show available tasks for a recipe | bitbake -c listtasks |
-| show dependencies graphically | bitbake -g -u depexp |
-| find certain recipes | bitbake-layers show-recipes "*-image-*" |
-| show layers | bitbake-layers show-layers |
-| show recipe dependencies | bitbake-layers show-cross-depends | 
-| show overlayed recipes | bitbake-layers show-overlayed |
-| show appended recipes | bitbake-layers show-appends |
+* show available tasks for a recipe: bitbake -c listtasks
+* show dependencies graphically: bitbake -g -u depexp
+* find certain recipes: bitbake-layers show-recipes "*-image-*"
+* show layers: bitbake-layers show-layers
+* show recipe dependencies: bitbake-layers show-cross-depends
+* show overlayed recipes: bitbake-layers show-overlayed
+* show appended recipes: bitbake-layers show-appends
 
 # Further reading
 
