@@ -14,7 +14,7 @@ Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-ma
 
     $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
 
-Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzyi
+Use the "meta" sources from the online repo: https://github.com/Freescale/fsl-community-bsp-platform/tree/dizzy
 
 Read and follow the README from the repo websichangedte on how to set up repo tool.
 
@@ -43,7 +43,11 @@ This will create a meta-marsboard-bsp folder parallel to the existing meta-* fol
       ${BSPDIR}/sources/meta-fsl-demos \  
       ${BSPDIR}/sources/meta-marsboard-bsp \
     "
-There is another importanat file in the conf subfolder: local.conf. It contains may settings (like the MACHINE name) and may also be used to add more packages to images. 
+There is another important file in the conf subfolder: local.conf. It contains many settings (like the MACHINE name) and may also be used to add more packages to images. 
+
+Change the machine definition to:
+
+MACHINE ??= 'marsboard'
 
 ## Building an image
 
@@ -52,7 +56,7 @@ For the first time, you might want to build a tiny image because you quickly see
 open a bitbake shell and enter:
 
     $ bitbake core-image-minimal
-changed
+
 Go, have a coffee or two and "after a while" the image is built. Read about [[Prepare SD card]] and [[Boot Linux]].
 
 Later, switch to a more involved image which is included in the meta-fsl-demos or meta-marsboard-bsp layer like
