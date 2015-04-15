@@ -61,9 +61,9 @@ open a bitbake shell and enter:
 
     $ bitbake core-image-minimal
 
-Go, have a coffee or two and "after a while" the image is built. Read about [[Prepare SD card]] and [[Boot Linux]].
-
-Later, switch to a more involved image which is included in the `meta-fsl-demosv or `meta-marsboard-bsp` layer like
+Go, have a coffee or two. Read  [[Prepare SD card]] and [[Boot Linux]].
+ 
+Later, switch to a more involved image like
 
     $ bitbake image-multimedia-full
 
