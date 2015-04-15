@@ -6,7 +6,7 @@ The user on the Linux host must be able to get root access for
 * installing software (sudo apt-get install ...)
 * [[Prepare SD card]] (dd, mount, fdisk, ...)
 
-For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB memory and fast SDD disks were used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more. But: it's really worth it.
+For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more. But: it's really worth it.
 
 ## Setup Linux Build Host
 
