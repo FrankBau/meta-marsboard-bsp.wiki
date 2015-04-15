@@ -1,3 +1,9 @@
-* [[MarS Board]]
-* [[Update U-Boot in SPI Flash]]
- 
+This is a Yocto BSP Layer for Embest Tech iMX6 MarS Board.
+
+MarS Board: http://www.embest-tech.com/shop/star/marsboard.html
+
+This Yocto layer is based on a buildroot build environment for the MarS Board by Hariharan Veerappan:
+
+https://gitorious.org/u-boot-2013-04-port-on-imx6-marsboard/u-boot-2013-04-port-on-imx6-marsboard/source/389452b8485c4398e3a62d6db16db36920f4c53a
+
+Look at the individual wiki pages listed on the right.
