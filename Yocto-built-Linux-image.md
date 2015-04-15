@@ -19,7 +19,7 @@ Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-ma
 The source code from the Freescale Community BSP located at https://github.com/Freescale/fsl-community-bsp-platform/tree/master will be used for development plus a tiny board specific layer (meta-marsboard) from this repository. 
 
 Read and follow the README from https://github.com/Freescale/fsl-community-bsp-platform/tree/master.
-
+were
 The last instructions will setup the fsl-community-bsp source code:
 
     repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b dizzy
@@ -53,7 +53,7 @@ Change the machine definition in `local.conf` to:
 
       MACHINE ??= 'marsboard'
 
-## Building an image
+## Building a first image
 
 For the first time, you might want to build a tiny image because you quickly see the results. 
 
