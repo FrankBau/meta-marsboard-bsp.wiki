@@ -17,12 +17,12 @@ Currently 8 running tasks (655 of 1886):
 
 Each recipe consists of a number of tasks. For a simple application this could be:
 
-    `do_fetch`: download source code from an online repository (git, svn, tgz, ...)
-    `do_unpack`: unpack that code to a local folder (WORKDIR)
-    `do_patch`: apply specific patches (listed in the recipe)
-    `do_configure`: configure source code for build environment and target (like "configure")
-    `do_compile`: do cross-compilation (like "make")
-    `do_install`: install build artefacts (like "make install")
+    do_fetch: download source code from an online repository (git, svn, tgz, ...)
+    do_unpack: unpack that code to a local folder (WORKDIR)
+    do_patch: apply specific patches (listed in the recipe)
+    do_configure: configure source code for build environment and target (like "configure")
+    do_compile: do cross-compilation (like "make")
+    do_install: install build artefacts (like "make install")
     ...
 
 _Recipes_ (.bb) already exist for many applications, drivers, etc..
