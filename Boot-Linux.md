@@ -1,10 +1,10 @@
 # Boot Linux
 
-Prerequsites:
+Prerequisites:
 
 * [[Build a Linux image]] on a microSD card
-* [[Connect MarS Board to the Linux host]]
 * A newer U-Boot boot loader in the on-board SPI flash: [[Update U-Boot in SPI Flash]]
+* for login: [[Connect MarS Board to the Linux host]] 
 
 ## Manually boot Linux from a microSD card
 
