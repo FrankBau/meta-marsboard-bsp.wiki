@@ -1,4 +1,4 @@
-Welcome to `meta-marsboard-bsp` which
+Welcome to **meta-marsboard-bsp** which
 
 * can be used to build the [U-Boot](http://www.denx.de/wiki/U-Boot) bootloader and customized Linux images for the [Embest Tech iMX6 MarS Board](http://www.embest-tech.com/shop/star/marsboard.html) board.
 
@@ -8,5 +8,5 @@ Welcome to `meta-marsboard-bsp` which
 
 * extends the [Freescale Community BSP](http://freescale.github.io) to work with the MarS Board.
 
-You might want to continue reading [[Yocto built Linux Image]].
+You might want to continue reading [[Build a Linux image]].
 You might also check the individual wiki pages listed on the right and jump to your topic of interest.
