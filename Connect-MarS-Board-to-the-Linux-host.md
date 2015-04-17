@@ -14,11 +14,20 @@ You may also want to use the minicom logging option (Ctrl+A L)
 
 Save your setup as default.
 
-Exit minicom by pressing Ctrl+A X
+Exit minicom by pressing Ctrl+A X and re-open minicom.
 
-After pressing the reset button on the MarS Board, the U-Boot boot loader should show-up. You may interrupt the boot process now by quickly pressing any key on the Linux host. 
+After pressing the reset button on the MarS Board, the U-Boot boot loader should show-up. 
+If U-Boot was configured correctly and a microSD card with a Linux image is inserted, 
+U-Boot will load the Linux kernel and pass control to it. After Linux Boot has
+completed, a login prompt appears in on the terminal. Login as "root" on the MarS Board. 
+No password is required (if the Linux image was configured with debug-tweaks).
 
-Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port.
+After reset, you may interrupt the boot process by quickly pressing any key in the terminal window.
+U-Boot stops the boot process and shows a U-Boot shell with many useful commands, especially for
+maintenance and configuration.
+
+Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port, 
+thereby indicating successfull communication.
 
 # Connect using Network
 
