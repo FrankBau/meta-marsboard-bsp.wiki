@@ -8,12 +8,15 @@ Prerequisites:
 
 ## Manually boot Linux from a microSD card
 
-Insert the microSD card into the MarS Board. 
+* insert the microSD card into the MarS Board. 
+* set boot mode switch SW1 to "SPI-NOR boot" position: Jumper 1: OFF, 2: OFF
+* power-on or reset the MarS Board
 
-Power-on/reset the Board, The U-Boot boot loader will be loaded from on-board SPI flash and started.
-Alternatively, you may use [[USB-OTG Boot]] to execute U-Boot.
+The U-Boot boot loader will be loaded from on-board SPI flash and started.
+(Alternatively, you may use [[USB-OTG Boot]] to execute U-Boot from the host).
 
-When U-Boot starts, quickly press any key in the Linux host console. This will prevent U-Boot from automatic booting and start the U-Boot shell. Enter:
+When U-Boot starts, quickly press any key in the Linux host console. 
+This will prevent U-Boot from automatic booting and start the U-Boot shell. Enter:
 
     mmc rescan
     mmc dev 0
