@@ -1,4 +1,4 @@
-You can build U-Boot in serveral ways. The recommended way is to use a bitbake recipe which is already included in the meta-marsboard-bsp layer.
+You can build U-Boot in several ways. The recommended way is to use a bitbake recipe which is already included in the meta-marsboard-bsp layer.
 
 Open a [[bitbake shell]] and enter:
 
