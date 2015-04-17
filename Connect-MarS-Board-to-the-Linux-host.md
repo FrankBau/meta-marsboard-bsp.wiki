@@ -15,27 +15,16 @@ Save your setup as default.
 
 Exit minicom by pressing Ctrl+A X and re-open minicom.
 
-on the MarS Board:
-* set boot mode switch SW1 to "SPI-NOR boot" position: Jumper 1: OFF, 2: OFF
-* insert a microSD card with a Linux image
-* press the reset button or power on, the U-Boot boot loader will show-up. 
-
-If U-Boot was configured correctly, it will load the Linux kernel and pass control to it. 
-After Linux boot has completed, a login prompt appears on the terminal. 
-Login as "root" on the MarS Board. 
-No password is required (if the Linux image was configured with debug-tweaks).
-When you're done with Linux, issue a halt command for properly unmounting the filesystem.
-
-After board reset, you may interrupt the boot process by quickly pressing any key in the terminal window.
-U-Boot stops the boot process and shows a U-Boot shell with many useful commands, especially for
-maintenance and configuration.
+Now you are ready to [[Boot Linux]].
 
 Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port, 
-thereby indicating successfull communication.
+thereby indicating successful communication.
 
 # Connect using Network
 
-This assumes that you have included a ssh server in the MarS Board image, see [[Configure the Image]].
+Prerequisites:
+* the board does [[Boot Linux]]
+* a ssh server is included in the MarS Board image, see [[Configure the Image]].
 
 Connect host and target to the same network with a DHCP server. 
 
