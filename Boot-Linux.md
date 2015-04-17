@@ -2,15 +2,15 @@
 
 Prerequsites:
 
-* [[Yocto built Linux image]] on a microSD card
+* [[Build a Linux image]] on a microSD card
 * [[Connect MarS Board to the Linux host]]
-* A newer U-Boot bootloader in the on-board SPI flash: [[Update U-Boot in SPI Flash]]
+* A newer U-Boot boot loader in the on-board SPI flash: [[Update U-Boot in SPI Flash]]
 
 ## Manually boot Linux from a microSD card
 
 Insert the microSD card into the MarS Board. 
 
-Power-on/reset the Board, The U-Boot bootloader will be loaded from on-board SPI flash and started.
+Power-on/reset the Board, The U-Boot boot loader will be loaded from on-board SPI flash and started.
 Alternatively, you may use [[USB-OTG Boot]] to execute U-Boot.
 
 When U-Boot starts, quickly press any key in the Linux host console. This will prevent U-Boot from automatic booting and start the U-Boot shell. Enter:
