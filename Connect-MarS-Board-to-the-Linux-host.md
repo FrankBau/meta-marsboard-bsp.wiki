@@ -9,20 +9,24 @@ Connect the target (MarS Board) to the host with a USB cable. On the target side
 Configure minicom (Ctrl+A O) 
 * Serial Port Setup to use the correct serial device (/dev/ttyUSB0 in most cases) with 115200 baud and no hw flow control
 * Screen and Keyboard to "enable line wrap" (if you like)
-
-You may also want to use the minicom logging option (Ctrl+A L)
+* optional: enable the minicom logging option (Ctrl+A L).
 
 Save your setup as default.
 
 Exit minicom by pressing Ctrl+A X and re-open minicom.
 
-After pressing the reset button on the MarS Board, the U-Boot boot loader should show-up. 
-If U-Boot was configured correctly and a microSD card with a Linux image is inserted, 
-U-Boot will load the Linux kernel and pass control to it. After Linux Boot has
-completed, a login prompt appears in on the terminal. Login as "root" on the MarS Board. 
-No password is required (if the Linux image was configured with debug-tweaks).
+on the MarS Board:
+* set boot mode switch SW1 to "SPI-NOR boot" position: Jumper 1: OFF, 2: OFF
+* insert a microSD card with a Linux image
+* press the reset button or power on, the U-Boot boot loader will show-up. 
 
-After reset, you may interrupt the boot process by quickly pressing any key in the terminal window.
+If U-Boot was configured correctly, it will load the Linux kernel and pass control to it. 
+After Linux boot has completed, a login prompt appears on the terminal. 
+Login as "root" on the MarS Board. 
+No password is required (if the Linux image was configured with debug-tweaks).
+When you're done with Linux, issue a halt command for properly unmounting the filesystem.
+
+After board reset, you may interrupt the boot process by quickly pressing any key in the terminal window.
 U-Boot stops the boot process and shows a U-Boot shell with many useful commands, especially for
 maintenance and configuration.
 
