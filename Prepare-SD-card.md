@@ -1,10 +1,10 @@
 Prerequisites:
 
-* a [[Yocto built Linux image]] say core-image-minimal (the first "hello world" image you have built)
+* a [[Build a Linux image]] say core-image-minimal (the first "hello world" image you have built)
 * a microSD card: 2 GB minimum for tiny images, 4 GB or more recommended
 * a MarS Board with a bootloader (U-Boot) that is configured to boot Linux from microSD card
 
-The [[Yocto built Linux image]] is in the subfolder $(BSPDIR)/build/tmp/deploy/images/marsboard.
+The [[Build a Linux image]] is in the subfolder $(BSPDIR)/build/tmp/deploy/images/marsboard.
 The core-imageminimal-marsboard.sdcard file is a sector by sector copy of a bootable microSD card containing two partitions:
 * a boot (FAT) partition containing the Linux Kernel (uImage) and Device Tree Blob (*.dtb) 
 * a root (ext) partition containing the root file system.
