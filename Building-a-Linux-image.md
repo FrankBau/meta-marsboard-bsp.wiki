@@ -1,4 +1,4 @@
-# Yocto built Linux image
+# Building a Linux image
 
 There are many ways to build a Linux image, we use the [[Yocto]] approach with which you can tailor your own embedded Linux distribution.
 
