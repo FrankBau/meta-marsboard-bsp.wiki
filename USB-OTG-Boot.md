@@ -5,7 +5,7 @@ This is very handy during development, e.g. when the on-board boot media are cor
 
 ## Downloading U-Boot 
 
-Prerequisites: u-boot.imx, see [[Building U-Boot]]
+Prerequisites: u-boot.imx, see [[Build the U-Boot boot loader]]
 
 * Set Boot Mode Switch SW1 into Boot via USB-OTG Position: Jumper 1: OFF, 2: ON
 * Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
