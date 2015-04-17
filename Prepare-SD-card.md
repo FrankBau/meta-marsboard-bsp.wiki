@@ -1,8 +1,8 @@
 Prerequisites:
 
-* a [[Build a Linux image]] say core-image-minimal (the first "hello world" image you have built)
+* [[Build a Linux image]] say core-image-minimal (the first "hello world" image you have built)
 * a microSD card: 2 GB minimum for tiny images, 4 GB or more recommended
-* a MarS Board with a bootloader (U-Boot) that is configured to boot Linux from microSD card
+* MarS Board with a boot loader (U-Boot) that is configured to boot Linux from microSD card, see [[Build the U-Boot boot loader]] and [[Update U-Boot in SPI Flash]]
 
 The [[Build a Linux image]] is in the subfolder $(BSPDIR)/build/tmp/deploy/images/marsboard.
 The core-imageminimal-marsboard.sdcard file is a sector by sector copy of a bootable microSD card containing two partitions:
