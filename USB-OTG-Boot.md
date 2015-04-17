@@ -5,10 +5,10 @@ This is very handy during development, e.g. when the on-board boot media are cor
 
 Prerequisites: u-boot.imx, see [[Build the U-Boot boot loader]]
 
-* Set Boot Mode Switch SW1 into Boot via USB-OTG Position: Jumper 1: OFF, 2: ON
-* Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
-* Reset or power-on MarS Board
-* Quickly enter command on host PC shell:
+Set Boot Mode Switch SW1 into Boot via USB-OTG Position: Jumper 1: OFF, 2: ON
+Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
+Reset or power-on MarS Board
+Quickly enter command on host PC shell:
 
     $ sudo .../imx_usb_loader/imx_usb .../u-boot-2013-04-port-on-imx6-marsboard/u-boot-2013.04/u-boot.imx
 
