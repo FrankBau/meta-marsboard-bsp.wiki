@@ -8,7 +8,7 @@ Connect the target (MarS Board) to the host with a USB cable. On the target side
 
 Configure minicom (Ctrl+A O) 
 * Serial Port Setup to use the correct serial device (/dev/ttyUSB0 in most cases) with 115200 baud and no hw flow control
-* Screen and Keyboard to enable line wrap (if you like)
+* Screen and Keyboard to "enable line wrap" (if you like)
 
 You may also want to use the minicom logging option (Ctrl+A L)
 
@@ -16,7 +16,7 @@ Save your setup as default.
 
 Exit minicom by pressing Ctrl+A X
 
-After pressing the reset button on the MarS Board, the U-Boot bootlaoder should show-up. You may interrupt the boot process now by presing any key on the Linux host. 
+After pressing the reset button on the MarS Board, the U-Boot boot loader should show-up. You may interrupt the boot process now by quickly pressing any key on the Linux host. 
 
 Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port.
 
