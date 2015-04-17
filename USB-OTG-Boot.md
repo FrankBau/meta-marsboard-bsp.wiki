@@ -1,16 +1,20 @@
 With USB-OTG Boot, an iMX6 board can be booted from a Linux host (or Windows) via a mini-USB cable.
-This is very handy during development, e.g. when the on-board boot media are corrupted or need update.
+This is very handy during development and for "unbricking" a board, e.g. when the on-board boot media are corrupted or need update.
 
-## Downloading U-Boot 
+Prerequisites: 
 
-Prerequisites: u-boot.imx, see [[Build the U-Boot boot loader]]
+* The imx_usb_loader software in your Build Host (https://github.com/boundarydevices/imx_usb_loader)
+* U-Boot image file `u-boot.imx`, see [[Build the U-Boot boot loader]]
 
 Set Boot Mode Switch SW1 into Boot via USB-OTG Position: Jumper 1: OFF, 2: ON
-Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
-Reset or power-on MarS Board
-Quickly enter command on host PC shell:
 
-    $ sudo .../imx_usb_loader/imx_usb .../u-boot-2013-04-port-on-imx6-marsboard/u-boot-2013.04/u-boot.imx
+Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
+
+Reset or power-on MarS Board
+
+Quickly enter command on host PC shell (assuming that imx_usb is on the path and you are in the u-boot.imx folder):
+
+    $ sudo imx_usb u-boot.imx
 
 The usb loader will output:
 
@@ -19,8 +23,7 @@ The usb loader will output:
     succeeded (status 0x88888888)
     jumping to 0x177fb000
 
-Now, remove the mini-USB connector from MarSBoard USB-OTG and connect it to serial console port of the MarS Board.
-(Or: use a second cable).
+Now, remove the mini-USB connector from MarSBoard USB-OTG and connect it to serial ("debug") console port of the MarS Board (or: use a second cable).
 
 Enter the following command (where /dev/ttyUSB0 is the “serial” port on the Host PC side):
 
