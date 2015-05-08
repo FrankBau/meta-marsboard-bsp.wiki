@@ -51,6 +51,8 @@ This is the address normally used for the linux kernel, so we know there is plen
     ==> ext2load mmc 0:2 10800000 /u-boot.imx                               
     295172 bytes read in 133 ms (2.1 MiB/s)   
 
+Note: If u-boot.imx has a different size, you *must adjust the length parameters* (@0x50000@) in the following commands. 
+
 Erase SPI-NOR flash and write u-boot.imx
 
 The sf len parameter is the rounded-up size of u-boot.imx in hex
