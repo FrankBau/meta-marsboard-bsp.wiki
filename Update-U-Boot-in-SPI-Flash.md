@@ -6,7 +6,7 @@ Note: Only a known-good (tested!) U-boot should be put in SPI flash because othe
 
 Prerequisites: 
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
-* A u-boot.imx file, see [[Building U-Boot]]
+* A u-boot.imx file, see [[Build the U-Boot bootloader]]
 
 On the build host:
 
