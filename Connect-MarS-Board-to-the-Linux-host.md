@@ -6,14 +6,18 @@ On the host, the user must be a member of the dialout group (or otherwise use `s
 
 Connect the target (MarS Board) to the host with a USB cable. On the target side, use the mini USB _debug_ port which is located next to the network connector. 
 
-Configure `minicom` (Ctrl+A O) 
-* Serial Port Setup to use the correct serial device (`/dev/ttyUSB0` in most cases) with 115200 baud and no hw flow control
+On the host, open a terminal and execute the command 
+
+    minicom -D /dev/ttyUSB0 -w 
+
+From within the `minicom` window configure `minicom`: press Ctrl+A O 
+* Serial Port Setup to use the correct serial device (`/dev/ttyUSB0` in most cases) with 115200 baud and no hardware flow control
 * Screen and Keyboard to "enable line wrap" (if you like)
 * optional: enable the `minicom` logging option (Ctrl+A L).
 
 Save your setup as default.
 
-Exit minicom by pressing Ctrl+A X and re-open `minicom`.
+Exit `minicom` by pressing Ctrl+A X and restart `minicom`.
 
 Now you are ready to [[Boot Linux]].
 
