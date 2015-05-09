@@ -1,4 +1,4 @@
-The stock U-Boot is too old to be used with a newer Linux kernel like 3.10.17 which uses a [[Device Tree Blob]]. Therefore, U-Boot needs to be updated. 
+The stock [[U-Boot]] is too old to be used with a newer Linux kernel like 3.10.17 which uses a [[Device Tree Blob]]. Therefore, U-Boot needs to be updated. 
 
 Note: **this probably voids your warranty**, so be careful. You might want to save the original U-Boot first (extract it form SPI flash and save it on a microSD card)
 
