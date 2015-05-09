@@ -20,6 +20,17 @@ which will toggle the user LED. Now, check the device tree file which is `fsl-co
         };
     };
 
+To better understand this, you should check MarSBoard schematics for "USER LED": find pad name "EIM_D28" on page 15.
+
+Note: `EIM_A25` is the `sys_led` tied to linux heartbeat. It is not obvious from the schematics which is which.
+You might double check with the device tree file.
+
+Check for `EIM_D28` pad in [[iMX6 Reference Manual]]. You will see several modes in which this pin can be put. ALT5 is the GPIO function (ALT5 GPIO5_IO2). From the device tree you know that the pad is in GPIO Mode (ALT5).
+
+iMX6 GPIOs come in groups of 32 pins each. The user LED is in Group gpio5 pin 2. From this you calculate the pin number needed sometimes by Linux.
+
+    pin_nr = (group-1) *32 + pin, i.e. pin_nr = (5-1)*32+2 = 130.
+
 The same device tree file references the GPIOs again here:
 
 	&iomuxc {
@@ -40,17 +51,6 @@ The same device tree file references the GPIOs again here:
 			};
 		};
 	};
-
-To better understand this, you should check MarSBoard schematics for "USER LED": find pad name "EIM_D28" on page 15.
-
-Note: `EIM_A25` is the `sys_led` tied to linux heartbeat. It is not obvious from the schematics which is which.
-You might double check with the device tree file.
-
-Check for `EIM_D28` pad in [[iMX6 Reference Manual]]. You will see several modes in which this pin can be put. ALT5 is the GPIO function (ALT5 GPIO5_IO2). From the device tree you know that the pad is in GPIO Mode (ALT5).
-
-iMX6 GPIOs come in groups of 32 pins each. The user LED is in Group 5 pin 2. From this you calculate the pin number needed sometimes by Linux.
-
-    pin_nr = (group-1) *32 + pin, i.e. pin_nr = (5-1)*32+2 = 130.
 
 The value `MX6QDL_PAD_EIM_A25__GPIO5_IO02` defines the function of iMX6 pad `PAD_EIM_A25` as a `GPIO5_IO02` (GPIO group 5 pin 2) which is function ALT5 of that pad, see iMX6 reference manual.
 
