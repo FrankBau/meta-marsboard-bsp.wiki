@@ -1,3 +1,5 @@
+Bitbake is used by [[Yocto]] for building a complete linux distribution, individual packages by executing recipes in the [[bitbake shell]].
+
 During execution, bitbake displays progress like:
 
 <pre>
