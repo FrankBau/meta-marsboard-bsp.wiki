@@ -46,6 +46,6 @@ In order to finally shut down the board gracefully, and prevent file system dama
 Proceed as above. But when in the U-boot shell, make permanent (on-board SPI flash) changes to the U-Boot environment:
 
     setenv bootcmd "mmc rescan; fatload mmc 0:1 0x10800000 /uImage; fatload mmc 0:1 0x12000000 /imx6q-marsboard.dtb; bootm 0x10800000 - 0x12000000"
-    setenv bootargs "console=ttymxc1,115200 init=/sbin/init rw root=/dev/mmcblk0p2 rootwait video=mxcfb0:dev=hdmi,1920x1080M@in 60,if=RGB24 fbmem=32M"
+    setenv bootargs "console=ttymxc1,115200 init=/sbin/init rw root=/dev/mmcblk1p2 rootwait video=mxcfb0:dev=hdmi,1920x1080M@in 60,if=RGB24 fbmem=32M"
     saveenv
     reset
