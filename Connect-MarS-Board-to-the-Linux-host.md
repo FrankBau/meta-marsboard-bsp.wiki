@@ -1,19 +1,19 @@
 # Connect using USB
 
-On the Linux host you need a serial console program like **minicom**.
+On the Linux host you need a serial console program like **`minicom`**.
 
-On the host, the user must be a member of the dialout group (or otherwise use sudo) be be allowed to use a serial port. 
+On the host, the user must be a member of the dialout group (or otherwise use `sudo`) to be allowed to use a serial port (usually `/dev/ttyUSB0`).
 
 Connect the target (MarS Board) to the host with a USB cable. On the target side, use the mini USB _debug_ port which is located next to the network connector. 
 
-Configure minicom (Ctrl+A O) 
-* Serial Port Setup to use the correct serial device (/dev/ttyUSB0 in most cases) with 115200 baud and no hw flow control
+Configure `minicom` (Ctrl+A O) 
+* Serial Port Setup to use the correct serial device (`/dev/ttyUSB0` in most cases) with 115200 baud and no hw flow control
 * Screen and Keyboard to "enable line wrap" (if you like)
-* optional: enable the minicom logging option (Ctrl+A L).
+* optional: enable the `minicom` logging option (Ctrl+A L).
 
 Save your setup as default.
 
-Exit minicom by pressing Ctrl+A X and re-open minicom.
+Exit minicom by pressing Ctrl+A X and re-open `minicom`.
 
 Now you are ready to [[Boot Linux]].
 
@@ -24,18 +24,18 @@ thereby indicating successful communication.
 
 Prerequisites:
 * the board does [[Boot Linux]]
-* a ssh server is included in the MarS Board image, see [[Configure the Image]].
+* a `ssh` server is included in the MarS Board image, see [[Configure the Image]].
 
 Connect host and target to the same network with a DHCP server. 
 
-Find target ip v4 address, say x.y.z.t,  e.g. by using a USB connection and the ifconfig command or
+Find target ip v4 address, say x.y.z.t,  e.g. by using a USB connection and the `ifconfig` command or
 checking the DHCP server log. 
 
 On the host use the command
 
     ssh -l root x.y.z.t
 
-to connect to the target or 
+to login on the target or 
 
     scp myfile root@x.y.z.t:/home/root
 
