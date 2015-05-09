@@ -41,16 +41,14 @@ The same device tree file references the GPIOs again here:
 		};
 	};
 
-To understand this, you should:
+To better understand this, you should check MarSBoard schematics for "USER LED": find pad name "EIM_D28" on page 15.
 
-1. Check MarSBoard schematics for "USER LED": find pad name "EIM_D28" on page 15.
-
-Note: EIM_A25 is the sys_led tied to linux heartbeat. It is not obvious from the schematics which is which.
+Note: `EIM_A25` is the `sys_led` tied to linux heartbeat. It is not obvious from the schematics which is which.
 You might double check with the device tree file.
 
-2. Check for "EIM_D28" pad in iMX6 Reference Manual. You will see several modes in which this pin can be put. ALT5 is the GPIO function (ALT5 GPIO5_IO2). From the device tree you know that the pad is in GPIO Mode (ALT5).
+2. Check for `EIM_D28` pad in [[iMX6 Reference Manual]]. You will see several modes in which this pin can be put. ALT5 is the GPIO function (ALT5 GPIO5_IO2). From the device tree you know that the pad is in GPIO Mode (ALT5).
 
-GPIOs come in groups of 32 pins each. The user LED is in Group 5 pin 2. From this you calculate the pin number needed sometimes by linux.
+iMX6 GPIOs come in groups of 32 pins each. The user LED is in Group 5 pin 2. From this you calculate the pin number needed sometimes by Linux.
 
     pin_nr = (group-1) *32 + pin, i.e. pin_nr = (5-1)*32+2 = 130.
 
