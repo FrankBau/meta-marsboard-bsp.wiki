@@ -1,6 +1,5 @@
-h1. Configure iMX6 pads for serial communication (UART)
+## Prerequisites
 
-h2. Prerequisites
 * the device tree source file tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.17-r0/git/arch/arm/boot/dts/imx6q-marsboard.dts
 * the .dtsi files included by that .dts file i.e.:  
    * tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.17-r0/git/arch/arm/boot/dts/imx6q.dtsi and
