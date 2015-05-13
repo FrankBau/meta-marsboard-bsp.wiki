@@ -1,17 +1,18 @@
 h1. Configure iMX6 pads for serial communication (UART)
 
-Check 
+h2. Prerequisites
 * the device tree source file tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.17-r0/git/arch/arm/boot/dts/imx6q-marsboard.dts
 * the .dtsi files included by that .dts file i.e.:  
    * tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.17-r0/git/arch/arm/boot/dts/imx6q.dtsi and
    * tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.17-r0/git/arch/arm/boot/dts/imx6qdl.dtsi and
-* the MarS Board schematics (and/or the [[MarS_Board_Extension_Headers]] pinout)
+* the MarS Board schematics
  
-You ẃill find UART1 which is available on the extension headers. The two most important pins are 
+In the schematics, you ẃill find UART1 which is available on the extension headers. 
+The two most important pins are 
 * UART1_TX_DATA as J11 pin 11 and
 * UART1_RX_DATA as J11 pin 13
 
-The .dts file shows that this uart is already configured (if not present for your sources, you must add these lines:)
+The .dts file shows that this uart is already configured in the device tree (if not present for your sources, you must add these lines:)
 
 <pre>
 &uart1 {
@@ -21,7 +22,7 @@ The .dts file shows that this uart is already configured (if not present for you
 };
 </pre>
 
-pinctrl_uart1_1 decribres the pads actually used for uart1. They can be routed (programmed) in several ways. The pinctrl_uart1_1 way is described in imx6qdl.dtsi as:
+`pinctrl_uart1_1` decribres the pads actually used for uart1. They can be routed (programmed) in several ways. The `pinctrl_uart1_1` way is described in `imx6qdl.dtsi` as:
 
 <pre>
 fsl,pins = <
@@ -30,7 +31,7 @@ fsl,pins = <
 >;
 </pre>
 
-This is correct, because form the scematics you see that those iMX6 pads are connected to the J1 pins 11 and 13. 
+This is correct, because form the scematics you see that those iMX6 pads are connected to the J1 pin 11 and pin 13. Note that there may be alternative pin definitions because in many cases, the i.MX6 can route the same hardware interface to different IO pads. For example, look at: `pinctrl_uart1_2`.
 
 All serial ports described in the .dts are already mapped by the linux kernel to serial devices. On the target enter:
 
@@ -43,8 +44,7 @@ crw------- 1 root root 207, 18 Jan  1  1970 /dev/ttymxc2
 
 Their order corresponds to the .dts file: uart1, uart2, uart3. (uart4 and uart5 are not configured).
 
-uart2 is used by the linux terminal for stdin and stdout. This was done in the linux command line (configured from the U-Boot shell).
-to print the command line enter:
+uart2 is used by the linux terminal for stdin and stdout. This was done in the linux command line (configured from the U-Boot shell). To print the kernel command line, enter:
 
 <pre>
 root@marsboard:~# cat /proc/cmdline                                             
