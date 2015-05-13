@@ -51,5 +51,5 @@ To check uart2, enter something on stdin and watch the echon on stdout:
 
 Similiar, you can check uart1 (/dev/ttymxc0). 
 
-You may also use the sysfs entry `/sys/class/tty/ttymxc0/` and the program *`stty`* to configure the serial port.
-You may use the program *`microcom`* on the MarS Board to open a serial terminal.  
+You may also use the sysfs entry `/sys/class/tty/ttymxc0/` and the program `stty` to configure the serial port.
+You may use the program `microcom` on the MarS Board to open a serial terminal.  
