@@ -1,8 +1,16 @@
-Prerequsites:
+# Prerequsites:
 
 * a working bitbake environment on the build host
 * a MarS Board
 * basic knowledge of [OpenCV](opencv.org)
+
+optional:
+* a HDMI monitor for video output 
+* an USB keyboard and mouse for text input (e.g. `waitKey`)
+* a video file for testing
+* a camera for live video input
+
+# Procedure
 
 The latest commit contains a recipe `image-multimedia-full-with-opencv`, bitbake that, install and boot it on the target (MarS Board).
 
@@ -65,6 +73,7 @@ int main()
   cv::waitKey(0);
   return 0;
 }
+</pre>
 
 The target image contains, by default, an X server for graphical output and corresponding input (mouse, keyboard). So you have to set the DISPLAY environment variable before execution:
 
