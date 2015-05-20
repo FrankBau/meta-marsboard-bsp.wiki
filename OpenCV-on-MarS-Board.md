@@ -24,26 +24,24 @@ Notice that the image is quite large. In the rootfs you find the following new f
 On the target, create two files in a new folder:
 
 hello_opencv.cpp:
-<pre>
-#include <opencv2/core/core.hpp>
 
-int main()
-{
-  cv::Mat image;
-  return 0;
-}
-</pre>
+    #include <opencv2/core/core.hpp>
+
+    int main()
+    {
+        cv::Mat image;
+        return 0;
+    }
 
 Makefile:
-<pre>
-# the include path /usr/include should already be set
+    # the include path /usr/include should already be set
 
-# check /usr/lib/libopencv*.so in case you need more
-OPENCV_LIBS = -lopencv_core -lopencv_highgui -lopencv_imgproc -lrt -lpthread -lm -ldl
+    # check /usr/lib/libopencv*.so in case you need more
+    OPENCV_LIBS = -lopencv_core -lopencv_highgui -lopencv_imgproc -lrt -lpthread -lm -ldl
 
-hello_opencv: hello_opencv.cpp
-        g++ -o $@ $< -L/usr/local/lib/  $(OPENCV_LIBS)
-</pre>
+    hello_opencv: hello_opencv.cpp
+            g++ -o $@ $< -L/usr/local/lib/  $(OPENCV_LIBS)
+
 
 Hint: `pkg-config --libs opencv` lists all libs on which the opencv package depends. Likewise `pkg-config --cflags opencv` gives you the compiler flags (include path). Using all libs, however, increases the link time so we are using a stripped down version.
 
