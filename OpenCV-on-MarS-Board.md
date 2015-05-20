@@ -154,6 +154,22 @@ Also check, that a new device `/dev/video0` appeared. If not, it might help to l
 
 Now, change the videoCapture c'tor in hello_opencv.cpp again:
 
-    cv::VideoCapture videoCapture(0);
+        cv::VideoCapture videoCapture(0);
 
 This time, `0` is a number, not a string. This tells OpenCV to get video input from the default video device which is `/dev/video0`, the USB cam. Rebuild and execute and watch the live stream.
+
+## Step 4: Use a Network Camera
+
+There are many different types of network cameras and transmission protocols. We focus on the **rtsp** protocol and use a **AXIS M1013** camera for reference.
+
+MarS board and the camera must be connected to the same network and the ports and protocol must be allowed when using a router. The IP address from the camera is required. For reference, the IPv4 address `192.168.2.135` will be used below which you must adapt to your network.
+ 
+Check the video first from the build host with
+* a web browser (simply enter the IPv4 address)
+* VLC videolan video player (open network stream, enter the rtsp URI from below)
+
+Change the videoCapture c'tor in hello_opencv.cpp to:
+
+        cv::VideoCapture videoCapture("rtsp://192.168.2.135/axis-media/media.amp");
+
+There are many optional parameters that you can specify like user and password, video codec, video quality, resolution etc.. Consult the camera's manual. There is also an option to use http tunnelling in case the rtsp protocol does not work with your network. 
