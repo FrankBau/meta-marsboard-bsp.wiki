@@ -8,7 +8,7 @@ Prerequisites:
 The `core-imageminimal-marsboard.sdcard` file is a sector by sector copy of a bootable microSD card containing two partitions:
 * a boot (FAT) partition containing the Linux Kernel (uImage) and Device Tree Blob (*.dtb) 
 * a root (ext) partition containing the root file system.
-The partition sizes are as small as possible to fit on any microSD card. You may increase the rootfs partition size by 
+The partition sizes are as small as possible to fit on any microSD card. You may increase the rootfs partition size by setting `IMAGE_ROOTFS_EXTRA_SPACE` see [[Configure the image]].
 
 Insert a microSD card into the Linux host. 
 Note: **all content** (files, file systems, partition table,...) on that card **will be overwritten**!
