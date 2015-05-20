@@ -12,10 +12,10 @@ The partition sizes are as small as possible to fit on any microSD card. You may
 
 Insert a microSD card into the Linux host. 
 Note: **all content** (files, file systems, partition table,...) on that card **will be overwritten**!
-Be sure that you use the correct device, e.g. by removing and re-inserting the card and checking the disks by entering `lsblk` or `ls -l /dev/disk/by-label/` or `blkid`.
+Make sure that you use the correct device, e.g. by checking all disks by entering `lsblk` or `ls -l /dev/disk/by-label/` or `blkid`.
 
 Locate the microSD card device by using the above commands like `lsblk`
-Lets say, the microSD card is device /dev/sdx (x stands for the letter on your system)
+Lets say, on your system the microSD card is device `/dev/sdx` (`x` stands for the letter on your system)
 
 Individual partitions like `/dev/sdx1` or `/dev/sdx2` of the microSD card should not be mounted because this might confuse you (resp. Linux) when you make changes like overwriting the partition table etc.. If a partition, say `/dev/sdx1` is already mounted (`lsblk` will show the mountpoint), use `umount /dev/sdx1` to get rid of that.
 
