@@ -47,7 +47,7 @@ Makefile:
 
 Hint: `pkg-config --libs opencv` lists all libs on which the opencv package depends. Likewise `pkg-config --cflags opencv` gives you the compiler flags (include path). Using all libs, however, increases the link time so we are using a stripped down version.
 
-Now, build hello_opencv by executing make and starting the generated executable.
+Now, build and run `hello_opencv` by executing make and starting the generated executable.
 
     root@marsboard:~/hello_opencv# make
     g++ -o hello_opencv hello_opencv.cpp -L/usr/local/lib/  -lopencv_core -lopencv_highgui -lopencv_imgproc -lrt -lpthread -lm -ldl
