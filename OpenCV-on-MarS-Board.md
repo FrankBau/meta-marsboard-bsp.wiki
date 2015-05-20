@@ -149,4 +149,10 @@ Check, that the cam is on the USB bus:
     Bus 001 Device 002: ID 1a40:0101 Terminus Technology Inc. 4-Port HUB
     Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 
-Also check, that a new device `/dev/video0` appeared.
+Also check, that a new device `/dev/video0` appeared. If not, it might help to load the kernel module manually (`modprobe uvcvideo`)
+
+Now, change the videoCapture c'tor in hello_opencv.cpp again:
+
+    cv::VideoCapture videoCapture(0);
+
+This time, `0` is a number, not a string. This telles OpenCV to get video input from the default video device which is `/dev/video0`, the USB cam. Rebuild and execute and watch the live stream.
