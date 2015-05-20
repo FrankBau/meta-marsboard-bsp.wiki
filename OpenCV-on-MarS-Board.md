@@ -109,7 +109,7 @@ hello_opencv.cpp:
 		while(1)
 		{
 			videoCapture >> image;
-		Demo	if( image.empty() )
+			if( image.empty() )
 			{
 				std::cerr << "failed to get video image, break" << std::endl;
 				break;
@@ -124,16 +124,16 @@ hello_opencv.cpp:
 
 Build as above and set the `DISPLAY` variable. The video should play in a window on the HDMI monitor. In order to see some OpenCV functionality, throw in a Canny edge detector filter just before `imshow`, build and watch again:
 
-    }
-    cv::blur( image, image, cv::Size(3,3) );
-    cv::Canny( image, image, 50, 3*50, 3 );
-    cv::imshow( "image", image );
+        }
+        cv::blur( image, image, cv::Size(3,3) );
+        cv::Canny( image, image, 50, 3*50, 3 );
+        cv::imshow( "image", image );
 
 Note, that this is a pure software (single ARM CortexA9 CPU) processing. You may use `top` to check the CPU load.
 
 You may change the string argument in the videoCapture c'tor to a **web stream**. for reference, we use the [Durian](https://durian.blender.org/) Blender project.
 
-    cv::VideoCapture videoCapture("http://docs.gstreamer.com/media/sintel_trailer-480p.webm");
+        cv::VideoCapture videoCapture("http://docs.gstreamer.com/media/sintel_trailer-480p.webm");
 
 ## Step 3: Use a USB cam
 
