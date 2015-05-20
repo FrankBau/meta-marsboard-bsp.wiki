@@ -4,7 +4,7 @@ There are several ways to configure your Linux distribution for the MarS Board
 
 Take $(BSPDIR)/sources/meta-marsboard-bsp/recipes-images/image-multimedia-full/image-multimedia-full.bb as an example.
 
-When you edit/change an existing image recipe you might not be able to commit your changes because you don't have write access to the repository where the recipe is from. You may fork that layer repo, add your own branch or write your own image recipe in your own "layer":http://www.openembedded.org/wiki/Layers_FAQ .
+When you edit/change an existing image recipe you might not be able to commit your changes because you don't have write access to the repository where the recipe is from. You may fork that layer repo, add your own branch or write your own image recipe in your own [layer](http://www.openembedded.org/wiki/Layers_FAQ) .
 
 Try a few of the following examples:
 
