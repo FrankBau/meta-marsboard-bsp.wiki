@@ -120,9 +120,11 @@ hello_opencv.cpp:
 		return 0;
 	}
 
-Build as above and set the DISPLAY variable. The video should play in a window on the HDMI monitor. In order to see some OpenCV functionality, throw in a Canny edge detector filter just before @imshow@:
+Build as above and set the DISPLAY variable. The video should play in a window on the HDMI monitor. In order to see some OpenCV functionality, throw in a Canny edge detector filter just before `imshow`, build and watch again:
 
     }
     cv::blur( image, image, cv::Size(3,3) );
     cv::Canny( image, image, 50, 3*50, 3 );
     cv::imshow( "image", image );
+
+Note, that this is a pure software (single ARM CortexA9 CPU) processing. You may use `top` to check the CPU load.
