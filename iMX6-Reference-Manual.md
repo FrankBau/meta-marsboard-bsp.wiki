@@ -1,1 +1,1 @@
-The iMX6 Reference Manual is the file IMX6DQRM.pdf available from http://www.freescale.com/iMX6
+The iMX6 Reference Manual is the file IMX6DQRM.pdf available from http://www.freescale.com/webapp/sps/site/prod_summary.jsp?code=i.MX6D
