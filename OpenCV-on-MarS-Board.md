@@ -57,9 +57,9 @@ This example does nothing at run-time. It just makes sure that compiling, linkin
 
 ## Step 1: Using Video Output
 
-A HDMI monitor needs to connected to the MarS Board. It should already be connected during boot because the driver will test the i2c connection to the monitor and may fail if you connect the monitor later.
+A HDMI monitor needs to be connected to the MarS Board. It should already be connected during boot because the driver will test the i2c connection to the monitor and may fail if you connect the monitor later.
 
-If you don't succeed with a HDMI monitor you will still find the file image.png on the microSD card.
+If you don't succeed with a HDMI monitor, you will still find the file image.png on the microSD card.
  
 Add a few lines to hello_opencv.cpp:
 
@@ -86,7 +86,7 @@ You should see
 
 ## Step 2: Using Video Input
 
-Put a **video file** on the target, preferably H.264 encoded video in a .mp4 container. For reference, big_buck_bunny_480p_h264.mp4 from https://peach.blender.org/download/ was copied to /home/root.
+Put a **video file** on the target, preferably H.264 encoded video in a .mp4 container. For reference, `big_buck_bunny_480p_h264.mp4` from `https://peach.blender.org/download/` was copied to `/home/root`.
 Note that OpenCV relies on `libav` for video demultiplexing and decoding. Therefore not all combinations of video codecs and container formats may work.
 
 hello_opencv.cpp:
@@ -122,7 +122,7 @@ hello_opencv.cpp:
 		return 0;
 	}
 
-Build as above and set the DISPLAY variable. The video should play in a window on the HDMI monitor. In order to see some OpenCV functionality, throw in a Canny edge detector filter just before `imshow`, build and watch again:
+Build as above and set the `DISPLAY` variable. The video should play in a window on the HDMI monitor. In order to see some OpenCV functionality, throw in a Canny edge detector filter just before `imshow`, build and watch again:
 
     }
     cv::blur( image, image, cv::Size(3,3) );
@@ -156,4 +156,4 @@ Now, change the videoCapture c'tor in hello_opencv.cpp again:
 
     cv::VideoCapture videoCapture(0);
 
-This time, `0` is a number, not a string. This telles OpenCV to get video input from the default video device which is `/dev/video0`, the USB cam. Rebuild and execute and watch the live stream.
+This time, `0` is a number, not a string. This tells OpenCV to get video input from the default video device which is `/dev/video0`, the USB cam. Rebuild and execute and watch the live stream.
