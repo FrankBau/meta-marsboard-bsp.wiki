@@ -120,4 +120,9 @@ hello_opencv.cpp:
 		return 0;
 	}
 
-Build as above and set the DISPLAY variable. The film should play in a window on the HDMI monitor. 
+Build as above and set the DISPLAY variable. The video should play in a window on the HDMI monitor. In order to see some OpenCV functionality, throw in a Canny edge detector filter just before @imshow@:
+
+    }
+    cv::blur( image, image, cv::Size(3,3) );
+    cv::Canny( image, image, 50, 3*50, 3 );
+    cv::imshow( "image", image );
