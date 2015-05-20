@@ -2,11 +2,14 @@
 
 There are many ways to build a Linux image, we use the [[Yocto]] approach with which you can tailor your own embedded Linux distribution.
 
-The user on the Linux host must be able to get root access for 
+A desktop Linux *build host* is needed. 
+
+For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more. But: it's really worth it.
+
+The user on the build host must be able to get root access for 
 * installing software (sudo apt-get install ...)
 * [[Prepare SD card]] (dd, mount, fdisk, ...)
 
-For testing, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more. But: it's really worth it.
 
 ## Setup Linux Build Host
 
