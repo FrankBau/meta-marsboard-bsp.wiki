@@ -2,7 +2,7 @@
 
 There are many ways to build a Linux image, we use the [[Yocto]] approach with which you can tailor your own embedded Linux distribution.
 
-A desktop Linux **build host** is needed for cross-compilation and building all packages and the embedded Linux image. For reference, a Ubuntu 14.04 on a machine with 64-Bit i7 quad-core CPU, 32 GB of main memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more on this machine.
+A desktop Linux **build host** is needed for cross-compilation and building all packages and the embedded Linux image. For reference, Ubuntu 14.04 on a 64-Bit machine with i7 quad-core CPU, 32 GB of main memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more on this machine.
 
 Using a fast laptop is also possible. Using a *virtual machine* is nearly impossible because the build process needs fast CPUs, lots of memory and a fast disk.  
 
