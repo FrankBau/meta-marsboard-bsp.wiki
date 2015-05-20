@@ -87,6 +87,7 @@ You should see
 ## Step 2: Using Video Input
 
 Put a **video file** on the target, preferably H.264 encoded video in a .mp4 container. For reference, big_buck_bunny_480p_h264.mp4 from https://peach.blender.org/download/ was copied to /home/root.
+Note that OpenCV relies on `libav` for video demultiplexing and decoding. Therefore not all combinations of video codecs and container formats may work.
 
 hello_opencv.cpp:
 
