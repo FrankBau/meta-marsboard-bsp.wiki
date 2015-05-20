@@ -10,4 +10,5 @@ The source folder is `git`, the build folder should be `../build` and the toolch
 
 Now, you can check the configuration, change it (**configure**)and finally **generate** a new set of Makefiles. 
 Exit cmake-gui.
-Switch to the build folder `../build` where the Makefiles were generated. Enter 
+Switch to the build folder `../build` where the Makefiles were generated. 
+Enter make and watch the build process. 
