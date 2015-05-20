@@ -19,7 +19,7 @@ Notice that the image is quite large. In the rootfs you find the following new f
 * include files in `/usr/include/opencv2`
 * libraries in `/usr/lib/libopencv*`
 
-# Example 1: compile and link on the target
+# Example 1: Compile and Link on the Target
 
 On the target, create two files in a new folder:
 
@@ -54,7 +54,7 @@ Now, build hello_opencv by executing make and starting the generated executable.
 
 This example does nothing at run-time. It just makes sure that compiling, linking and loading some opencv libraries works fine.
 
-# Example 2: Using video output
+# Example 2: Using Video Output
 
 A HDMI monitor needs to connected to the MarS Board. It should already be connected during boot because the driver will test the i2c connection to the monitor and may fail if you connect the monitor later.
 
@@ -82,3 +82,42 @@ You should see
 * a black "terminal" window with a shell prompt before the demo starts
 * a 320x240 pixel blue rectangle in another window titled "image" while the demo is running
 * the black "terminal" window again, after the demo has finished
+
+# Example 3: Using Video Input
+
+Put a video file on the target, preferably H.264 encoded video in a .mp4 container. For reference, big_buck_bunny_480p_h264.mp4 from https://peach.blender.org/download/ was copied to /home/root.
+
+hello_opencv.cpp:
+
+	#include <iostream>
+
+	#include <opencv2/core/core.hpp>
+	#include <opencv2/highgui/highgui.hpp>
+
+	int main()
+	{
+		cv::VideoCapture videoCapture("/home/root/big_buck_bunny_480p_h264.mp4");
+		if( !videoCapture.isOpened() )
+		{
+			std::cerr << "failed to open video capture, exit" << std::endl;
+			return -1;
+		}
+		
+		cv::Mat image;
+		while(1)
+		{
+			videoCapture >> image;
+			if( image.empty() )
+			{
+				std::cerr << "failed to get video image, break" << std::endl;
+				break;
+			}
+			cv::imshow( "image", image );
+			int c = cv::waitKey(1);
+			if( c=='x' )
+				break;
+		}
+		return 0;
+	}
+
+Build as above and set the DISPLAY variable. The film should play in a window on the HDMI monitor. 
