@@ -8,7 +8,8 @@ optional:
 * a HDMI monitor for video output 
 * an USB keyboard and mouse for text input (e.g. `waitKey`)
 * a video file for testing
-* a camera for live video input
+* a USB UVC (USB Video Class) compatible cam for live video input
+* a network connection for easier access to the target (`ssh`, `scp`) and web streaming
 
 # Procedure
 
@@ -131,4 +132,21 @@ Note, that this is a pure software (single ARM CortexA9 CPU) processing. You may
 
 You may change the string argument in the videoCapture c'tor to a **web stream**. for reference, we use the [Durian](https://durian.blender.org/) Blender project.
 
-   cv::VideoCapture videoCapture("http://docs.gstreamer.com/media/sintel_trailer-480p.webm");
+    cv::VideoCapture videoCapture("http://docs.gstreamer.com/media/sintel_trailer-480p.webm");
+
+## Step 3: Use a USB cam
+
+Most USB cams are now UVC compatible. The UVC driver should already be included in the kernel. If not, check your kernel configuration on the build host with `bitbake -c menuconfig virtaul/kernel`
+
+Connect the camera to a USB port on MarS Board. On the system console, a message like this should appear:
+
+    root@marsboard:~# usb 1-1.2: new high-speed USB device number 3 using ci_hdrc
+
+Check, that the cam is on the USB bus:
+
+    root@marsboard:~# lsusb
+    Bus 001 Device 003: ID 045e:0772 Microsoft Corp. LifeCam Studio
+    Bus 001 Device 002: ID 1a40:0101 Terminus Technology Inc. 4-Port HUB
+    Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+
+Also check, that a new device `/dev/video0` appeared.
