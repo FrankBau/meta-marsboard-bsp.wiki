@@ -136,7 +136,7 @@ You may change the string argument in the videoCapture c'tor to a **web stream**
 
 ## Step 3: Use a USB cam
 
-Most USB cams are now UVC compatible. The UVC driver should already be included in the kernel. If not, check your kernel configuration on the build host with `bitbake -c menuconfig virtaul/kernel`
+Most USB cams are now UVC compatible. The UVC driver should already be included in the kernel. If not, check your kernel configuration on the build host with `bitbake -c menuconfig virtual/kernel`. The config entry `USB_VIDEO_CLASS` should be enabled.
 
 Connect the camera to a USB port on MarS Board. On the system console, a message like this should appear:
 
