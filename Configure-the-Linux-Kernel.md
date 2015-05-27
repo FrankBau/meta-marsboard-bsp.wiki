@@ -13,10 +13,12 @@ A new shell will open and put you to the kernel source folder:
 
     root@FrankBuntuSSD:~/MarSBoard/fido/build/tmp/work-shared/marsboard/kernel-source# 
 
-Now you can use `make` to re-build the kernel as described here
+Now you can use `make` to (re-)build the kernel or `make help` to see more make targets.
 
-Note, that the **output** is possibly in another folder (like `../kernel-build-artifacts/` ) which must be specified on the make command line. 
+Note that, depending on your kernel, the **output** is possibly in another folder (like `../kernel-build-artifacts/` ) which must be specified on the make command line using `KDIR`. 
 
 Examples:
-
- 
+- `make KDIR=../kernel-build-artifacts/` build the kernel
+- `make KDIR=../kernel-build-artifacts/ menuconfig` configure the kernel
+- `make KDIR=../kernel-build-artifacts/ imx6q-marsboard.dtb` build a specific device tree blob
+- `make make KDIR=../kernel-build-artifacts/ modules M=/home/frank/my_module` build a loadable kernel module "out-of-tree"
