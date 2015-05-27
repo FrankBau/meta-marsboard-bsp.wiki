@@ -1,7 +1,6 @@
 Prerequisites:
 
-* a working [[bitbake]] environment
-
+* a working [[bitbake shell]]
 
 ### using a devshell
 
@@ -22,3 +21,10 @@ Examples:
 - `make KDIR=../kernel-build-artifacts/ menuconfig` configure the kernel
 - `make KDIR=../kernel-build-artifacts/ imx6q-marsboard.dtb` build a specific device tree blob
 - `make make KDIR=../kernel-build-artifacts/ modules M=/home/frank/my_module` build a loadable kernel module "out-of-tree"
+
+### using bitbake
+
+Some of the make targets are wrapped by the kernel recipe an can be build using bitbake. For example
+
+- `bitbake -c menuconfig virtual/kernel` build the kernel, or
+- `bitbake -c compile-kernelmodules virtual/kernel` build the "in-tree" oadable kernel modules.
