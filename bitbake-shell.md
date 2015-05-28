@@ -17,6 +17,7 @@ this will
 * create the build/conf/bblayers.conf file
 * create some more files 
 
+
     .
     ├── build                  <---- config files, bitbake artefacts (including images, extracted package sources,...)
     ├── downloads              <---- download cache for packages source archives
