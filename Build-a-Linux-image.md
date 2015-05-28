@@ -42,7 +42,7 @@ Open a [[bitbake shell]] (which puts you in the `build` folder of the whole tree
 
 (Use the same branch as for the Freescale Community BSP)
 
-This will create a `meta-marsboard-bsp` folder parallel to the existing meta-* folders. Now, return to the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
+This will create a `meta-marsboard-bsp` folder parallel to the existing `meta-*` folders. Now, return to the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
 
       ${BSPDIR}/sources/meta-fsl-arm \
       ${BSPDIR}/sources/meta-fsl-arm-extra \
@@ -50,9 +50,9 @@ This will create a `meta-marsboard-bsp` folder parallel to the existing meta-* f
       ${BSPDIR}/sources/meta-marsboard-bsp \
     "
 
-There is another important file in the conf subfolder: `local.conf`. It contains many settings (like the MACHINE name) and may also be used to add more packages to images. 
+There is another important file in the `conf` subfolder: `local.conf`. It contains many settings (like the `MACHINE` name) and may also be used to add more packages to images. 
 
-Change the machine definition in `local.conf` to:
+Check resp. change the machine definition in `local.conf`. It should be:
 
       MACHINE ??= 'marsboard'
 
@@ -60,7 +60,7 @@ Change the machine definition in `local.conf` to:
 
 For the first time, you might want to build a tiny image because you quickly see the results. 
 
-open a bitbake shell and enter:
+open a [[bitbake shell]] and enter:
 
     $ bitbake core-image-minimal
 
