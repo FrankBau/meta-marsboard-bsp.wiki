@@ -34,4 +34,4 @@ The existing folder structure will not be changed, but some environment variable
  
 Do not forget the `source` because you want to change the environment of the _current_ shell.
 
-The `MACHINE` name can also be set later by editing the file local.conf in the build/conf folder.
+The `MACHINE` name can also be set later by editing the file `local.conf` in the `build/conf` folder.
