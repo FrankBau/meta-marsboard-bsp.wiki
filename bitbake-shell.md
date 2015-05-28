@@ -13,11 +13,11 @@ this will
 * ask you to accept a Freescale EULA 
 * create the **build** folder where all build results are written to
 * create the **downloads** folder where all downloads are cached
-* create the build/conf/local.conf file
-* create the build/conf/bblayers.conf file
-* create some more files 
+* create the `build/conf/local.conf` file containing the local configuration (like the `MACHINE` name) 
+* create the `build/conf/bblayers.conf` file describing the bitbake layer structure
+* create some more files and set environment variables like `PATH`
 
-ls:
+`ls` shows:
 
     .
     ├── build                  <---- config files, bitbake artefacts (including images, extracted package sources,...)
@@ -26,10 +26,12 @@ ls:
     ├── setup-environment
     └── sources                <---- all bitbake layers (meta-*) and recipes (.bb)
 
-For repeated use (when build is already present), simply enter:
+For repeated use (when `build` is already present), simply enter:
 
     $ source setup-environment build
 
+The existing folder structure will not be changed, but some environment variables will be set.
+ 
 Do not forget the `source` because you want to change the environment of the _current_ shell.
 
 The `MACHINE` name can also be set later by editing the file local.conf in the build/conf folder.
