@@ -37,6 +37,7 @@ Open a [[bitbake shell]] (which puts you in the `build` folder of the whole tree
 
     cd ../sources
     git clone https://github.com/FrankBau/meta-marsboard-bsp
+    cd meta-marsboard-bsp
     git checkout fido
 
 (Use the same branch as for the Freescale Community BSP)
