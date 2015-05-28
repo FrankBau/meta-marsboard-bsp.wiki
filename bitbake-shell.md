@@ -1,5 +1,7 @@
 [[Yocto]] uses the [OpenEmbedded](http://www.openembedded.org/) [[bitbake]] mechanism to build things (images, packages, ...).
 
+Prerequisites: you have set up a Linux build host and installed the Freescale Community BSP Source Code as desribed in [[Build a Linux Image]].
+
 In a terminal window, go to the top-level folder of the installed Yocto build environment (like /home/username/fsl-community-bsp).
 
 The `ls` command shows a folder structure like:
