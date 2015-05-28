@@ -9,7 +9,7 @@ Using a fast laptop is also possible. Using a *virtual machine* is nearly imposs
 The user on the build host must be able to **sudo** for 
 * installing software (sudo apt-get install ...)
 * [[Prepare SD card]] (dd, mount, fdisk, ...)
-* open a system console on the target via terminal program (minicom) 
+* open a system console on the target via a terminal program (recommended: minicom) 
 
 ## Setup Linux Build Host
 
