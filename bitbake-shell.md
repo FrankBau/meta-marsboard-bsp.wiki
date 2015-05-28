@@ -1,8 +1,8 @@
-[[Yocto]] uses the [OpenEmbedded](http://www.openembedded.org/) **bitbake** mechanism to build things (images, packages, ...).
+[[Yocto]] uses the [OpenEmbedded](http://www.openembedded.org/) [[bitbake]] mechanism to build things (images, packages, ...).
 
-In a terminal window, go to the top-level folder of the installed Yocto build environment (like /home/username/fsl-community-bsp-platform).
+In a terminal window, go to the top-level folder of the installed Yocto build environment (like /home/username/fsl-community-bsp).
 
-The ls command shows a folder structure like:
+The `ls` command shows a folder structure like:
 
     .
     ├── build                  <---- config files, bitbake artefacts (including images, extracted package sources,...)
@@ -11,7 +11,7 @@ The ls command shows a folder structure like:
     ├── setup-environment
     └── sources                <---- all bitbake layers (meta-*) and recipes (.bb)
 
-For the first time (when there is no build folder) enter:
+For the first time (when there is no build folder yet) enter:
 
     $ export MACHINE=marsboard
     $ source setup-environment build
@@ -24,4 +24,4 @@ For repeated use (when build is already present), simply enter:
 
 Do not forget the `source` because you want to change the environment of the _current_ shell.
 
-The MACHINE name can also be set by editing the file local.conf in the build/conf folder.
+The `MACHINE` name can also be set by editing the file local.conf in the build/conf folder.
