@@ -19,7 +19,7 @@ This will print the current environment. It is recommended to save the output in
 In most cases, this step is optional and might be useful to reduce the complexity of the environment.
 However, this step is **required**, when you have to **change the MAC address** because U-Boot refuses to change the `ethaddr` variable after it was permanently stored.
 
-The following command sequence will erase the part of the SPI flash wher U-Boot stores its environment.
+The following command sequence will erase the part of the SPI flash where U-Boot stores its environment.
 Note: The SPI-Flash layout is described in the [U-Boot board specific header file](http://git.denx.de/?p=u-boot.git;a=blob;f=include/configs/nitrogen6x.h;h=8ef4b733ca43e93fa67fea79d00c271cbff2984b;hb=f33cdaa4c3da4a8fd35aa2f9a3172f31cc887b35) check `CONFIG_ENV_OFFSET` and `CONFIG_ENV_SECT_SIZE`.
 
     sf probe
