@@ -62,3 +62,5 @@ The sf len parameter is the rounded-up size of u-boot.imx in hex
     sf write 0x10800000 0x400 0x50000   
 
 Switch boot mode to "SPI-NOR boot", reset board and the newly updated u-boot should boot.
+
+Before linux will bot, you must [Set U-BootEnvironment].
