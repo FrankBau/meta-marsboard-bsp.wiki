@@ -1,4 +1,4 @@
-U-Boot stores some environment variables permanently in SPI flash. When U-Boot does not find a valid environment in SPI flash, e.g. after a new installation or a flash erase, it uses some built-in defaults. Those defaults are not optimal and may not work (e.g. do not boot Linux from microSD) so its time for a change. Its possible to make such a change in the U-Boot sources and you are invited to submit a patch for that. Until this happened, we are using a different approach.  
+U-Boot stores some environment variables permanently in SPI flash. When U-Boot does not find a valid environment in SPI flash, e.g. after a new installation or a flash erase, it uses some built-in defaults. Those defaults are not optimal and may not work (e.g. do not boot Linux from microSD) so it is time for a change. It is possible to make such a change in the U-Boot sources and you are invited to submit a patch for that. Until this happened, we are using a different approach.  
 
 The most important environment variables for booting Linux are:
 
@@ -12,7 +12,7 @@ To set up these environment variables, reset the board and press a key quickly s
 
     printenv
 
-This will print the current environment. Its recommended to save the output in a file on your build host in case you have to restore the original environment or parts of it (like `ethaddr`, the MAC address).
+This will print the current environment. It is recommended to save the output in a file on your build host in case you have to restore the original environment or parts of it (like `ethaddr`, the MAC address).
 
 ### Clear the Environment 
 
