@@ -2,7 +2,7 @@ The stock [[U-Boot]] is too old to be used with a newer Linux kernel like 3.10.1
 
 Note: **this voids your warranty**, so be careful. You might want to save the original U-Boot first (extract it form SPI flash and save it on a microSD card)
 
-Note: Only a known-good (tested!) U-boot should be put in SPI flash because otherwise, the board might not boot at all.  
+Note: Only a known-good (tested!) U-Boot should be put in SPI flash because otherwise, the board might not boot at all. Testing means downloading and executing it by using USB Boot or trusting a stranger.
 
 Prerequisites: 
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
