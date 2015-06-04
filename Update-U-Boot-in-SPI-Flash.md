@@ -39,16 +39,15 @@ In the terminal, check u-boot version and find the u-boot.imx file on sd-card:
     ==> ver
     ==> ext2ls mmc 0:2 / 
 
-The device:partion may vary, depending on u-boot version. If u-boot "hangs", re-boot and try other device:partition
+The device:partion may vary, depending on U-Boot version. If U-Boot "hangs", re-boot and try other device:partition
 
 Note: U-Boot could also be on partition 1 (FAT). In that case use fatload mmc 0:1
 
-Load u-boot.imx file into memory, starting at address 10800000
+Load u-boot.imx file into memory, starting at address 0x10800000
 
-This is the address normally used for the linux kernel, so we know there is plenty of free memory available. 
-(Advanced: use bdinfo to locate memory.)
+This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use bdinfo to locate memory.)
 
-    ==> ext2load mmc 0:2 10800000 /u-boot.imx                               
+    ==> ext2load mmc 0:2 0x10800000 /u-boot.imx                               
     295172 bytes read in 133 ms (2.1 MiB/s)   
 
 Note: If u-boot.imx has a different size, you **must adjust the length parameters** (_0x50000_) in the following commands. 
@@ -64,5 +63,4 @@ The sf len parameter is the rounded-up size of u-boot.imx in hex
 Switch boot mode to "SPI-NOR boot", reset board and the newly updated U-Boot should boot.
 
 Before Linux will boot, you must [Set U-Boot Environment].
-
 If you bricked your board, you may recover it by using [[USB OTG Boot]].
