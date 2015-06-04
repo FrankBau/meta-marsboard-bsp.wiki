@@ -58,11 +58,11 @@ Erase SPI-NOR flash and write u-boot.imx
 The sf len parameter is the rounded-up size of u-boot.imx in hex
 
     sf probe
-    sf erase 0 +0x50000  
+    sf erase 0 +0x50 mig000  
     sf write 0x10800000 0x400 0x50000   
 
 Switch boot mode to "SPI-NOR boot", reset board and the newly updated U-Boot should boot.
 
 Before Linux will boot, you must [Set U-Boot Environment].
 
-If you bricked your board, you may recover it by using [USB OTG Boot].
+If you bricked your board, you may recover it by using [[USB OTG Boot]].
