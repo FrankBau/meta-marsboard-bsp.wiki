@@ -2,7 +2,7 @@ U-Boot stores some environment variables permanently in SPI flash. When U-Boot d
 
 The most important environment variables for booting Linux are:
 
-* *bootcmd*: a sequence of U-Boot commands that load the Linux kernel, a .dtb file and start the kernel boot. 
+* *bootcmd*: a sequence of U-Boot commands that load the Linux kernel and a .dtb (Device Tree Blob) file and start the kernel boot. 
 * *bootargs*. aka the Linux Command Line. A set of parameters passed on to the Linux Kernel which are used during boot
 * *ethaddr*: the MAC address of your board passed to Linux
 
