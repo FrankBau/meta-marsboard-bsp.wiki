@@ -12,7 +12,7 @@ To set up these environment variables, reset the board and press a key quickly s
 
    printenv
 
-This will print the current environment. Its recommended to save the output in a file on your build host in case you have to restore the original environment or parts of it (like ethaddr, the MAC address).
+This will print the current environment. Its recommended to save the output in a file on your build host in case you have to restore the original environment or parts of it (like `ethaddr`, the MAC address).
 
 ### Clear the Environment 
 
