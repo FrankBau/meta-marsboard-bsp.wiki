@@ -10,7 +10,7 @@ Prerequisites:
 
 On the build host:
 
-Copy u-boot.imx on a microSD card. You may use the same card that you might have prepared for the Linux image.
+Copy u-boot.imx on a microSD card. You may use the same card that you might have prepared for the Linux image (see [[Build a Linux image]] and [[Prepare SD card]]).
 In the following we assume that the first partition of the micro SD card contains a FAT file system that is mounted as /media/frank/uboot
 
     sudo cp '.../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx' /media/frank/uboot
