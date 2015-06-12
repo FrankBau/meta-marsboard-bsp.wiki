@@ -41,13 +41,12 @@ In the terminal, check u-boot version and find the u-boot.imx file on sd-card:
 
 The device:partion may vary, depending on U-Boot version. If U-Boot "hangs", re-boot and try other device:partition
 
-Load u-boot.imx file into memory, starting at address 0x10800000 This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use bdinfo to locate memory.)
+Load u-boot.imx file into memory, starting at address `0x10800000`. This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use `bdinfo` to locate memory.)
 
     ==> fatload mmc 0:1 0x10800000 /u-boot.imx                               
     334848 bytes read in 32 ms (10 MiB/s)   
 
-Note: If u-boot.imx has a different size, you **must adjust the length parameters** in the following commands. 
-In this example we use a size of 334848 = 0x51C00 bytes.
+Note: If u-boot.imx has a different size, you **must adjust the length parameters** in the following commands. In this example we use a size of 334848 = 0x51C00 bytes.
 
 Erase SPI-NOR flash and write u-boot.imx
 
