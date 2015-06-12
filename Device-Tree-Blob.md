@@ -1,4 +1,4 @@
-The Device Tree describes the hardware (chip and board level). This is especially needed for **platform devices**, i.e. devices which cannot be detected automatically by software (unlike plug-and-play devices like PCI or USB cards). 
+The Device Tree describes the hardware (chip and board level). This is especially needed for **platform devices**, i.e. devices which cannot be detected automatically by software (unlike plug-and-play devices like PCI or USB devices). 
 
 ## Device Tree Structure
 
