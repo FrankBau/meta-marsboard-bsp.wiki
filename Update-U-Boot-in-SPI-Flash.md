@@ -62,5 +62,5 @@ Note that the erase size includes both, the 0x400 bytes in the beginning plus th
 Switch boot mode to "SPI-NOR boot", remove the micro SD card and reset board. 
 The newly updated U-Boot should boot from SPI flash.
 
-Before Linux will boot, you must [Set U-Boot Environment].
-If you bricked your board, you may recover it by using [[USB OTG Boot]].
+Before Linux will boot, you must [[Set U-Boot Environment]].
+If you accidentally bricked your board, you may recover it by using [[USB OTG Boot]].
