@@ -1,14 +1,21 @@
-The Device Tree 
+The Device Tree describes the hardware (chip and board level). This is especially needed for **platform devices**, i.e. devices which cannot be detected automatically by software (unlike plug-and-play devices like PCI or USB cards). 
 
 ## Device Tree Structure
 
-The device tree source file for the MarS Board is located here:
+The device tree source file for the MarS Board is originally located close to the recipe:
+
+<pre>
+ls ../sources/meta-marsboard-bsp/recipes-kernel/linux/linux-marsboard-3.10.53/marsboard/
+defconfig  imx6q-marsboard.dts
+</pre>
+
+and copied to the build folder during the `bitbake -c unpack virtual/kernel` step:
 
 <pre>
 build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts/imx6q-marsboard.dts
 </pre>
 
-It contains *nodes* and node *properties* (key-value pairs). Nodes are hierarchically organized in a tree. At the top level you find the *root node* `/`:
+It contains **nodes** and node **properties** (key-value pairs). Nodes are hierarchically organized in a tree. At the top level you find the **root node** `/`:
 
 <pre>
 / { 
@@ -31,7 +38,7 @@ After the root node you may find sections like
 
 These sections add or modify properties of a node defined elsewhere, often in include files.
 
-For example, `&uart1` designates the node with *label* `uart1`. It is defined in the include file `imx6qdl.dtsi` included by `imx6q.dtsi`. Those include files contain iMX6Q specific on-chip resources:
+For example, `&uart1` designates the node with **label** `uart1`. It is defined in the include file `imx6qdl.dtsi` included by `imx6q.dtsi`. Those include files contain iMX6Q specific on-chip resources:
 
 <pre>
 / {
@@ -41,7 +48,7 @@ For example, `&uart1` designates the node with *label* `uart1`. It is defined in
 		aips-bus@02000000 { /* AIPS1 */
 			...
 			spba-bus@02000000 {
-				...
+				...@
 				uart1: serial@02020000 {
 					compatible = "fsl,imx6q-uart", "fsl,imx21-uart";
 					reg = <0x02020000 0x4000>;
@@ -78,7 +85,9 @@ Note that `&pinctrl_uart1_1` is another label which is also defined in the inclu
 
 ## Device Tree Compilation
 
-The device tree is automatically compiled with `bitbake virtual/kernel`. The output (device tree blob) is
+The device tree is automatically compiled with `bitbake virtual/kernel`. Or, when you have opened a devshell by typing `bitbake -c devshell virtual/kernel`, simply enter: `make imx6q-marsboard.dtb`  
+
+The output (device tree blob) is
 
 <pre>
 build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/build/arch/arm/boot/dts/imx6q-marsboard.dtb
