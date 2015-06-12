@@ -10,12 +10,12 @@ Prerequisites:
 
 On the build host:
 
-Copy u-boot.imx on a microSD card (ext2 compatible or fat file system partition)
+Copy u-boot.imx on a microSD card. You may use the same card that you might have prepared for the Linux image.
+In the following we assume that the first partition of the micro SD card contains a FAT file system that is mounted as /media/frank/uboot
 
-    sudo cp '.../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx' /media/...
+    sudo cp '.../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx' /media/frank/uboot
     sync
-    lsblk
-    sudo umount /dev/...
+    sudo umount /media/frank/uboot
 
 Remove the card and insert it in the target (Mars Board)
 
@@ -23,7 +23,7 @@ Connect MarS Board via USB-OTG and download u-boot.imx via USB (see [[USB-OTG Bo
 
     sudo .../imx_usb .../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx
 
-Connect to MarS Board using the othe mini USB ("debug") port and a terminal program minicom
+Connect to MarS Board using the other mini USB ("debug") port and a terminal program (minicom):
 
     sudo minicom -D/dev/ttyUSB0
     Welcome to minicom 2.7
@@ -37,30 +37,30 @@ Connect to MarS Board using the othe mini USB ("debug") port and a terminal prog
 In the terminal, check u-boot version and find the u-boot.imx file on sd-card:
 
     ==> ver
-    ==> ext2ls mmc 0:2 / 
+    ==> fatls mmc 0:1 / 
 
 The device:partion may vary, depending on U-Boot version. If U-Boot "hangs", re-boot and try other device:partition
 
-Note: U-Boot could also be on partition 1 (FAT). In that case use fatload mmc 0:1
+Load u-boot.imx file into memory, starting at address 0x10800000 This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use bdinfo to locate memory.)
 
-Load u-boot.imx file into memory, starting at address 0x10800000
+    ==> fatload mmc 0:1 0x10800000 /u-boot.imx                               
+    334848 bytes read in 32 ms (10 MiB/s)   
 
-This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use bdinfo to locate memory.)
-
-    ==> ext2load mmc 0:2 0x10800000 /u-boot.imx                               
-    295172 bytes read in 133 ms (2.1 MiB/s)   
-
-Note: If u-boot.imx has a different size, you **must adjust the length parameters** (_0x50000_) in the following commands. 
+Note: If u-boot.imx has a different size, you **must adjust the length parameters** in the following commands. 
+In this example we use a size of 334848 = 0x51C00 bytes.
 
 Erase SPI-NOR flash and write u-boot.imx
 
 The sf len parameter is the rounded-up size of u-boot.imx in hex
 
     sf probe
-    sf erase 0 +0x50 mig000  
-    sf write 0x10800000 0x400 0x50000   
+    sf erase 0 +0x52000
+    sf write 0x10800000 0x400 0x51C00
 
-Switch boot mode to "SPI-NOR boot", reset board and the newly updated U-Boot should boot.
+Note that the erase size includes both, the 0x400 bytes in the beginning plus the 0x51C00 bytes (u-boot.imx size).
+
+Switch boot mode to "SPI-NOR boot", remove the micro SD card and reset board. 
+The newly updated U-Boot should boot from SPI flash.
 
 Before Linux will boot, you must [Set U-Boot Environment].
 If you bricked your board, you may recover it by using [[USB OTG Boot]].
