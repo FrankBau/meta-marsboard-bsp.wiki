@@ -1,4 +1,15 @@
-From a [bitbake shell]] enter
+# Prerequisites
+
+A working OpenCV installation as described here
+
+The purpose of configuration is to fine-tune OpenCV, e.g. 
+* to change CMake settings
+* to add some extra modules
+* to set HW acceleration to the max. possible level. 
+
+# Procedure 
+
+From a [[bitbake shell]] enter
 
     bitbake -c devshell opencv
 
