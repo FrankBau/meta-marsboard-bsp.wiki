@@ -1,4 +1,4 @@
-# Prerequsites:
+# Prerequisites:
 
 * a working bitbake environment on the build host
 * a MarS Board
@@ -13,7 +13,7 @@ optional:
 
 # Procedure
 
-The latest commit contains a recipe `image-multimedia-full-with-opencv`, bitbake that, install and boot it on the target (MarS Board).
+The latest commit contains a recipe `image-multimedia-full-with-opencv`, bitbake that, install and boot it on the target (MarS Board). Note that other images may not contain the OPenCV libs. But, you can re-use packages from already built images when you work in the same bitbake environment.
 
 Notice that the image is quite large. In the rootfs you find the following new folders and files:
 
