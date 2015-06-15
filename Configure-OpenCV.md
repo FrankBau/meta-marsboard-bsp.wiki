@@ -1,6 +1,6 @@
 # Prerequisites
 
-A working OpenCV installation as described here
+A working OpenCV installation as described in [[OpenCV on MarS Board]]
 
 The purpose of configuration is to fine-tune OpenCV, e.g. 
 * to change CMake settings
