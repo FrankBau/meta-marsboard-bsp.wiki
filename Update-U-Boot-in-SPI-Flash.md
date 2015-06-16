@@ -7,6 +7,7 @@ Note: Only a known-good (tested!) U-Boot should be put in SPI flash because othe
 Prerequisites: 
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
 * A u-boot.imx file, see [[Build the U-Boot boot loader]]
+* The imx_usb_loader tool from Boundary Devices installed on your build host (You can download and build it from https://github.com/boundarydevices/imx_usb_loader)
 
 On the build host:
 
