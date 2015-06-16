@@ -4,10 +4,13 @@ Note: **this voids your warranty**, so be careful. You might want to save the or
 
 Note: Only a known-good (tested!) U-Boot should be put in SPI flash because otherwise, the board might not boot at all. Testing means downloading and executing it by using USB Boot or trusting a stranger.
 
-Prerequisites: 
+### Prerequisites
+
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
 * A u-boot.imx file, see [[Build the U-Boot boot loader]]
 * The imx_usb_loader tool from Boundary Devices installed on your build host (You can download and build it from https://github.com/boundarydevices/imx_usb_loader)
+
+### Procedure
 
 On the build host:
 
@@ -53,7 +56,7 @@ Erase SPI-NOR flash and write u-boot.imx
 
 The sf len parameter is the rounded-up size of u-boot.imx in hex
 
-    sf probe
+    sf probe 0
     sf erase 0 +0x52000
     sf write 0x10800000 0x400 0x51C00
 
