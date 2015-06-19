@@ -70,12 +70,4 @@ Whe finished, the file is on the board.
 
 ### Downloading 
  
-t.b.d.
-
-
-
-
-
-
-
-
+On the board, use `lsz filename`
