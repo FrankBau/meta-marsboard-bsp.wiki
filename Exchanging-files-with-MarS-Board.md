@@ -2,9 +2,11 @@ Sometimes you want to upload a file form the build host to the Mars Board or dow
 
 There are several choices
 
-## Use a USB Stick
+## Using a USB Stick
 
-## Use a network connection
+trivial, eh.
+
+## Using a network connection
 
 Many images contain a ssh daemon which allows secure file exchange via a network connection by using the `scp` command. E.g. to upload a file `my_module.ko` from the build host to the home folder of user root on a MarS Board with IP address 123.456.78.90 use
 
