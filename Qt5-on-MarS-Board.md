@@ -1,6 +1,10 @@
-## Prerequisites
+# Prerequisites
+
+## Graphical Backend
 
 For testing, we used a simple fb (framebuffer) graphical backend, i.e. no X11 and no Wayland. Please read [[Choosing a graphical backend]] and change your settings accordingly. This may require a completely clean build!
+
+## HDMI Monitor
 
 A HDMI Monitor was used for testing with a resolution of 1920x1080. Other resolutions will probably work too.
 Note that the monitor should already be connected when the board boots because it might not be detected later on.
@@ -9,6 +13,8 @@ The Linux Command Line in U-Boot should, among others, contain settings
 
     video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24,bpp=32
 
+## Framebuffer Console
+
 In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck) the Framebuffer Console which otherwise will overlay you Qt5 App:
 
     -> Device Drivers                    
@@ -16,13 +22,51 @@ In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck
         -> Console display driver support
            < > Framebuffer Console support
 
-## Procedure 
+# Build an Image with Qt5
+
+## Adding more layers to the bitbake environment
+
+### Add Qt5 Layer
+
+In the sources folder of your bitbake shell enter:
+
+    git clone -b fido https://github.com/meta-qt5/meta-qt5.git
+
+This new layer should be in parallel to the existing meta-* layers.
+
+### Edit bblayers.conf
+
+The new layer an the meta-ruby layer (within meta-openembedded) must be added to the conf/bblayers.conf file which should look like:
+
+    LCONF_VERSION = "6" 
+    BBPATH = "${TOPDIR}" 
+    BSPDIR := "${@os.path.abspath(os.path.dirname(d.getVar('FILE', True)) + '/../..')}" 
+    BBFILES ?= "" 
+    BBLAYERS = " \
+      ${BSPDIR}/sources/poky/meta \
+      ${BSPDIR}/sources/poky/meta-yocto \
+      \
+      ${BSPDIR}/sources/meta-openembedded/meta-oe \
+      ${BSPDIR}/sources/meta-openembedded/meta-multimedia \
+      ${BSPDIR}/sources/meta-openembedded/meta-ruby \
+      \
+      ${BSPDIR}/sources/meta-fsl-arm \
+      ${BSPDIR}/sources/meta-fsl-arm-extra \
+      ${BSPDIR}/sources/meta-fsl-demos \
+      ${BSPDIR}/sources/meta-marsboard-bsp \
+      ${BSPDIR}/sources/meta-qt5 \
+    " 
+
+## Build an Image with Qt
 
 In a bitbake shell on the Linux Build Host, enter the command 
 
     bitbake image-multimedia-full-with-qt
 
-This includes Qt5 in the image together with some examples like [cinemeticexperience](http://quitcoding.com/?page=work), see recipe.
+This includes Qt5 in the image together with some examples like [cinemeticexperience](http://quitcoding.com/?page=work), see recipe. after installing the image on the MarS Board, you may enter
+
+    root@marsboard:~# Qt5_CinematicExperience -platform eglfs
+and watch the demo.
 
 # Cross Compilation of Qt5 Apps
 
