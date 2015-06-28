@@ -25,9 +25,7 @@ In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck
         -> Console display driver support
            < > Framebuffer Console support
 
-# Build an Image with Qt5
-
-## Adding more layers to the bitbake environment
+## Add more layers to the bitbake environment
 
 ### Add Qt5 Layer
 
