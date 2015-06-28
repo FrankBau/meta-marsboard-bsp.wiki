@@ -1,0 +1,15 @@
+There are serveral possibilities to configure a graphical backend for the target:
+* X11
+* Wayland
+* framebuffer
+
+Each graphical backend has its pros and cons. We favor a single full screen app (like a Qt5 app).
+
+The graphical backend must be configured in conf/local.conf because many recipes will configure
+their applications for a specific graphical backend. Add a line to local.conf (if not present):
+
+   DISTRO_FEATURES_remove = "x11 wayland"  
+
+If the DISTRO_FEATURES were changed during the last step, a clean build is necessary. It is recommended that you start to setup a new build environment in a new, empty top level folder say "build_fb":
+
+    source setup-environment build_qt
