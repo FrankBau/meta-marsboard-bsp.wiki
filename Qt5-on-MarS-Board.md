@@ -13,6 +13,9 @@ The Linux Command Line in U-Boot should, among others, contain settings
 
     video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24,bpp=32
 
+See [[Boot Linux]] on how to change and save the Linux Command Line.
+Other video interfaces may work as well, but need a different Linux Command Line. 
+
 ## Framebuffer Console
 
 In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck) the Framebuffer Console which otherwise will overlay you Qt5 App:
