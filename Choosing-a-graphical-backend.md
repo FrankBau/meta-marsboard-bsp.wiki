@@ -3,7 +3,7 @@ There are serveral possibilities to configure a graphical backend for the target
 * Wayland
 * framebuffer
 
-Each graphical backend has its pros and cons. We favor a single full screen app (like a Qt5 app).
+Each graphical backend has its pros and cons. We favor a single full screen app (like a Qt5 app) which calls for framebuffer.
 
 The graphical backend must be configured in conf/local.conf because many recipes will configure
 their applications for a specific graphical backend. Add a line to local.conf (if not present):
