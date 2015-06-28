@@ -30,9 +30,9 @@ This file can be shipped to interested 3rd parties or used on the build host its
 
 For testing, we installed Qt Creator 3.0.1 Based on Qt 5.2.1 (GCC 4.8.2, 64 bit) Built on Apr 9 2014 at 09:12:59 which is available on the download page https://www.qt.io/download/.
 
-A Ubuntu 14.4.10 64-bit host was used for installation. It needed two fixes:
+A Ubuntu 14.4.10 64-bit host was used for installation. It needed two fixes (may be slightly different on your system). Open a shell and enter:
+
 ### Python Path 
-needed fixing:
 
     export PYTHONPATH='/usr/lib/python3.4/:/usr/lib/python3.4/plat-x86_64-linux-gnu/'
 
@@ -41,3 +41,44 @@ had to be installed because the host is 64-bit but the target 32-bit:
 
     sudo apt-get install gdb-multiarch
 
+In the same shell, set the SDK environment and start qtcreaor in the background job:
+
+    source '/usr/local/oecore-x86_64/environment-setup-cortexa9hf-vfp-neon-angstrom-linux-gnueabi'
+    qtcreator &
+
+Now you can setup the SDK in the QtCreator GUI:
+* in Tools > Options > Build& Run
+** in Compilers add: /usr/local/oecore-x86_64/sysroots/x86_64-angstromsdk-linux/usr/bin/arm-angstrom-linux-gnueabi/arm-angstrom-linux-gnueabi-cpp
+** in Debuggers add: /usr/bin/gdb-multiarch
+** in Qt Versions add: /usr/local/oecore-x86_64/sysroots/x86_64-angstromsdk-linux/usr/bin/qt5/qmake
+** in Kits add sysroot: /usr/local/oecore-x86_64/sysroots/cortexa9hf-vfp-neon-angstrom-linux-gnueabi
+* in Tools > Options > Devices add MarsBoard as default for Generic Linux 
+
+## Build a Hello World Project
+
+In QtCreator: File > New File or Project > 
+Choose a Template: Embedded Linux
+Choose Applications, Qt Quick Application
+and continue with the default settings.
+Now, build the Hello World Project
+
+## Remote Debugging
+
+The Hello World Project can be automatically deployed to and executed or debugged on the target.
+A network connection is needed for this.
+
+In QtCreator Deployment settings you should add some environment variables which ensure that the Hello World Project runs smoothly (agian: your settings, e.g. screen resolution) may vary:
+
+    export QT_QPA_PLATFORM=eglfs::fb=/dev/fb2
+    export QT_QPA_EGLFS_FB=/dev/fb2
+    export QT_QPA_EGLFS_WIDTH=1280 
+    export QT_QPA_EGLFS_HEIGHT=720
+
+Now, you can deploy and debug Hello World simply by pressing F5 in QtCreator.
+
+## Further Reading
+
+* http://doc.qt.io/qtcreator/creator-developing-generic-linux.html
+* http://qt-project.org/wiki/i.MX-6
+* Integrate Qt5 into sato image (with many .bb including examples): http://wiki.wandboard.org/Integrate_Qt5_into_yocto_sato_image_on_Wandboard
+* Freescale repo for Freescale boards only: http://git.freescale.com/git/cgit.cgi/imx/fsl-arm-yocto-bsp.git/tree/README?h=imx-3.10.53-1.1.0_ga
