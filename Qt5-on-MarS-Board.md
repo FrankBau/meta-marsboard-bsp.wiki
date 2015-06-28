@@ -31,9 +31,13 @@ This file can be shipped to interested 3rd parties or used on the build host its
 For testing, we installed Qt Creator 3.0.1 Based on Qt 5.2.1 (GCC 4.8.2, 64 bit) Built on Apr 9 2014 at 09:12:59 which is available on the download page https://www.qt.io/download/.
 
 A Ubuntu 14.4.10 64-bit host was used for installation. It needed two fixes:
-* Python Path had to be fixed
+### Python Path 
+needed fixing:
 
     export PYTHONPATH='/usr/lib/python3.4/:/usr/lib/python3.4/plat-x86_64-linux-gnu/'
 
-* gdb-multiarch Debugger had to be installed because the host is 64-bit but the target 32-bit: `sudo apt-get install gdb-multiarch`
+### gdb-multiarch Debugger 
+had to be installed because the host is 64-bit but the target 32-bit: 
+
+    sudo apt-get install gdb-multiarch
 
