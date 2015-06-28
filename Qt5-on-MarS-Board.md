@@ -1,4 +1,24 @@
-In a bitbake shell, enter the command 
+## Prerequisites
+
+For testing, we used a simple fb (framebuffer) graphical backend, i.e. no X11 and no Wayland. Please read [[Choosing a graphical backend]] and change your settings accordingly. This may require a completely clean build!
+
+A HDMI Monitor was used for testing with a resolution of 1920x1080. Other resolutions will probably work too.
+Note that the monitor should already be connected when the board boots because it might not be detected later on.
+
+The Linux Command Line in U-Boot should, among others, contain settings 
+
+    video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24,bpp=32
+
+In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck) the Framebuffer Console which otherwise will overlay you Qt5 App:
+
+    -> Device Drivers                    
+      -> Graphics support                
+        -> Console display driver support
+           < > Framebuffer Console support
+
+## Procedure 
+
+In a bitbake shell on the Linux Build Host, enter the command 
 
     bitbake image-multimedia-full-with-qt
 
@@ -71,12 +91,12 @@ In QtCreator Deployment settings you should add some environment variables which
 
     export QT_QPA_PLATFORM=eglfs::fb=/dev/fb2
     export QT_QPA_EGLFS_FB=/dev/fb2
-    export QT_QPA_EGLFS_WIDTH=1280 
-    export QT_QPA_EGLFS_HEIGHT=720
+    export QT_QPA_EGLFS_WIDTH=1920 
+    export QT_QPA_EGLFS_HEIGHT=1080
 
 Now, you can deploy and debug Hello World simply by pressing F5 in QtCreator.
 
-## Further Reading
+# Further Reading
 
 * http://doc.qt.io/qtcreator/creator-developing-generic-linux.html
 * http://qt-project.org/wiki/i.MX-6
