@@ -8,8 +8,10 @@ Each graphical backend has its pros and cons. We favor a single full screen app 
 The graphical backend must be configured in conf/local.conf because many recipes will configure
 their applications for a specific graphical backend. Add a line to local.conf (if not present):
 
-   DISTRO_FEATURES_remove = "x11 wayland"  
+    DISTRO_FEATURES_remove = "x11 wayland"  
 
-If the DISTRO_FEATURES were changed during the last step, a clean build is necessary. It is recommended that you start to setup a new build environment in a new, empty top level folder say "build_fb":
+If the DISTRO_FEATURES were changed during the last step, a clean build is necessary. It is recommended that you setup a new, empty build folder say "build_fb" in your build environment:
 
     source setup-environment build_qt
+
+This allows to share the same downloads folder for several builds.
