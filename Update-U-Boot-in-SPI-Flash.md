@@ -50,7 +50,7 @@ Load u-boot.imx file into memory, starting at address `0x10800000`. This is the 
     ==> fatload mmc 0:1 0x10800000 /u-boot.imx                               
     334848 bytes read in 32 ms (10 MiB/s)   
 
-Note: If u-boot.imx has a different size, you **must adjust the length parameters** in the following commands. In this example we use a size of 334848 = 0x51C00 bytes.
+Note: If u-boot.imx has a different size, you **must adjust the length parameters** in the following commands. In this example we use a size of 334848 = 0x51C00 bytes. For U-Boot 2015.07-rc2 the size is 404480 (0x62C00) bytes.
 
 Erase SPI-NOR flash and write u-boot.imx
 
