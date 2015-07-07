@@ -54,6 +54,5 @@ While bitbake is running, it's a great time to check the `../source` folder for 
 * https://community.freescale.com/docs/DOC-94849
 * http://aosabook.org/en/yocto.html
 * http://www.openembedded.org/wiki/
-* http://elinux.org/Bitbake_Cheat_Sheet
 * http://www.crashcourse.ca/wiki/index.php/BitBake_Tutorial
 * http://hambedded.org/blog/2012/11/24/from-bitbake-hello-world-to-an-image/
