@@ -47,6 +47,7 @@ While bitbake is running, it's a great time to check the `../source` folder for 
 
 # Further reading
 
+* http://elinux.org/Bitbake_Cheat_Sheet
 * https://www.yoctoproject.org/sites/default/files/elc-e_2013_devday_introyocto_0.pdf
 * http://www.yoctoproject.org/docs/latest/dev-manual/dev-manual.html
 * http://www.yoctoproject.org/docs/latest/bitbake-user-manual/bitbake-user-manual.html
