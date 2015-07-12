@@ -39,17 +39,17 @@ All serial ports described in the .dts are already mapped by the linux kernel to
 
 Their order corresponds to the .dts file: uart1, uart2, uart3. (uart4 and uart5 are not configured).
 
-uart2 is used by the linux terminal for stdin and stdout. This was done in the linux command line (configured from the U-Boot shell). To print the kernel command line, enter:
+uart2 is used by the linux terminal for stdin and stdout. This is defined in the Linux kernel command line (which is passed from the U-Boot boot loader). To print the kernel command line, enter:
 
     root@marsboard:~# cat /proc/cmdline                                             
     console=ttymxc1,115200 root=/dev/mmcblk0p2 rootwait    
   
-To check uart2, enter something on stdin and watch the echon on stdout:
+To check uart2, enter something on stdin and watch the echo on stdout:
 
     root@marsboard:~# echo "Hello from stdin" > /dev/ttymxc1                        
     Hello from stdin   
 
-Similiar, you can check uart1 (/dev/ttymxc0). 
+Similar, you can check uart1 (/dev/ttymxc0). 
 
 You may also use the sysfs entry `/sys/class/tty/ttymxc0/` and the program `stty` to configure the serial port.
 You may use the program `microcom` on the MarS Board to open a serial terminal.  
