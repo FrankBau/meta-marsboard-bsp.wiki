@@ -9,7 +9,7 @@ Control capabilities include:
 * pad speed and slew-rate settings
 * output driver strength
 
-## Device Tree settings
+## Device Tree Settings
 
 The [[Device Tree]] allows to express pad multiplexing and pad control.
 
@@ -44,7 +44,7 @@ The first macro `MX6QDL_PAD_CSI0_DAT8__GPIO5_IO26` does the pad multiplexing. Th
 
 All these mystical macros are defined in file `imx6q-pinfunc.h` in the `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts` folder. 
 
-### pad Control
+### Pad Control
 
 The number `8` after the pad muxing macro refers to the pad control. To understand this value, you may check the [[iMX6 Reference Manual]] for register `IOMUXC_SW_PAD_CTL_PAD_CSI0_DATA08`. The `8` is a bitwise composition of the following:
 
