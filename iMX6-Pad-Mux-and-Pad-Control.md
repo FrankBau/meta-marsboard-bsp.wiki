@@ -46,11 +46,11 @@ All these mystical macros are defined in file `imx6q-pinfunc.h` in the `build/tm
 
 ### pad Control
 
-The number `8` after the pad muxing macro refers to the pad control. To understand this value, you may check the [[iMX6 Reference Manual]] for register `IOMUXC_SW_PAD_CTL_PAD_CSI0_DATA08`. In this example, `8` means 
+The number `8` after the pad muxing macro refers to the pad control. To understand this value, you may check the [[iMX6 Reference Manual]] for register `IOMUXC_SW_PAD_CTL_PAD_CSI0_DATA08`. The `8` is a bitwise composition of the following:
 
-* slow slew rate
-* output drive strength of 150 Ohm at 3.3 V
-* low speed (<50 MHz)
+* (0<<0) : slow slew rate
+* (1<<3) : output drive strength of 150 Ohm at 3.3 V
+* (0<<6) : low speed (<50 MHz)
 
 Besides the [[iMX6 Reference Manual]] there is a recent application note "AN5078":http://cache.freescale.com/files/32bit/doc/app_note/AN5078.pdf
 describing the versatile pad control options. 
