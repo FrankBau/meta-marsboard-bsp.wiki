@@ -78,24 +78,26 @@ The following device tree node describes the I2C1 hardware block inside the iMX6
 Further down, in the &iomuxc block are the pad configurations:
 
     &iomuxc { 
-     	...
-	i2c1 {
-		pinctrl_i2c1_1: i2c1grp-1 {
-			fsl,pins = <
-				MX6QDL_PAD_EIM_D21__I2C1_SCL 0x4001b8b1
-				MX6QDL_PAD_EIM_D28__I2C1_SDA 0x4001b8b1
-			>;
-		};
+    	...
+    	i2c1 {
+    		pinctrl_i2c1_1: i2c1grp-1 {
+    			fsl,pins = <
+    				MX6QDL_PAD_EIM_D21__I2C1_SCL 0x4001b8b1
+    				MX6QDL_PAD_EIM_D28__I2C1_SDA 0x4001b8b1
+    			>;
+    		};
 
-		pinctrl_i2c1_2: i2c1grp-2 {
-			fsl,pins = <
-				MX6QDL_PAD_CSI0_DAT8__I2C1_SDA 0x4001b8b1
-				MX6QDL_PAD_CSI0_DAT9__I2C1_SCL 0x4001b8b1
-			>;
-		};
-	};     	
+    		pinctrl_i2c1_2: i2c1grp-2 {
+    			fsl,pins = <
+    				MX6QDL_PAD_CSI0_DAT8__I2C1_SDA 0x4001b8b1
+    				MX6QDL_PAD_CSI0_DAT9__I2C1_SCL 0x4001b8b1
+    			>;
+    		};
+    	};     	
 
-Luckily, the second definition labelled `pinctrl_i2c1_2` matches the Mars Board schematics. I.e. pad muxing and pad control are already defined. In this case, you have to add only a few lines in your .dts file:
+The pad control value is different here (`0x4001b8b1`) because, among others, I2C requires open-drain outputs (Bit 11 set).
+
+Luckily, the second definition labelled `pinctrl_i2c1_2` matches the Mars Board schematics. Pad muxing and pad control are already defined. In this case, you have to add only a few lines to your .dts file:
 
     &i2c1 {
     	clock-frequency = <100000>;
