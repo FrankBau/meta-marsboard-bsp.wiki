@@ -38,9 +38,15 @@ Example:
 
 Lets take pin 38 of MarS Board header J11 as an example. In the MarS Board schematics, this pin is connected to net `I2C1_SDA`. The other end of this net is iMX6 pad `CSI0_DAT8`. Lets say, for example, we don't want to use neither the I²C nor the CSI (display) function of this pad. It should function as a general purpose output. This is done by the line  `MX6QDL_PAD_CSI0_DAT8__GPIO5_IO26	8`.
 
+### Pad Muxing
+
 The first macro `MX6QDL_PAD_CSI0_DAT8__GPIO5_IO26` does the pad multiplexing. The substring `CSI0_DAT8` after the prefix `MX6QDL_PAD_` and before the double underscore refers to the iMX6 pad name and the substring after the double underscore refers to the desired pad function: `GPIO5_IO26`.
 
-The number after the pad muxing macro refers to the pad control. To understand this value, you may check the [[iMX6 Reference Manual]] for register `IOMUXC_SW_PAD_CTL_PAD_CSI0_DATA08`. In this example, 8 means 
+All these mystical macros are defined in file `imx6q-pinfunc.h` in the `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts` folder. 
+
+### pad Control
+
+The number `8` after the pad muxing macro refers to the pad control. To understand this value, you may check the [[iMX6 Reference Manual]] for register `IOMUXC_SW_PAD_CTL_PAD_CSI0_DATA08`. In this example, `8` means 
 
 * slow slew rate
 * output drive strength of 150 Ohm at 3.3 V
