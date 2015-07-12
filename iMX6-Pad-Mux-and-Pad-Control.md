@@ -61,9 +61,9 @@ There are two special values:
 
 ### Using non-GPIO Pad Functions
 
-If you want to use, say the I²C pad function for pin 38 of MarS Board header J11, things are easier. Many pad settings are already define in the include file `imx6qdl.dtsi` (same folder as dts: build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts/). Lets check that out:
+If you want to use, say the I²C pad function for pin 38 of MarS Board header J11, things are easier. Many pad settings are already define in the include file `imx6qdl.dtsi` (same folder as dts: `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts/`). Lets check that out:
 
-The following device tree node describes the I2C1 hardware block inside the iMX6 SoC and a device id in the compatible line (fsl,imx21-i2c):
+The following device tree node describes the I2C1 hardware block inside the iMX6 SoC and two compatible  device ids in the compatible line:
 
     i2c1: i2c@021a0000 { 
     	#address-cells = <1>;
@@ -104,6 +104,6 @@ Luckily, the second definition labelled `pinctrl_i2c1_2` matches the Mars Board 
     	status = "okay";
     };
 
-In some cases, no appropriate pad configuration is pre-defined. So you need to roll our own as it was the case for the GPIO pads above.
+In other cases, no appropriate pad configuration is pre-defined. So you need to roll our own as it was the case for the GPIO pads above. Check the .dts of similar boards for known-good templates.
 
 Note: The driver `i2c-imx.c` in folder `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/drivers/i2c/busses` is compiled into the Linux kernel (see Kernel config) and declares in its `struct of_device_id i2c_imx_dt_ids` that it is compatible with `fsl,imx21-i2c` devices. Therefore, the Linux kernel loads it and your newly defined I2C device is functional.  
