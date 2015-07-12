@@ -55,7 +55,43 @@ The number `8` after the pad muxing macro refers to the pad control. To understa
 Besides the [[iMX6 Reference Manual]] there is a recent application note "AN5078":http://cache.freescale.com/files/32bit/doc/app_note/AN5078.pdf
 describing the versatile pad control options. 
 
-There are two special values. 
-
+There are two special values:
 * 0x80000000 means: pad already configured, e.g. by the boot loader
 * Bit 30 set to 1 means: software input on (SION) whcih means that the logical value of an output can be read back (see this post for discussion: http://permalink.gmane.org/gmane.linux.ports.arm.kernel/295260)   
+
+### using non-GPIO pad functions
+
+If you want to use, say the I²C pad function for pin 38 of MarS Board header J11, things are easier. Many pad settings are already define in the include file `imx6qdl.dtsi` (same folder as dts: build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts/). Lets check that out:
+
+The following device tree node describes the I2C1 hardware block inside the iMX6 SoC and a device id in the compatible line (fsl,imx21-i2c):
+
+    i2c1: i2c@021a0000 { 
+    	#address-cells = <1>;
+    	#size-cells = <0>;
+    	compatible = "fsl,imx6q-i2c", "fsl,imx21-i2c";
+    	reg = <0x021a0000 0x4000>;
+    	interrupts = <0 36 0x04>;
+    	clocks = <&clks 125>;
+    	status = "disabled";
+    }; 
+
+Further down, in the &iomuxc block are the pad configurations:
+
+    &iomuxc { 
+     	...
+	i2c1 {
+		pinctrl_i2c1_1: i2c1grp-1 {
+			fsl,pins = <
+				MX6QDL_PAD_EIM_D21__I2C1_SCL 0x4001b8b1
+				MX6QDL_PAD_EIM_D28__I2C1_SDA 0x4001b8b1
+			>;
+		};
+
+		pinctrl_i2c1_2: i2c1grp-2 {
+			fsl,pins = <
+				MX6QDL_PAD_CSI0_DAT8__I2C1_SDA 0x4001b8b1
+				MX6QDL_PAD_CSI0_DAT9__I2C1_SCL 0x4001b8b1
+			>;
+		};
+	};     	
+
