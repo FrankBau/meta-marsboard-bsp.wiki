@@ -9,7 +9,7 @@ Control capabilities include:
 * pad speed and slew-rate settings
 * output driver strength
 
-## Device Tree Settings
+## Device Tree Settings for GPIO Pads
 
 The [[Device Tree]] allows to express pad multiplexing and pad control.
 
@@ -59,7 +59,7 @@ There are two special values:
 * 0x80000000 means: pad already configured, e.g. by the boot loader
 * Bit 30 set to 1 means: software input on (SION) whcih means that the logical value of an output can be read back (see this post for discussion: http://permalink.gmane.org/gmane.linux.ports.arm.kernel/295260)   
 
-### using non-GPIO pad functions
+### Using non-GPIO Pad Functions
 
 If you want to use, say the I²C pad function for pin 38 of MarS Board header J11, things are easier. Many pad settings are already define in the include file `imx6qdl.dtsi` (same folder as dts: build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/arch/arm/boot/dts/). Lets check that out:
 
@@ -95,3 +95,15 @@ Further down, in the &iomuxc block are the pad configurations:
 		};
 	};     	
 
+Luckily, the second definition labelled `pinctrl_i2c1_2` matches the Mars Board schematics. I.e. pad muxing and pad control are already defined. In this case, you have to add only a few lines in your .dts file:
+
+    &i2c1 {
+    	clock-frequency = <100000>;
+    	pinctrl-names = "default";
+    	pinctrl-0 = <&pinctrl_i2c1_2>;
+    	status = "okay";
+    };
+
+In some cases, no appropriate pad configuration is pre-defined. So you need to roll our own as it was the case for the GPIO pads above.
+
+Note: The driver `i2c-imx.c` in folder `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.10.53-r0/git/drivers/i2c/busses` is compiled into the Linux kernel (see Kernel config) and declares in its `struct of_device_id i2c_imx_dt_ids` that it is compatible with `fsl,imx21-i2c` devices. Therefore, the Linux kernel loads it and your newly defined I2C device is functional.  
