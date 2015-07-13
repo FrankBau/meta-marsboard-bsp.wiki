@@ -9,6 +9,9 @@ Control capabilities include:
 * pad speed and slew-rate settings
 * output driver strength
 
+| Bit | 17 | 16 | 15 | 14 | 13 | 12 | 11 | 10 | 9 | 8 | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 |
+----
+
 ## Device Tree Settings for GPIO Pads
 
 The [[Device Tree]] allows to express pad multiplexing and pad control.
