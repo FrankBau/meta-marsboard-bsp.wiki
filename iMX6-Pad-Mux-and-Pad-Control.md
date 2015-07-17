@@ -1,13 +1,44 @@
 ## Pad Control
 
-The **electrical behaviour** of most iMX6 pads can be controlled by pad control registers. This is described in detail in the "IOMUX Controller (IOMUXC)" chapter of the [[iMX6 Reference Manual]]. 
+The **electrical behaviour** of most iMX6 pads can be controlled by pad control registers. This is described in full detail in the "IOMUX Controller (IOMUXC)" chapter of the [[iMX6 Reference Manual]]. 
 
 Control capabilities include:
 * optional hysteresis (Schmitt-Trigger input)
-* optional pull-down or pull-up resistors
-* optional open-drain output
-* pad speed and slew-rate settings
-* output driver strength
+* optional pull-down or pull-up resistors (PUS, PUE, PKE)
+* optional open-drain output (ODE)
+* pad speed and slew-rate settings (SPEED, SRE)
+* output driver strength (DSE)
+
+Here is an excerpt of Frescale's iomux-v3.h defining the individual values:
+
+```C
+#define PAD_CTL_HYS                     (1 << 16)
+
+#define PAD_CTL_PUS_100K_DOWN           (0 << 14)
+#define PAD_CTL_PUS_47K_UP              (1 << 14)
+#define PAD_CTL_PUS_100K_UP             (2 << 14)
+#define PAD_CTL_PUS_22K_UP              (3 << 14)
+
+#define PAD_CTL_PUE                     (1 << 13)
+#define PAD_CTL_PKE                     (1 << 12)
+#define PAD_CTL_ODE                     (1 << 11)
+
+#define PAD_CTL_SPEED_LOW               (1 << 6)
+#define PAD_CTL_SPEED_MED               (2 << 6)
+#define PAD_CTL_SPEED_HIGH              (3 << 6)
+
+#define PAD_CTL_DSE_DISABLE             (0 << 3)
+#define PAD_CTL_DSE_240ohm              (1 << 3)
+#define PAD_CTL_DSE_120ohm              (2 << 3)
+#define PAD_CTL_DSE_80ohm               (3 << 3)
+#define PAD_CTL_DSE_60ohm               (4 << 3)
+#define PAD_CTL_DSE_48ohm               (5 << 3)
+#define PAD_CTL_DSE_40ohm               (6 << 3)
+#define PAD_CTL_DSE_34ohm               (7 << 3)
+
+#define PAD_CTL_SRE_FAST                (1 << 0)
+#define PAD_CTL_SRE_SLOW                (0 << 0)
+```
 
 ## Device Tree Settings for GPIO Pads
 
