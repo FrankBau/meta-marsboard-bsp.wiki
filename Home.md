@@ -11,5 +11,6 @@ Welcome to **meta-marsboard-bsp** which
 You might want to continue reading [[Build a Linux image]].
 You might also check the individual wiki pages listed on the right and jump to your topic of interest.
 
-Other MarS Board ressources:
+### Other MarS Board Ressources
+
 * https://github.com/essensium-mind 
