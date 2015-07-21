@@ -1,6 +1,6 @@
 ## Pad Control
 
-The **electrical behaviour** of most iMX6 pads can be controlled by pad control registers. This is described in full detail in the "IOMUX Controller (IOMUXC)" chapter of the [[iMX6 Reference Manual]]. 
+The **electrical behaviour** of most iMX6 pads can be controlled by pad control registers. This is described in full detail in the "IOMUX Controller (IOMUXC)" chapter of the [[iMX6 Reference Manual]]. There are also docs for Linux: http://lxr.free-electrons.com/source/Documentation/devicetree/bindings/pinctrl/fsl,imx6q-pinctrl.txt
 
 Control capabilities include:
 * optional hysteresis (Schmitt-Trigger input)
