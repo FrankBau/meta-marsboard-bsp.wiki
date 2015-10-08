@@ -11,7 +11,10 @@ Welcome to **meta-marsboard-bsp** which
 ### Getting Started
 
 You might want to continue reading
+
+* [[Build the U Boot boot loader]]
 * [[Build a Linux image]]
+
 
 You might also check the **individual wiki** pages **listed on the right** and jump to your topic of interest.
 
