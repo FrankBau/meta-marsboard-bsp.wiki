@@ -13,6 +13,7 @@ Welcome to **meta-marsboard-bsp** which
 You might want to continue reading
 
 * [[Build the U Boot boot loader]]
+* [[Update U-Boot in SPI Flash]]
 * [[Build a Linux image]]
 * [[Prepare SD card]]
 
