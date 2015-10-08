@@ -8,8 +8,12 @@ Welcome to **meta-marsboard-bsp** which
 
 * extends the [Freescale Community BSP](http://freescale.github.io) to work with the MarS Board.
 
-You might want to continue reading [[Build a Linux image]].
-You might also check the individual wiki pages listed on the right and jump to your topic of interest.
+### Getting Started
+
+You might want to continue reading
+* [[Build a Linux image]]
+
+You might also check the **individual wiki** pages **listed on the right** and jump to your topic of interest.
 
 ### Other MarS Board Ressources
 
