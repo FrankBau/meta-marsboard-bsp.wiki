@@ -16,8 +16,9 @@ You might want to continue reading
 * [[Update U-Boot in SPI Flash]]
 * [[Build a Linux image]]
 * [[Prepare SD card]]
+* [[Boot Linux]]
 
-You might also check the **individual wiki** pages **listed on the right** and jump to your topic of interest.
+You might also check the **individual wiki** pages **listed on the right** and directly jump to your topic of interest.
 
 ### Other MarS Board Ressources
 
