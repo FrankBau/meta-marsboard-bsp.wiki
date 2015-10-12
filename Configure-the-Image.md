@@ -22,4 +22,4 @@ This is similar to the above, but changes here will affect **all images** that y
 
 This is quick because only the package is built, not a whole rootfs. You may install the .rpm packages which are generated during by bitbake or even setup your own package server. 
  
-There are "Hello World" recipes in the Yocto Reference Manual and on your disk $(BSPDIR)/sources/poky/documentation/ref-manual/examples.
+There are "**Hello World**" recipes in the Yocto Reference Manual and on your disk $(BSPDIR)/sources/poky/documentation/ref-manual/examples.
