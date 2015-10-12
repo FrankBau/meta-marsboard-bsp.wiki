@@ -1,5 +1,5 @@
 Prerequisites:
-* [[Setting up the Build Environment}}
+* [[Setting up the Build Environment]]
 
 You can build U-Boot in several ways. The recommended way is to use a bitbake recipe which is already included in the `meta-marsboard-bsp` layer.
 
