@@ -20,10 +20,14 @@ The source code from the Freescale Community BSP located at https://github.com/F
 Read and follow the README from https://github.com/Freescale/fsl-community-bsp-platform/tree/master.
 The last instructions will setup the fsl-community-bsp (meta-)source code:
 
-    mkdir fsl-community-bsp-platform
-    cd fsl-community-bsp-platform
+    mkdir mars
+    cd mars
     repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b fido
     repo sync 
+
+The top level directory (in this example: mars) is called **BSPDIR** in yocto.
+
+Note that one cannot move the directory tree to another top level directory later, because the absolute path will be hardcoded in neaarly every build artefact. Choose BSPDIR carefully.
 
 You may repeat `repo sync` later to stay in touch with remote updates. But, be careful not to loose your current work! You may also change to a newer branch as they become available.
 
