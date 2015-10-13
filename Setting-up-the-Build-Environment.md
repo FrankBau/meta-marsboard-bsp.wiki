@@ -76,5 +76,7 @@ Now you are ready to build a first Linux image from the build folder:
 
     bitbake core-image-minimal 
 
+Further Reading:
+
 * [[Build the U Boot boot loader]] or
 * [[Build a Linux image]]
