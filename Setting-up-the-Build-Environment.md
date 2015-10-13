@@ -33,16 +33,23 @@ You may repeat `repo sync` later to stay in touch with remote updates. But, be c
 
 ## Add the MarS Board layer
 
-The fsl-community-bsp-platform supports a number of boards, but not the MarS Board. So, before building an image you need to install the MarS Board layer from https://github.com/FrankBau/meta-marsboard-bsp :
+It's assumed you are in BSPDIR.
 
-Open a [[bitbake shell]] (which puts you in the `build` folder of the whole tree), enter:
-
-    cd ../sources
+    cd sources
     git clone -b fido https://github.com/FrankBau/meta-marsboard-bsp
 
 (Use the same branch as for the Freescale Community BSP)
 
-This will create a `meta-marsboard-bsp` folder parallel to the existing `meta-*` folders. Now, return to the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
+This will create a `meta-marsboard-bsp` folder parallel to the existing `meta-*` folders. 
+
+Now, return to the BSPDIR and enter
+
+  MACHINE=marsboard source setup-environment build
+
+This will create a `build` folder where all build artefacts will be created. That folder also contains
+some configuration fiiles which need to be adapted next.
+
+Goto the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
 
       ${BSPDIR}/sources/meta-fsl-arm \
       ${BSPDIR}/sources/meta-fsl-arm-extra \
