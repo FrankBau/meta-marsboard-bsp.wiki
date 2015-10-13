@@ -20,6 +20,8 @@ The source code from the Freescale Community BSP located at https://github.com/F
 Read and follow the README from https://github.com/Freescale/fsl-community-bsp-platform/tree/master.
 The last instructions will setup the fsl-community-bsp (meta-)source code:
 
+    mkdir fsl-community-bsp-platform
+    cd fsl-community-bsp-platform
     repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b fido
     repo sync 
 
@@ -32,9 +34,7 @@ The fsl-community-bsp-platform supports a number of boards, but not the MarS Boa
 Open a [[bitbake shell]] (which puts you in the `build` folder of the whole tree), enter:
 
     cd ../sources
-    git clone https://github.com/FrankBau/meta-marsboard-bsp
-    cd meta-marsboard-bsp
-    git checkout fido
+    git clone -b fido https://github.com/FrankBau/meta-marsboard-bsp
 
 (Use the same branch as for the Freescale Community BSP)
 
