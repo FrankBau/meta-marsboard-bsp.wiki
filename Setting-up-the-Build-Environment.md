@@ -51,3 +51,12 @@ There is another important file in the `conf` subfolder: `local.conf`. It contai
 Check resp. change the machine definition in `local.conf`. It should be:
 
       MACHINE ??= 'marsboard'
+
+This is also the right moment to change DISTRO_FEATURES. This depends on your project.
+For example, I prefer to use a plain framebuffer for HDMI output, not a windowing system.
+to achieve this, add a line:
+
+    # we are using framebuffer but no windowing system
+    DISTRO_FEATURES_remove = "x11 wayland"
+
+You may change DISTRO_FEATURES later. But, after changing it, a clean build of all packages is required because certain DISTRO_FEATURES trigger reconfiguration of many packages.
