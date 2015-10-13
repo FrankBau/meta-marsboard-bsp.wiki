@@ -72,7 +72,9 @@ to achieve this, add a line:
 
 You may change DISTRO_FEATURES later. But, after changing it, a clean build of all packages is required because certain DISTRO_FEATURES trigger reconfiguration of many packages.
 
-Now you are ready to 
+Now you are ready to build a first Linux image from the build folder:
+
+    bitbake core-image-minimal 
 
 * [[Build the U Boot boot loader]] or
 * [[Build a Linux image]]
