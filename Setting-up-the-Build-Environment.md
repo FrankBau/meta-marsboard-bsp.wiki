@@ -60,3 +60,8 @@ to achieve this, add a line:
     DISTRO_FEATURES_remove = "x11 wayland"
 
 You may change DISTRO_FEATURES later. But, after changing it, a clean build of all packages is required because certain DISTRO_FEATURES trigger reconfiguration of many packages.
+
+Now you are ready to 
+
+* [[Build the U Boot boot loader]] or
+* [[Build a Linux image]]
