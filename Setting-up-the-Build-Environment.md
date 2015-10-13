@@ -44,7 +44,7 @@ This will create a `meta-marsboard-bsp` folder parallel to the existing `meta-*`
 
 Now, return to the BSPDIR and enter
 
-  MACHINE=marsboard source setup-environment build
+      MACHINE=marsboard source setup-environment build
 
 This will create a `build` folder where all build artefacts will be created. That folder also contains
 some configuration fiiles which need to be adapted next.
