@@ -6,7 +6,9 @@ Prerequisites:
 * The imx_usb_loader software in your Build Host (https://github.com/boundarydevices/imx_usb_loader)
 * U-Boot image file `u-boot.imx`, see [[Build the U-Boot boot loader]]
 
-Set Boot Mode Switch SW1 into Boot via USB-OTG Position: Jumper 1: OFF, 2: ON
+Set Boot Mode Switch SW1 into Boot via USB-OTG Position: 
+Jumper 1: OFF (towards the iMX)
+Jumper 2:  ON (towards the network plug)
 
 Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
 
