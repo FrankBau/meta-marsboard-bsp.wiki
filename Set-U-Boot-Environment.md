@@ -27,7 +27,7 @@ Note: The SPI-Flash layout is described in the [U-Boot board specific header fil
 
 ### Set the New Environment 
 
-The first line is only neede if the environment was erased. Replace the question marks by a valid MAC address, e.g. the one you printed out earlier.
+The first line is only needed if the environment was erased. Replace the question marks by a valid MAC address, e.g. the one you printed out earlier.
 
     setenv ethaddr "??:??:??:??:??:??"
     setenv bootargs "console=ttymxc1,115200 init=/sbin/init rw root=/dev/mmcblk1p2 rootwait video=mxcfb0:dev=hdmi,1920x1080M@60,if=RGB24,bpp=32 fbmem=32M ethaddr=$ethaddr" 
@@ -35,4 +35,6 @@ The first line is only neede if the environment was erased. Replace the question
     saveenv
     boot
 
-If you omit the `saveenv` command, your changes are only effective for the current boot, so you may try out different settings before saving one to flash. 
+The `saveenv` command saves your settings permanently in SPI-Flash. If you omit this command, your changes are only effective for the current boot, so you may try out different settings before saving them to flash. 
+
+The `boot` command requires that a bootable Linux is present on the microSD card.
