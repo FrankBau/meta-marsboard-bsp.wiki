@@ -3,7 +3,7 @@ This is very handy during development and for "unbricking" a board, e.g. when th
 
 Prerequisites: 
 
-* The imx_usb_loader software in your Build Host (https://github.com/boundarydevices/imx_usb_loader)
+* The imx_usb_loader software on your Build Host (https://github.com/boundarydevices/imx_usb_loader)
 * U-Boot image file `u-boot.imx`, see [[Build the U-Boot boot loader]]
 
 Set Boot Mode Switch SW1 into Boot via USB-OTG Position: 
@@ -12,11 +12,13 @@ Jumper 2:  ON (towards the network plug)
 
 Connect USB-OTG Port to Host PC (tested with Ubuntu 14).
 
-Reset or power-on MarS Board
+Reset or power-on MarS Board.
 
-Quickly enter command on host PC shell (assuming that imx_usb is on the path and you are in the u-boot.imx folder):
+Note: If U-Boot finds a valid Linux on the microSD card (or the eMMC), it might do its job and boot Linux before you have a chance to stop it doing so. Do not yet insert a microSD card. Optionally use a second USB cable for a serial terminal connection (see below) and stop U-Boot boot process by quickly hitting the space key.
 
-    $ sudo imx_usb u-boot.imx
+Enter command on host PC shell (assuming that imx_usb is on the path and you are in the u-boot.imx folder):
+
+    sudo imx_usb u-boot.imx
 
 The usb loader will output:
 
