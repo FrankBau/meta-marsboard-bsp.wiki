@@ -50,24 +50,24 @@ Load u-boot.imx file into memory, starting at address `0x10800000`. This is the 
     ==> fatload mmc 0:1 0x10800000 /u-boot.imx                               
     334848 bytes read in 32 ms (10 MiB/s)   
 
-Note: If u-boot.imx has a different size, you **must adjust the length parameters** in the following commands. In this example we use a size of 334848 = 0x51C00 bytes. 
-For U-Boot 2015.07-rc2 the size is 404480 (0x62C00) bytes.
-
 Erase SPI-NOR flash and write u-boot.imx
 
-The last sf write parameter is the size of u-boot.imx in hex
+The last parameter of `sf write` 0x80000 must be at least the size of u-boot.imx in hex.
 
     sf probe 0
     sf erase 0 0xC0000
-    sf write 0x10800000 0x400 0x51C00
+    sf write 0x10800000 0x400 0x80000
 
-The sf erase size is the total size reserved for U-Boot. **SPI partitioning** is as follows:
+The sf erase size is the total size reserved for U-Boot. 
+**SPI partitioning** is as follows:
 * U-Boot (u-boot.imx) partition: start at offset 0, size 0xC0000
 * U-Boot environment partition: start at offset 0xC0000, size 0x2000
 * U-Boot splash screen partition: start at offset 0xC2000, size 0x13e000
 
-Switch boot mode to "SPI-NOR boot", remove the micro SD card and reset board. 
+Switch boot mode to "SPI-NOR boot", i.e. both SW1 switches OFF (towards the iMX6), 
+remove the micro SD card and reset board. 
 The newly updated U-Boot should boot from SPI flash.
 
-Before Linux will boot, you must [[Set U-Boot Environment]].
-If you accidentally bricked your board, you may recover it by using [[USB OTG Boot]].
+Next, you must [[Set U-Boot Environment]] to tell U-Boot where and how to boot Linux.
+
+If you accidentally bricked your board, you may recover it by using [[USB OTG Boot]] and retry.
