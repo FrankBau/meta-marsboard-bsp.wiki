@@ -18,7 +18,7 @@ scp my_module.ko root@123.456.78.90:/home/root
 
 This is not as comfortable as a network connection.
 
-### Upload my_module.ko to the MarS Board
+### Upload a file `my_module.ko` to the MarS Board
 
 Prerequiisites:
 * a serial connection from the build host using `minicom -D /dev/ttyUSB0 -w`
@@ -39,8 +39,9 @@ root@marsboard:~# lrz
 
 
 On the build host in minicom press `Ctrl+A S` ("Send file"). 
-A menu appears where you can choose a protocol. `zmodem` is the default, thats okay, press Enter.
+A menu appears where you can choose a protocol. `zmodem` is the default, that's okay, press Enter.
 A ASCII file dialog appears. Navigate to the file to be uploaded. When you have selected the file, press enter and the file is transferred to the board.
+Navigation is somewhat akward. to select a file, press SPACE, to change the current directory press SPACE *twice*. (A good kept secret from my grandfather). For details, see "man page":http://linux.die.net/man/1/minicom.
 
 <pre>
 root@marsboard:~# lrz                                                          
