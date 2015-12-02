@@ -19,6 +19,10 @@ Save your setup as default.
 
 Exit `minicom` by pressing Ctrl+A X and restart `minicom`.
 
+Both ends of the serial connection have to agree upon a terminal type.
+You might want to set `export TERM=vt102` which is one of the terminal types that `minicom` supports.
+This is especially important when you use a "full screen editor" like `nano` which makes heavy use of terminal control commands. 
+ 
 Now you are ready to [[Boot Linux]].
 
 Two green LEDs on the board (rx and tx) will flash for each symbol which is passed on the serial (debug) port, 
