@@ -13,6 +13,12 @@ Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-ma
 
     $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
 
+In addition, you need to install the `repo` utiliy:
+
+    mkdir ~/bin
+    curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
+    chmod a+x ~/bin/repo 
+
 ## Get the Freescale Community BSP Source Code
 
 The source code from the Freescale Community BSP located at https://github.com/Freescale/fsl-community-bsp-platform/tree/master will be used for development plus a tiny board specific layer (meta-marsboard) from this repository. 
