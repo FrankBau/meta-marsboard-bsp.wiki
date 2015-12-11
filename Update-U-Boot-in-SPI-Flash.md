@@ -36,27 +36,26 @@ Connect to MarS Board using the other mini USB ("debug") port and a terminal pro
     Compiled on Jan  1 2014, 17:13:19.
     Port /dev/ttyUSB1, 11:29:17
     Press CTRL-A Z for help on special keysflashed 
-    ==> 
+    => 
 
 In the terminal, check u-boot version and find the u-boot.imx file on sd-card:
 
-    ==> ver
-    ==> fatls mmc 0:1 / 
+    ver
+    fatls mmc 0:1 / 
 
-The device:partion may vary, depending on U-Boot version. If U-Boot "hangs", re-boot and try other device:partition
+The device:partition may vary, depending on U-Boot version. If U-Boot "hangs", re-boot and try other device:partition
 
 Load u-boot.imx file into memory, starting at address `0x10800000`. This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use `bdinfo` to locate memory.)
 
-    ==> fatload mmc 0:1 0x10800000 /u-boot.imx                               
-    334848 bytes read in 32 ms (10 MiB/s)   
+    fatload mmc 0:1 0x10800000 /u-boot.imx                                 
 
 Erase SPI-NOR flash and write u-boot.imx
 
 The last parameter of `sf write` 0x80000 must be at least the size of u-boot.imx in hex.
 
-    sf probe 0
-    sf erase 0 0xC0000
-    sf write 0x10800000 0x400 0x80000
+    probe 0
+    erase 0 0xC0000
+    write 0x10800000 0x400 0x80000
 
 The sf erase size is the total size reserved for U-Boot. 
 **SPI partitioning** is as follows:
