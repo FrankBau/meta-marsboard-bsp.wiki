@@ -53,9 +53,9 @@ Erase SPI-NOR flash and write u-boot.imx
 
 The last parameter of `sf write` 0x80000 must be at least the size of u-boot.imx in hex.
 
-    probe 0
-    erase 0 0xC0000
-    write 0x10800000 0x400 0x80000
+    sf probe 0
+    sf erase 0 0xC0000
+    sf write 0x10800000 0x400 0x80000
 
 The sf erase size is the total size reserved for U-Boot. 
 **SPI partitioning** is as follows:
