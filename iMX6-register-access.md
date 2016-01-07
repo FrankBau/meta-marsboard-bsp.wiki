@@ -4,7 +4,7 @@ Direct register access from user space is a low level debugging aid and not inte
 
 # bitbake devregs
 
-Pre-requisites: you have a working Yocto Build Environment installed on your build host.
+Pre-requisites: you have a working Yocto Build Environment installed on your build host, see [[Setting up the Build Environment]].
   
 Open a terminal and go to the top level folder of the Yocto Build Environment. This top level folder is referred to as `$(BSPDIR)`. 
 Goto the `sources` subfolder of  `$(BSPDIR)`. There are several subfolders for yocto layers like `meta-marsboard-bsp` etc.. In the `sources` folder, execute
@@ -33,7 +33,7 @@ Add a new line for layer /meta-boundary below meta-marsboard-bsp as follows:
 
 (Depending on your project there may be more or less layers.)
 
-In the terminal go to `$(BSPDIR)` and start a yocto development shell.
+In the terminal go to `$(BSPDIR)` and start a [[bitbake-shell]].
 
     source setup-environment build/
 
@@ -49,7 +49,7 @@ Which will build the devregs package and put the result to `$(BSPDIR)//build/tmp
 
 You may later add devregs to your favorite image such that is automatically included in your image.
 
-Copy the .rpm package to the MarS Board and install it on the board:
+Copy the .rpm package to the MarS Board (see [[Exchanging-files-with-MarS-Board]]) and install it on the board:
 
     root@marsboard:~# rpm -i devregs-1.0*.rpm 
 
