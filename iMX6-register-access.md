@@ -109,6 +109,8 @@ Last, lets check the electrical configuration of the pad which is in `IOMUXC_SW_
     root@marsboard:~# devregs IOMUXC_SW_PAD_CTL_PAD_EIM_A25                         
     IOMUXC_SW_PAD_CTL_PAD_EIM_A25:0x020e039c        =0x0000b0b1 
 
+For the interpretation of the individual bits you should consult the technical refernce manual or read [[iMX6 Pad Mux and Pad Control]].
+
 # Further reading:
 
 * http://boundarydevices.com/i-mx5x-device-register-access/
