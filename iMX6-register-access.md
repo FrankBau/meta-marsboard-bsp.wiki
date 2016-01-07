@@ -76,7 +76,7 @@ It turns out, that devregs uses the name `IOMUXC_SW_MUX_CTL_PAD_EIM_A25`, lets r
     root@marsboard:~# devregs IOMUXC_SW_MUX_CTL_PAD_EIM_A25                         
     IOMUXC_SW_MUX_CTL_PAD_EIM_A25:0x020e0088        =0x00000005 
 
-Okay, pad function ALT5 is already set. Now, lets switch on the LED. The reference manual shows that the following registers control that GPIO:
+Okay, pad function ALT5 is already set. Now, lets switch on the LED. The reference manual shows that the following registers control GPIO group 5:
 
     20A_C000 GPIO data register (GPIO5_DR) 
     20A_C004 GPIO direction register (GPIO5_GDIR) 
