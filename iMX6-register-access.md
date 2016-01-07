@@ -29,6 +29,7 @@ Add a new line for layer /meta-boundary below meta-marsboard-bsp as follows:
       ${BSPDIR}/sources/meta-fsl-arm-extra \
       ${BSPDIR}/sources/meta-fsl-demos \
       ${BSPDIR}/sources/meta-marsboard-bsp \
+      ${BSPDIR}/sources/meta-boundary \
     "
 
 (Depending on your project there may be more or less layers.)
