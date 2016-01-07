@@ -37,7 +37,7 @@ In the terminal go to `$(BSPDIR)` and start a [[bitbake-shell]].
 
     source setup-environment build/
 
-This sets ups the build environment and outs you in the `build` folder.
+This sets ups the build environment and puts you in the `build` folder.
 
 Now, among others, the devregs recipe (which is located in `$(BSPDIR)/sources/meta-boundary/recipes-boundary/devregs/devregs.bb`) is visible to bitbake.
 
