@@ -58,16 +58,16 @@ Copy the .rpm package to the MarS Board (see [[Exchanging-files-with-MarS-Board]
 
 Danger zone! devregs uses raw reads/writes to the iMX6 memory mapped registers. Improper use  may crash or even damage your board. E.g. is hangs the system when called without a command line parameter, grrh!
 
-For a first test, you may read the general purpose timer count register which is continously incrementing, so each read gives you a larger (mod 2^32) value, for example:
+For a first test, you may read the general purpose timer count register which is continuously incrementing, so each read gives you a larger (mod 2^32) value, for example:
 
-    root@marsboard:~# devregs GPT_CNT                                               
+    root@marsboard:~# devregs GPT_CNT          (                                      
     GPT_CNT:0x02098024      =0xa3be31f2                                             
     root@marsboard:~# devregs GPT_CNT                                               
     GPT_CNT:0x02098024      =0xa3d8487d  
 
 ## read and write a GPIO
 
-Now, we want to get/set a GPIO. For example we use the user LED on Mars Board which is connected to GPIO group 5 bit 2 (`GPIO5_IO02`). For reference, check the iMX6 technical reference manual (IMX6DQRM.pdf) for `GPIO5_IO02`.
+Now, we want to read/write a GPIO. For example we use the User LED on Mars Board (the green LED in the middle of the three on-board LEDs) which is connected to GPIO group 5 bit 2 (`GPIO5_IO02`). For reference, check the iMX6 technical reference manual (IMX6DQRM.pdf) for `GPIO5_IO02`.
 
 This shows that this GPIO is available as ALT5 function of pad EIM_ADDR25 which is confgured in register IOMUXC_SW_MUX_CTL_PAD_EIM_ADDR25. Unfortunately, the register names slightly differ between the reference manual and devregs. Consult the devregs data base which is located online at https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx6q.dat (or locally on your board in /etc/devregs*.dat):
 
@@ -89,19 +89,19 @@ Lets check the GPIO direction (input/output):
 
 `GPIO5_IO02` is bit 2 which is 1. 1 stands for output, okay.
 
-The output is low active, so write a `0` to bit 2 (IO02) of `GPIO5_DR`:
+The output is low active, so write a 0 to bit 2 (IO02) of `GPIO5_DR`:
 
     root@marsboard:~# devregs GPIO5_DR 0x00000000                                   
     GPIO5_DR:0x020ac000     =0xcfffffe4                                             
     GPIO5_DR:0x020ac000 == 0xcfffffe4...0x00000000
 
-This switches the green LED in the middle (user_led) on and
+This switches the User LED on and
 
     root@marsboard:~# devregs GPIO5_DR 0x00000004                                   
     GPIO5_DR:0x020ac000     =0xcfffffe0                                             
     GPIO5_DR:0x020ac000 == 0xcfffffe0...0x00000004      
 
-is switching it off again!
+is switching the User LED off again!
 
 Last, lets check the electrical configuration of the pad which is in `IOMUXC_SW_PAD_CTL_PAD_EIM_A25`
 (in the reference manual: IOMUXC_SW_PAD_CTL_PAD_EIM_ADDR25)
