@@ -1,6 +1,6 @@
 Direct register access from user space is a low level debugging aid and not intended for production code.
 
-[BoundaryDevices](https://boundarydevices.com/) provides a nice littel tool `devregs` which can read and write registers from user space in a convenient way. The source code is here https://github.com/boundarydevices/devregs and one could compile it on the target board, but there is also a bitbake recipe for it, which we want to use:
+[BoundaryDevices](https://boundarydevices.com/) provides a nice little tool `devregs` which can read and write registers from user space in a convenient way. The source code is here https://github.com/boundarydevices/devregs and one could compile it on the target board, but there is also a bitbake recipe for it, which we want to use:
 
 # bitbake devregs
 
