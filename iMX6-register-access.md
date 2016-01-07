@@ -69,9 +69,8 @@ For a first test, you may read the general purpose timer count register which is
 
 Now, we want to get/set a GPIO. For example we use the user LED on Mars Board which is connected to GPIO group 5 bit 2 (`GPIO5_IO02`). For reference, check the iMX6 technical reference manual (IMX6DQRM.pdf) for `GPIO5_IO02`.
 
-This shows that this GPIO is available as ALT5 function of pad EIM_ADDR25 which is confgured in register IOMUXC_SW_MUX_CTL_PAD_EIM_ADDR25. Unfortunately, the register names slightly differ between the reference manual and devregs. Consult the devregs data base which is located 
-* on the marS Board in folder /etc/devregs 
-* online at https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx6q.dat
+This shows that this GPIO is available as ALT5 function of pad EIM_ADDR25 which is confgured in register IOMUXC_SW_MUX_CTL_PAD_EIM_ADDR25. Unfortunately, the register names slightly differ between the reference manual and devregs. Consult the devregs data base which is located online at https://github.com/boundarydevices/devregs/blob/master/dat/devregs_imx6q.dat (or locally on your board in /etc/devregs*.dat):
+
 It turns out, that devregs uses the name `IOMUXC_SW_MUX_CTL_PAD_EIM_A25`, lets read it:
 
     root@marsboard:~# devregs IOMUXC_SW_MUX_CTL_PAD_EIM_A25                         
