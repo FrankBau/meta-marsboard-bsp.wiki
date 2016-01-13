@@ -9,9 +9,7 @@ Sudo access is not needed for the Yocto build process, but the user on the build
 
 ## Setup Linux Build Host
 
-Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/1.7/mega-manual/mega-manual.html) and install some basic tools:
-
-    $ sudo apt-get install gawk wget git-core diffstat unzip texinfo gcc-multilib build-essential chrpath socat libsdl1.2-dev xterm
+Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/latest/mega-manual/mega-manual.html) under "3. Setting Up to Use the Yocto Projec" and install the packages needed for your distribution.
 
 In addition, you need to install the `repo` utiliy:
 
@@ -33,7 +31,7 @@ The last instructions will setup the fsl-community-bsp (meta-)source code:
 
 The top level directory (in this example: mars) is called **BSPDIR** in yocto.
 
-Note that one cannot move the directory tree to another top level directory later, because the absolute path will be hardcoded in neaarly every build artefact. Choose BSPDIR carefully.
+Note that one cannot move the directory tree to another top level directory later, because the absolute path will be hardcoded in nearly every build artefact. Choose BSPDIR carefully.
 
 You may repeat `repo sync` later to stay in touch with remote updates. But, be careful not to loose your current work! You may also change to a newer branch as they become available.
 
