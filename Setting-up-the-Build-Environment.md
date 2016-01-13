@@ -9,7 +9,7 @@ Sudo access is not needed for the Yocto build process, but the user on the build
 
 ## Setup Linux Build Host
 
-Check the [[Yocto]] [documentation](http://www.yoctoproject.org/docs/latest/mega-manual/mega-manual.html) under "3. Setting Up to Use the Yocto Projec" and install the packages needed for your distribution.
+Check the [[Yocto]] documentation ["3. Setting Up to Use the Yocto Project"](http://www.yoctoproject.org/docs/latest/mega-manual/mega-manual.html) and install the packages needed for your distribution.
 
 In addition, you need to install the `repo` utiliy:
 
