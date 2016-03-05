@@ -27,4 +27,7 @@ Examples:
 Some of the make targets are wrapped by the kernel recipe an can be build using bitbake. For example
 
 - `bitbake -c menuconfig virtual/kernel` build the kernel, or
-- `bitbake -c compile_kernelmodules virtual/kernel` build the "in-tree" oadable kernel modules.
+- `bitbake -c compile_kernelmodules virtual/kernel` build the "in-tree" loadable kernel modules.
+
+Further reading
+- Yocto Kernel Lab: https://www.yoctoproject.org/sites/default/files/elc2013-kernel-lab.pdf
