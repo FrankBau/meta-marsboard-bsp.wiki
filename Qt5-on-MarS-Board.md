@@ -18,7 +18,7 @@ Other video interfaces may work as well, but need a different Linux Command Line
 
 ## Framebuffer Console
 
-In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck) the Framebuffer Console which otherwise will overlay you Qt5 App:
+In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck) the Framebuffer Console which otherwise a console prompt will overlay you Qt5 App:
 
     -> Device Drivers                    
       -> Graphics support                
