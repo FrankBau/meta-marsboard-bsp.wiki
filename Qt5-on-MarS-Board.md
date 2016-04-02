@@ -29,7 +29,7 @@ In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck
 
 ### Add Qt5 Layer
 
-In the sources folder of your bitbake shell enter:
+In the sources folder of your BSPDIR enter:
 
     git clone -b jethro https://github.com/meta-qt5/meta-qt5.git
 
