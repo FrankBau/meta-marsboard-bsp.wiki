@@ -31,7 +31,7 @@ In the kernel menuconfig (bitbake -c menuconfig virtual/kernel) disable (uncheck
 
 In the sources folder of your bitbake shell enter:
 
-    git clone -b fido https://github.com/meta-qt5/meta-qt5.git
+    git clone -b jethro https://github.com/meta-qt5/meta-qt5.git
 
 This new layer should be in parallel to the existing meta-* layers.
 
