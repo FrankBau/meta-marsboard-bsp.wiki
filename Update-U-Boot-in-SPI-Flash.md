@@ -21,7 +21,7 @@ In the following we assume that the first partition of the micro SD card contain
     sync
     sudo umount /media/frank/uboot
 
-Remove the card and insert it in the target (Mars Board)
+Remove the card form the build hostm, do **not ** insert it in the target (Mars Board) yet.
 
 Connect MarS Board via USB-OTG and download u-boot.imx via USB (see [[USB-OTG Boot]]) 
 
@@ -35,17 +35,25 @@ Connect to MarS Board using the other mini USB ("debug") port and a terminal pro
     OPTIONS: I18n 
     Compiled on Jan  1 2014, 17:13:19.
     Port /dev/ttyUSB1, 11:29:17
-    Press CTRL-A Z for help on special keysflashed 
+    Press CTRL-A Z for help on special keys 
     => 
 
-In the terminal, check u-boot version and find the u-boot.imx file on sd-card:
+You may check U-Boot version by typing 
 
     ver
+
+Now, insert the prepared microSD card in the target board.
+Find the u-boot.imx file on sd-card:
+
     fatls mmc 0:1 / 
 
-The device:partition may vary, depending on U-Boot version. If U-Boot "hangs", re-boot and try other device:partition
+The device:partition may vary, depending on Das U-Boot version. 
+If Das U-Boot "hangs", re-boot and try other device:partition
 
-Load u-boot.imx file into memory, starting at address `0x10800000`. This is the address normally used for the Linux kernel, so we know there is plenty of free memory available. (Advanced: use `bdinfo` to locate memory.)
+Load u-boot.imx file into memory, starting at address `0x10800000`. 
+This is the address normally used for the Linux kernel, 
+so we know there is plenty of free memory available. 
+(Advanced: use `bdinfo` to locate memory.)
 
     fatload mmc 0:1 0x10800000 /u-boot.imx                                 
 
