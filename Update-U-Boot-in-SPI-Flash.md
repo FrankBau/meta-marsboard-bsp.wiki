@@ -1,29 +1,27 @@
-The stock [[U-Boot]] is too old to be used with a newer Linux kernel like 3.10.17 which uses a [[Device Tree]]. Therefore, U-Boot needs to be updated. 
+The stock [[U-Boot]] delivered with the board is too old (2009.08) to be used with a current Linux kernel like 3.10.17 or newer which use a [[Device Tree]]. Therefore, U-Boot needs to be updated. 
 
-Note: **this voids your warranty**, so be careful. You might want to save the original U-Boot first (extract it form SPI flash and save it on a microSD card)
-
-Note: Only a known-good (tested!) U-Boot should be put in SPI flash because otherwise, the board might not boot at all. Testing means downloading and executing it by using USB Boot or trusting a stranger.
+Note: **this voids your warranty**. You might want to save the original U-Boot first (extract it form SPI flash and save it on a microSD card) to be able to restore the original state later (I you feel the need).
 
 ### Prerequisites
 
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
-* A u-boot.imx file, see [[Build the U-Boot boot loader]]
-* The imx_usb_loader tool from Boundary Devices installed on your build host (You can download and build it from https://github.com/boundarydevices/imx_usb_loader)
+* A `u-boot.im x` file, see [[Build the U-Boot boot loader]]
+* The `imx_usb_loader` tool from Boundary Devices installed on your build host (You can download and build it from https://github.com/boundarydevices/imx_usb_loader)
 
 ### Procedure
 
 On the build host:
 
-Copy u-boot.imx on a microSD card. You may use the same card that you might have prepared for the Linux image (see [[Build a Linux image]] and [[Prepare SD card]]).
-In the following we assume that the first partition of the micro SD card contains a FAT file system that is mounted as /media/frank/uboot
+Copy `u-boot.imx` to a microSD card. You may use the same card that you might have prepared for the Linux image (see [[Build a Linux image]] and [[Prepare SD card]]).
+In the following we assume that the first partition of the micro SD card contains a FAT file system that is mounted as `/media/frank/uboot`
 
     sudo cp '.../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx' /media/frank/uboot
     sync
     sudo umount /media/frank/uboot
 
-Remove the card form the build hostm, do **not ** insert it in the target (Mars Board) yet.
+Remove the card form the build host, but do **not** insert it in the target (Mars Board) yet.
 
-Connect MarS Board via USB-OTG and download u-boot.imx via USB (see [[USB-OTG Boot]]) 
+Connect MarS Board via USB-OTG and download `u-boot.imx` (see [[USB-OTG Boot]]) 
 
     sudo .../imx_usb .../fsl-community-bsp/build/tmp/deploy/images/marsboard/u-boot.imx
 
@@ -38,8 +36,8 @@ Connect to MarS Board using the other mini USB ("debug") port and a terminal pro
     Press CTRL-A Z for help on special keys 
     => 
 
-Depending on theU-Boot version, it is possible that U-Boot tries to boot via network. 
-Try to stop this by presing Ctrl+C and/or waiting a bit. Eventually the U-Boot prompt
+Depending on the U-Boot version, it is possible that U-Boot tries to boot via network. 
+Try to stop this by pressing Ctrl+C and/or waiting a bit. Eventually the U-Boot prompt
 will appear.
 
 You may check U-Boot version by typing 
@@ -52,18 +50,18 @@ Find the u-boot.imx file on sd-card:
     fatls mmc 0:1 / 
 
 The device:partition may vary, depending on Das U-Boot version. 
-If Das U-Boot "hangs", re-boot and try other device:partition
+If Das U-Boot "hangs", re-boot and try another device:partition
 
-Load u-boot.imx file into memory, starting at address `0x10800000`. 
+Load `u-boot.imx` file into DRAM memory, starting at address `0x10800000`. 
 This is the address normally used for the Linux kernel, 
 so we know there is plenty of free memory available. 
 (Advanced: use `bdinfo` to locate memory.)
 
     fatload mmc 0:1 0x10800000 /u-boot.imx                                 
 
-Erase SPI-NOR flash and write u-boot.imx
+Erase SPI-NOR flash and write `u-boot.imx` to it:
 
-The last parameter of `sf write` 0x80000 must be at least the size of u-boot.imx in hex.
+The last parameter of `sf write` 0x80000 must be at least the size of `u-boot.imx` in hex.
 
     sf probe 0
     sf erase 0 0xC0000
