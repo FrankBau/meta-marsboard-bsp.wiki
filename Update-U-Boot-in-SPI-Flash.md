@@ -38,6 +38,10 @@ Connect to MarS Board using the other mini USB ("debug") port and a terminal pro
     Press CTRL-A Z for help on special keys 
     => 
 
+Depending on theU-Boot version, it is possible that U-Boot tries to boot via network. 
+Try to stop this by presing Ctrl+C and/or waiting a bit. Eventually the U-Boot prompt
+will appear.
+
 You may check U-Boot version by typing 
 
     ver
