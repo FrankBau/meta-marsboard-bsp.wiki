@@ -8,7 +8,7 @@ Connect the target (MarS Board) to the host with a USB cable. On the target side
 
 On the host, open a terminal and execute the command 
 
-    minicom -D /dev/ttyUSB0 -w 
+    minicom -D /dev/ttyUSB0
 
 From within the `minicom` window configure `minicom`: press Ctrl+A O 
 * Serial Port Setup to use the correct serial device (`/dev/ttyUSB0` in most cases) with 115200 baud and no hardware flow control
@@ -20,7 +20,7 @@ Save your setup as default.
 Exit `minicom` by pressing Ctrl+A X and restart `minicom`.
 
 Both software ends of the serial connection have to agree upon a terminal type.
-You might want to set `export TERM=vt102` on the MarS Board which is one of the terminal types that `minicom` supports.
+You should set **`setterm vt102`** on the MarS Board which is one of the terminal types that `minicom` supports.
 This is especially important when you use a "full screen editor" like `nano` which makes heavy use of terminal control commands. 
  
 Now you are ready to [[Boot Linux]].
