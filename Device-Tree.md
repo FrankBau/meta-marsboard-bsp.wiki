@@ -117,7 +117,10 @@ make imx6q-marsboard.dtb
 
 The device tree can be displayed from the target linux shell by typing
 
-`ls /proc/device-tree` etc.. 
+`ls /proc/device-tree` 
+`find /proc/device-tree/`
+
+etc.. 
 
 (The kernel needs to be configured with CONFIG_PROC_DEVICETREE to enable this.)
 
