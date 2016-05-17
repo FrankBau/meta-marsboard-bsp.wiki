@@ -32,3 +32,25 @@ To undo the effects, issue the following commands:
 
     echo 0 > /sys/class/pwm/pwmchip3/pwm0/enable 
     echo 0 > /sys/class/pwm/pwmchip3/unexport
+
+## PWM access from a kernel module
+
+The above steps can be executed in a similar way from a kernel module:
+
+1. define global variables
+
+    static const int my_pwm_id = 3; // header J10 pin 1 == GPIO1_18 == PWM4
+    struct pwm_device *my_pwm_dev;
+
+2. in the kernel module init function call
+
+    my_pwm_dev = pwm_request( my_pwm_id, "my pwm" );
+
+3. to disable/enable the pwm pin call
+
+    pwm_enable(my_pwm_dev);
+    pwm_disable(my_pwm_dev);
+
+4. to set the period and duty cycle call
+
+     pwm_config( my_pwm_dev, 200000, 1000000 );
