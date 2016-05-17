@@ -62,8 +62,15 @@ The above steps can be executed in a similar way from a kernel module:
 
 ### Improvements (t.b.d.)
 
-There are "of" functions to get the pwm number from the Device Tree. this is more portable as the same kernel module driver can be used on different boards with different pin assignments by simply changing the device tree.
+There are "of" functions to get the pwm number from the Device Tree. this is more portable as the same kernel module driver can be used on different boards with different pin assignments by simply using unique device trees for each board.
 
 There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded.
 
 `devm_of_pwm_get` uses both approaches. Todo: give a working example using devm_of_pwm_get
+
+The module could be extended to a platform device driver which is listed in the Device Tree instead of a char device.
+This unifies the resource access pattern and allows for automatic module loading on start-up.
+
+## further Reading
+
+* http://haifux.org/lectures/323/haifux-devres.pdf
