@@ -37,20 +37,33 @@ To undo the effects, issue the following commands:
 
 The above steps can be executed in a similar way from a kernel module:
 
-1. define global variables
+### define global variables
 
     static const int my_pwm_id = 3; // header J10 pin 1 == GPIO1_18 == PWM4
     struct pwm_device *my_pwm_dev;
 
-2. in the kernel module init function call
+### request the pwm in the kernel module init function call
 
     my_pwm_dev = pwm_request( my_pwm_id, "my pwm" );
 
-3. to disable/enable the pwm pin call
+### to disable/enable the pwm pin call
 
     pwm_enable(my_pwm_dev);
     pwm_disable(my_pwm_dev);
 
-4. to set the period and duty cycle call
+### to set the period and duty cycle call
 
      pwm_config( my_pwm_dev, 200000, 1000000 );
+
+### to free the resource call in the module exit function
+
+    pwm_free(my_pwm_dev)
+    
+
+### Improvements (t.b.d.)
+
+There are "of" functions to get the pwm number from the Device Tree. this is more portable as the same kernel module driver can be used on different boards with different pin assignments by simply changing the device tree.
+
+There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded.
+
+`devm_of_pwm_get` uses both approaches. Todo: give a working example using devm_of_pwm_get
