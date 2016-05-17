@@ -73,4 +73,5 @@ This unifies the resource access pattern and allows for automatic module loading
 
 ## further Reading
 
-* http://haifux.org/lectures/323/haifux-devres.pdf
+* http://haifux.org/lectures/323/haifux-devres.pdf 
+* http://linuxseekernel.blogspot.de/2014/05/platform-device-driver-practical.html
