@@ -140,7 +140,7 @@ The kernel module, as is, is a nice starting point during development. It has se
 
 1. There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded. `devm_of_pwm_get` uses both approaches. Todo: give a working example using devm_of_pwm_get
 
-1. The module could be extended to a platform device driver which is listed in the Device Tree and available through [`sysfs`](https://www.kernel.org/pub/linux/kernel/people/mochel/doc/papers/ols-2005/mochel.pdf). This unifies the resource access pattern and allows for automatic module loading on start-up.
+1. The module could be extended to a **platform device driver** which is listed in the Device Tree and available through [sysfs](https://www.kernel.org/pub/linux/kernel/people/mochel/doc/papers/ols-2005/mochel.pdf). This unifies the resource access pattern and allows for automatic module loading on start-up.
 
 ## Further Reading
 
