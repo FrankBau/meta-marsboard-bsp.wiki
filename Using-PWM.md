@@ -31,7 +31,7 @@ See [[iMX6 Pad Mux and Pad Control]] for detailed explanation of the settings.
 
 ### Edit the Device Tree: Enabling PWM4 function of the i.MX6 SoC  
 
-At the very end of the Device Tree, add an entirely new section:
+At the very end of the Device Tree, add an entirely new top-level section:
 
 	&pwm4 {
 	        pinctrl-names = "default";
@@ -39,20 +39,20 @@ At the very end of the Device Tree, add an entirely new section:
 	        status = "okay";
 	};
 
-The line `pinctrl-0 = <&pinctrl_pwm4>;` connects PWM4 to the pin group  `pinctrl_pwm4` defined above
-and the line `status = "okay";` enables the PWM4 function of the SoC.
+The line `pinctrl-0 = <&pinctrl_pwm4>;` connects PWM4 to the pin group `pinctrl_pwm4` defined above
+and the line `status = "okay";` enables the PWM4 function of the i.MX6 SoC.
 
 For the curious: `&iomuxc` and `&pwm4` are labels referring to Device Tree nodes defined in the included file `imx6qdl.dtsi`. See [[Device Tree]] for further information.
 
 ### Compiling the Device Tree
 
-Open a [[bitbake shell]] on the Build Host and enter
+Open a [[bitbake shell]] on the Build Host and enter:
 
     bitbake -c devshell virtual/kernel
 
 This will open a new window with a devshell (a command prompt prepared for cross-compilation of the Linux Kernel).
 
-The Linux Kernel build system has the ability to build a Device Tree Blob (.dtb) by typing.
+The Linux Kernel build system has the ability to build a Device Tree Blob (.dtb) by typing:
 
     make imx6q-marsboard.dtb
 
@@ -62,7 +62,7 @@ Build errors are reported from the Device Tree Compiler (DTC) on the command lin
 
 ### Deploy the Device Tree Blob
 
-Remove the micro SD card from the target and insert it into the host. Copy file `imx6q-marsboard.dtb` to the BOOT partition of the microSD card. Use a plain old `cp` command from a command prompt and do not use GUI tools directly as they tend to create a recycle bin or other fancy stuff on your precious microSD card.
+Remove the micro SD card from the target and insert it into the host. Copy file `imx6q-marsboard.dtb` to the BOOT partition of the microSD card. Use a plain old `cp` command from a command prompt and do _not_ use GUI tools directly as they tend to create a recycle bins and other fancy stuff on your precious (space limited) microSD card.
 
 If you like to leave the microSD card on the target, you can mount the BOOT partition from a running Linux and copy the .dtb to it. In all cases, a reboot is needed to make the new Device Tree effective. 
 
