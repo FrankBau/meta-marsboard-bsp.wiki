@@ -1,12 +1,14 @@
 Prerequisites: 
-* ready-to-run Linux on the MarS Board
+* ready to [[Boot Linux]] on the MarS Board
 * Build Host with a [[bitbake shell]]
 
-## Extending the Device Tree
+## Extending the Device Tree for a PWM function
 
 Lets say, we want to use PWM4 function of the i.MX6 SoC. 
 The i.MX6 Reference Manual shows that PWM4_OUT can be muxed to pad SD1_CMD (pad function Alt2) or SD4_DAT2 (pad function Alt2). 
+
 The MarS Board schematics show that SD1_CMD is available on extension header J10 and not used otherwise, so we want to use this pin for PWM4_OUT.
+
 We have to edit, re-compile and re-deploy the Device Tree in order to reflect this new board function.
 
 ### The Device Tree on the Build Host 
@@ -14,10 +16,18 @@ We have to edit, re-compile and re-deploy the Device Tree in order to reflect th
 A working copy of the device tree is located under the `BSPDIR` in `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.14.52-r0/git/arch/arm/boot/dts/imx6q-marsboard.dts`
 Note that this copy will be overwritten by a clean build (among others). So, finally we want to save the results under sources close to the kernel recipe: `sources/meta-marsboard-bsp/recipes-kernel/linux/linux-marsboard-3.14.52/marsboard/imx6q-marsboard.dts`. But, using the working copy gives you a faster turn-around cycle during development.
 
-After editing, the device tree needs to be re-compiled. This is done from a devshell:
-1. Set-up a bitbake shell
+### Edit the Device Tree: Pad Configuration and Muxing 
 
-### Pad Configuration and Muxing 
+Near the end of the `&iomuxc` section, after the closing `}` of `pinctrl_usbotg: usbotggrp {` add
+
+		pinctrl_pwm4: pwm4grp {
+                	fsl,pins = <
+                	        MX6QDL_PAD_SD1_CMD__PWM4_OUT            0x1b0b1
+                	>;
+		};
+
+See [[iMX6 Pad Mux and Pad Control]] for detailed explanation of the settings.
+
 
 
 ## PWM Access from command line
