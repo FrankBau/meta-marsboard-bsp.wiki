@@ -7,9 +7,9 @@ Prerequisites:
 Lets say, we want to use PWM4 function of the i.MX6 SoC. 
 The [i.MX6 Reference Manual](iMX6 Reference Manual) shows that PWM4_OUT can be muxed to pad SD1_CMD (pad function Alt2) or SD4_DAT2 (pad function Alt2). 
 
-The MarS Board schematics show that SD1_CMD is available on extension header J10 and not used otherwise, so we want to use this pin for PWM4_OUT.
+The [[MarS Board]] schematics show that SD1_CMD is available on extension header J10 pin 1 and not used otherwise, so we want to use this pin for PWM4_OUT.
 
-We have to edit, re-compile and re-deploy the Device Tree in order to reflect this new board function.
+We have to edit, re-compile and re-deploy the Device Tree in order to reflect this new board function:
 
 ### The Device Tree on the Build Host 
 
