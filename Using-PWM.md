@@ -41,7 +41,7 @@ At the very end of the Device Tree, add an entirely new section:
 The line `pinctrl-0 = <&pinctrl_pwm4>;` connects PWM4 to the pin group  `pinctrl_pwm4` defined above
 and the line `status = "okay";` enables the PWM4 function of the SoC.
 
-See [[Device Tree]] for a detailed description.
+For the curious: `&iomuxc` and `&pwm4` are labels referring to Device Tree nodes defined in the included file `imx6qdl.dtsi`. See [[Device Tree]] for further information.
 
 ### Compiling the Device Tree
 
