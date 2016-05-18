@@ -113,7 +113,7 @@ and, in the devshell, enter
 make imx6q-marsboard.dtb
 </pre>
 
-## Device Tree Inspection
+## Device Tree Inspection on the Target
 
 The device tree can be displayed from the target linux shell by typing
 
