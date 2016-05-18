@@ -103,8 +103,9 @@ To undo the effects, issue the following commands:
 ## PWM Access from a standard Kernel Module 
 
 There are some common use cases like
-* Backlight Control for a LCD display
-* PWM LED control 
+* Backlight Control for a LCD display (pwm-backlight)
+* PWM LED control (pwm-leds)
+
 where kernel module drivers are readily available. They can be activated by extending the device tree.
 
 See http://developer.toradex.com/knowledge-base/pwm-%28linux%29 for an example.
@@ -112,7 +113,7 @@ See http://developer.toradex.com/knowledge-base/pwm-%28linux%29 for an example.
 
 ## PWM Access from a custom Kernel Module
 
-Use case: use when the available PWM kernel modules do not fit, e.g. when you need to control several PWMs for servo motor control, etc..
+Use case: use when the available PWM kernel modules do not fit, e.g. when you need to control several PWMs at once for servo motor control, etc..
 
 The above steps can be executed in a similar way from a kernel module:
 
