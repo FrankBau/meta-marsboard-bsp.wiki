@@ -2,7 +2,7 @@ Prerequisites:
 * ready to [[Boot Linux]] on the MarS Board
 * Build Host with a [[bitbake shell]]
 
-## Extending the Device Tree for a PWM function
+## Extending the Device Tree for PWM4 function
 
 Lets say, we want to use PWM4 function of the i.MX6 SoC. 
 The i.MX6 Reference Manual shows that PWM4_OUT can be muxed to pad SD1_CMD (pad function Alt2) or SD4_DAT2 (pad function Alt2). 
