@@ -1,6 +1,7 @@
 Prerequisites: 
 * ready to [[Boot Linux]] on the MarS Board
 * Build Host with a [[bitbake shell]]
+* Basic knowlegde of the [[Device Tree]]
 
 ## Extending the Device Tree for PWM4 function
 
