@@ -71,7 +71,7 @@ Now you are ready to use the PWM4 function on the MarS Board.
 
 ## PWM Access from command line
 
-This is primarily a debugging aid.
+Use case: This is primarily a debugging aid.
 
 ### Export the PWM pin
 
@@ -100,8 +100,19 @@ To undo the effects, issue the following commands:
     echo 0 > /sys/class/pwm/pwmchip3/pwm0/enable 
     echo 0 > /sys/class/pwm/pwmchip3/unexport
 
+## PWM Access from a standard Kernel Module 
 
-## PWM access from a kernel module
+There are some common use cases like
+* Backlight Control for a LCD display
+* PWM LED control 
+where kernel module drivers are readily available. They can be activated by extending the device tree.
+
+See http://developer.toradex.com/knowledge-base/pwm-%28linux%29 for an example.
+
+
+## PWM Access from a custom Kernel Module
+
+Use case: use when the available PWM kernel modules do not fit, e.g. when you need to control several PWMs for servo motor control, etc..
 
 The above steps can be executed in a similar way from a kernel module:
 
