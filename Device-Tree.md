@@ -1,5 +1,7 @@
 The Device Tree describes the hardware (chip and board level). This is especially needed for **platform devices**, i.e. devices which cannot be detected automatically by software (unlike plug-and-play devices like PCI or USB devices). 
 
+For a working example extending the device tree with an additional PWM function, see [[Using PWM]].
+  
 ## Device Tree Structure
 
 The device tree source file for the MarS Board is originally located close to the recipe:
