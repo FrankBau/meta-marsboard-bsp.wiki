@@ -79,7 +79,7 @@ This is primarily a debugging aid.
 
 Each pwmchip represents a single pwm device on the iMX6. There are 4 pwm devices pwmchip0 .. pwmchip3, so PWM4 is the last.
 
-### Set Period and Duty Cycle
+### Set PWM Period and Duty Cycle
 
 The values are in ns, we set a period of 1 ms and a duty cycle of 200 µs:
 
@@ -91,7 +91,7 @@ The values are in ns, we set a period of 1 ms and a duty cycle of 200 µs:
     echo 1 > /sys/class/pwm/pwmchip3/pwm0/enable 
 
 If you connect a LED between header J10 pin 1 (SD1_CMD) and pin 2 (GND), it should be dimmed.
-by changing the duty_cycle you may change the LED brightness.
+By changing the duty_cycle you may change the LED brightness.
 
 ### Shut down
 
@@ -99,6 +99,7 @@ To undo the effects, issue the following commands:
 
     echo 0 > /sys/class/pwm/pwmchip3/pwm0/enable 
     echo 0 > /sys/class/pwm/pwmchip3/unexport
+
 
 ## PWM access from a kernel module
 
@@ -126,19 +127,24 @@ The above steps can be executed in a similar way from a kernel module:
 
     pwm_free(my_pwm_dev)
     
+### Discussion
+
+The kernel module, as is, is a nice starting point during development. It has several drawbacks, however:
+* it needs manual loading (`insmod`) and unloading (`rmmod`) which is convenient during development but not suitable for autonomous embedded systems.
+* it uses board specific knowledge, because `my_pwm_id`is hard-coded in the source code.
+
 
 ### Improvements (t.b.d.)
 
-There are "of" functions to get the pwm number from the Device Tree. this is more portable as the same kernel module driver can be used on different boards with different pin assignments by simply using unique device trees for each board.
+1. There are "of" functions to get the pwm number from the Device Tree. this is more portable as the same kernel module driver can be used on different boards with different pin assignments by simply using unique device trees for each board.
 
-There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded.
+1. There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded. `devm_of_pwm_get` uses both approaches. Todo: give a working example using devm_of_pwm_get
 
-`devm_of_pwm_get` uses both approaches. Todo: give a working example using devm_of_pwm_get
+1. The module could be extended to a platform device driver which is listed in the Device Tree instead of a char device. This unifies the resource access pattern and allows for automatic module loading on start-up.
 
-The module could be extended to a platform device driver which is listed in the Device Tree instead of a char device.
-This unifies the resource access pattern and allows for automatic module loading on start-up.
+## Further Reading
 
-## further Reading
-
+* Jonathan Corbet; "The platform device API"; https://lwn.net/Articles/448499/
+* Jonathan Corbet; "Platform devices and device trees"; https://lwn.net/Articles/448502/
 * http://haifux.org/lectures/323/haifux-devres.pdf 
 * http://linuxseekernel.blogspot.de/2014/05/platform-device-driver-practical.html
