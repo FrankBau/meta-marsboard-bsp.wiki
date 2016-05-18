@@ -18,16 +18,54 @@ Note that this copy will be overwritten by a clean build (among others). So, fin
 
 ### Edit the Device Tree: Pad Configuration and Muxing 
 
-Near the end of the `&iomuxc` section, after the closing `}` of `pinctrl_usbotg: usbotggrp {` add
+Near the end of the `&iomuxc` section, after the closing `}` of `pinctrl_usbotg: usbotggrp {` add a new pin group:
 
-		pinctrl_pwm4: pwm4grp {
+	pinctrl_pwm4: pwm4grp {
                 	fsl,pins = <
                 	        MX6QDL_PAD_SD1_CMD__PWM4_OUT            0x1b0b1
                 	>;
-		};
+	};
 
 See [[iMX6 Pad Mux and Pad Control]] for detailed explanation of the settings.
 
+### Edit the Device Tree: Enabling PWM4 function of the i.MX6 SoC  
+
+At the very end of the Device Tree, add an entirely new section:
+
+	&pwm4 {
+	        pinctrl-names = "default";
+	        pinctrl-0 = <&pinctrl_pwm4>;
+	        status = "okay";
+	};
+
+The line `pinctrl-0 = <&pinctrl_pwm4>;` connects PWM4 to the pin group  `pinctrl_pwm4` defined above
+and the line `status = "okay";` enables the PWM4 function of the SoC.
+
+See [[Device Tree]] for a detailed description.
+
+### Compiling the Device Tree
+
+Open a [[bitbake shell]] on the Build Host and enter
+
+    bitbake -c devshell virtual/kernel
+
+This will open a new window with a devshell (a command prompt prepared for cross-compilation of the Linux Kernel).
+
+The Linux Kernel build system has the ability to build a Device Tree Blob (.dtb) by typing.
+
+    make imx6q-marsboard.dtb
+
+Make finds out that the source (.dts) has changed and compiles it again. The resulting Device Tree Blob is located under the BSPDIR in `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/3.14.52-r0/build/arch/arm/boot/dts/imx6q-marsboard.dtb` 
+
+Build errors are reported from the Device Tree Compiler (DTC) on the command line with a line number indicating the error position. In most cases, errors result from misplaced braces, semi-colons or mistyped identifiers.  
+
+### Deploy the Device Tree Blob
+
+Remove the micro SD card from the target and insert it into the host. Copy file `imx6q-marsboard.dtb` to the BOOT partition of the microSD card. Use a plain old `cp` command from a command prompt and do not use GUI tools directly as they tend to create a recycle bin or other fancy stuff on your precious microSD card.
+
+If you like to leave the microSD card on the target, you can mount the BOOT partition from a running Linux and copy the .dtb to it. In all cases, a reboot is needed to make the new Device Tree effective. 
+
+Now you are ready to use the PWM4 function on the MarS Board.
 
 
 ## PWM Access from command line
