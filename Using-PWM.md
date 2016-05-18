@@ -1,6 +1,6 @@
 Prerequisites: 
 * ready-to-run Linux on the MarS Board
-* Build Host with bitbake Environment
+* Build Host with a [[bitbake shell]]
 
 ## Extending the Device Tree
 
