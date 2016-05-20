@@ -130,3 +130,4 @@ etc..
 
 * Device Trees for Dummies http://events.linuxfoundation.org/sites/events/files/slides/petazzoni-device-tree-dummies.pdf
 * Device Tree Usage http://www.devicetree.org/Device_Tree_Usage
+* devicetree: kernel internals and practical troubleshooting http://events.linuxfoundation.org/sites/events/files/slides/dt_internals.pdf
