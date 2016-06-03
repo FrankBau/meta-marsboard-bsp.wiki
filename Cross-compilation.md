@@ -2,11 +2,15 @@ The goal is to enable C projects for host _and_ target build. Although C project
 
 ## Using Autotools
 
-This github repo contains a C project and instructions which can be compiled either on the build host or on the target: https://github.com/FrankBau/hello-cross-compilation
+The github repo https://github.com/FrankBau/hello-cross-compilation
+contains a C project and instructions which can be compiled and linked 
+1. on the build host
+1. on the target 
+1. cross-compiled on the build host for the target
 
 ### Rolling a bitbake Recipe for autotools Projects
 
-t.b.d.
+see https://wiki.yoctoproject.org/wiki/Building_your_own_recipes_from_first_principles#The_bbexample_recipe
 
 ### Further Reading
 * http://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html
