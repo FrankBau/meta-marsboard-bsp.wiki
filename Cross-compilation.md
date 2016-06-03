@@ -1,0 +1,24 @@
+The goal is to enable C projects for host and target build. Although C projects come often with a Makefile, a simple make is not well suited for cross-compilation. There are more evolved technologies available which better care for platform independence, library dependencies and cross-compilation: 
+
+## Using Autotools
+
+This github repo contains a C project and instructions which can be compiled either on the build host or on the target: https://github.com/FrankBau/hello-cross-compilation
+
+### Rolling a bitbake Recipe for autotools Projects
+
+t.b.d.
+
+### Further Reading
+* http://www.gnu.org/software/automake/manual/html_node/Autotools-Introduction.html
+
+## Using CMake
+
+The following article gives a detailed introduction: http://derekmolloy.ie/kernel-gpio-programming-buttons-and-leds/ 
+
+### Rolling a bitbake Recipe for CMake Projects
+
+t.b.d.
+
+### Further Reading
+* https://cmake.org/
+* http://www.linux-magazin.de/Ausgaben/2007/02/Mal-ausspannen
