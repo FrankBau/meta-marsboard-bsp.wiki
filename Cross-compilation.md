@@ -1,4 +1,4 @@
-The goal is to enable C projects for host and target build. Although C projects come often with a Makefile, a simple make is not well suited for cross-compilation. There are more evolved technologies available which better care for platform independence, library dependencies and cross-compilation: 
+The goal is to enable C projects for host _and_ target build. Although C projects come often with a Makefile, a simple make is not well suited for cross-compilation. There are more evolved technologies available which better care for platform independence, library dependencies and cross-compilation: 
 
 ## Using Autotools
 
