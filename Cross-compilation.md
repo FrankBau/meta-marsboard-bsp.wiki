@@ -18,7 +18,7 @@ see https://wiki.yoctoproject.org/wiki/Building_your_own_recipes_from_first_prin
 
 ## Using CMake
 
-The following article gives a detailed introduction: http://derekmolloy.ie/kernel-gpio-programming-buttons-and-leds/ 
+A basic CMake tutorial is here: https://cmake.org/cmake-tutorial/
 
 ### Rolling a bitbake Recipe for CMake Projects
 
