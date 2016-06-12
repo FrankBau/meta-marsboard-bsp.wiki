@@ -1,0 +1,37 @@
+This is based on Ryan Nguyen's blog: http://embeddedarea.com/usb-wifi-with-yocto-on-mars-board/
+
+An Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle was used for testing (USB ID 7392:7811)
+
+There are a few steps necessary on the target after you have installed the WiFi enabled image.
+
+Check with 
+
+    dmesg | grep  wifi
+
+that the WiFi dongle was found and the firmware loaded correctly. 
+
+Use 
+
+    rfkill unblock 0
+
+to unblock the wlan0 network interface.
+
+scan the available networks with
+
+    iwlist wlan0 scan | grep ESSID
+
+Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingly:
+
+    ctrl_interface=/var/run/wpa_supplicant
+    ctrl_interface_group=0
+    update_config=1
+
+    network={
+        key_mgmt=WPA-PSK
+        ssid="my favorite WiFi network"
+        psk="my secret password"
+    }
+
+
+
+    
