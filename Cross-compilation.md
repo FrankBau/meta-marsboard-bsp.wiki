@@ -28,7 +28,7 @@ It's a simple standard live view application consisting of 3 files:
 
 For simplicity, these files are included in a sub-folder of the the recipe folder and referenced in the recipe.
 
-To cross compile the project, open a bitbake shell and enter 
+To cross-compile the project on the build-host, open a [[bitbake shell]] and enter 
 
     bitbake opencv-app
 
