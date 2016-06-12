@@ -18,8 +18,8 @@ see https://wiki.yoctoproject.org/wiki/Building_your_own_recipes_from_first_prin
 
 ## Using CMake
 
-A working example opencv-app is included in the [meta-marsboard-bsp](https://github.com/FrankBau/meta-marsboard-bsp/tree/jethro/recipes-app/opencv-app). This example is targeted to the *image-multimedia-full-with-opencv* image
-built *with X11/gtk* support.
+A working example opencv-app is included in the [meta-marsboard-bsp](https://github.com/FrankBau/meta-marsboard-bsp/tree/jethro/recipes-app/opencv-app). This example is targeted to the **image-multimedia-full-with-opencv** image
+built **with X11/gtk** support.
 
 It's a simple standard live view application consisting of 3 files:
 * `LICENSE` 
