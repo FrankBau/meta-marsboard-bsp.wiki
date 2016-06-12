@@ -34,7 +34,7 @@ To cross-compile the project on the build-host, open a [[bitbake shell]] and ent
 
 this will eventually build a .rpm package `opencv-app-1.0-r0.cortexa9hf_vfp_neon.rpm` located in the deployment folder under `build/tmp/deploy/rpm/cortexa9hf_vfp_neon`.
 
-Copy this package to the target and install it on the target:
+[Copy](Exchanging files with MarS Board) this package to the target and install it on the target:
 
     rpm -i opencv-app-1.0-r0.cortexa9hf_vfp_neon.rpm
 
