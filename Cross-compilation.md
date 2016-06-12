@@ -18,12 +18,39 @@ see https://wiki.yoctoproject.org/wiki/Building_your_own_recipes_from_first_prin
 
 ## Using CMake
 
-A basic CMake tutorial is here: https://cmake.org/cmake-tutorial/
+A working example opencv-app is included in the [meta-marsboard-bsp](https://github.com/FrankBau/meta-marsboard-bsp/tree/jethro/recipes-app/opencv-app). This example is targeted to the *image-multimedia-full-with-opencv* image
+built *with X11/gtk* support.
 
-### Rolling a bitbake Recipe for CMake Projects
+It's a simple standard live view application consisting of 3 files:
+* `LICENSE` 
+* `CMakeLists.txt` 
+* `src/opencv-app.cpp` 
 
-t.b.d.
+For simplicity, these files are included in a sub-folder of the the recipe folder and referenced in the recipe.
+
+To cross compile the project, open a bitbake shell and enter 
+
+    bitbake opencv-app
+
+this will eventually build a .rpm package `opencv-app-1.0-r0.cortexa9hf_vfp_neon.rpm` located in the deployment folder under `build/tmp/deploy/rpm/cortexa9hf_vfp_neon`.
+
+Copy this package to the target and install it on the target:
+
+    rpm -i opencv-app-1.0-r0.cortexa9hf_vfp_neon.rpm
+
+You are now able to execute it on the MarS Board:
+
+    opencv-app
+
+The build artefacts on the build host are located in `build/tmp/work/cortexa9hf-vfp-neon-poky-linux-gnueabi/opencv-app/1.0-r0`:
+
+* `src` contains copies of the above 3 project files 
+* `build` contains the generated files (like the generated Makefile) 
+* `temp` contains all log files (log.*) from bitbake and all generated shell scripts (run.*)
+* `deploy-rpms` contains the .rpm packages for deployment
+and so on.
 
 ### Further Reading
 * https://cmake.org/
+* https://cmake.org/cmake-tutorial/
 * http://www.linux-magazin.de/Ausgaben/2007/02/Mal-ausspannen
