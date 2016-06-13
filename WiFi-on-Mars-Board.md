@@ -1,6 +1,6 @@
 This is based on Ryan Nguyen's blog: http://embeddedarea.com/usb-wifi-with-yocto-on-mars-board/
 
-An Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle was used for testing (USB ID 7392:7811)
+Under construction - still issues with Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle (USB ID 7392:7811)
 
 There are a few steps necessary on the target after you have installed the WiFi enabled image.
 
