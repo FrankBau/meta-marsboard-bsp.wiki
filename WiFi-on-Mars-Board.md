@@ -39,3 +39,8 @@ Check/edit `/etc/network/interfaces` to contain the following lines:
     iface wlan0 inet dhcp
     wpa-conf /etc/wpa_supplicant.conf
 
+## Useful tools
+
+ * bitbake crda - [CRDA](https://wireless.wiki.kernel.org/en/developers/regulatory/crda) (Central Regulatory Domain Agent) database  
+ * bitbake dhcp - for getting an ip address (dhclient wlan0)
+
