@@ -12,11 +12,11 @@ that the WiFi dongle was found and the firmware loaded correctly.
 
 Use 
 
-    rfkill unblock 0
+    rfkill unblock all
 
-to unblock the wlan0 network interface.
+to unblock all wireless network interfaces.
 
-scan the available networks with
+Scan the available networks with
 
     iwlist wlan0 scan | grep ESSID
 
@@ -32,6 +32,10 @@ Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingl
         psk="my secret password"
     }
 
+Check/edit `/etc/network/interfaces` to contain the following lines:
 
+    # Wireless interfaces
+    auto wlan0
+    iface wlan0 inet dhcp
+    wpa-conf /etc/wpa_supplicant.conf
 
-    
