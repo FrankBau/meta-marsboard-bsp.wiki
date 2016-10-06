@@ -26,7 +26,7 @@ The last instructions will setup the fsl-community-bsp (meta-)source code:
 
     mkdir mars
     cd mars
-    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b jethro
+    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b krogoth
     repo sync 
 
 The top level directory (in this example: mars) is called **BSPDIR** in yocto.
@@ -40,7 +40,7 @@ You may repeat `repo sync` later to stay in touch with remote updates. But, be c
 It's assumed you are in BSPDIR.
 
     cd sources
-    git clone -b jethro https://github.com/FrankBau/meta-marsboard-bsp
+    git clone -b krogoth https://github.com/FrankBau/meta-marsboard-bsp
 
 (Use the same branch as for the Freescale Community BSP)
 
