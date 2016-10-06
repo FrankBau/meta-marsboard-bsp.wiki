@@ -27,7 +27,6 @@ Option for compressed card images (.sdcard.gz):
 
     gunzip -c fsl-community-bsp/build/tmp/deploy/images/marsboard/core-image-minimal-marsboard.sdcard.gz | sudo dd of=/dev/sdx bs=4M conv=fsync
 
-Note: you might prefer the `dcfldd` command instead of `dd` which gives progress information.
+Note: Your version of `dd` might support the `status=progress` option (Ubuntu 16.04) or you might prefer the `dcfldd` command instead of `dd` which gives progress information.
 
 Remove the card from the host. You may re-insert it on the build host for checking or better on the MarS board and watch it booting, see [[Boot Linux]].
-
