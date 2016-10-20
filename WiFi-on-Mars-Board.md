@@ -56,6 +56,11 @@ Check/edit `/etc/network/interfaces` to contain the following lines:
     iface wlan0 inet dhcp
         wpa-conf /etc/wpa_supplicant.conf
 
+Now, stop and (re)start the network services:
+
+    /etc/init.d/networking stop
+    /etc/init.d/networking start
+
 ## Useful tools
 
  * bitbake crda - [CRDA](https://wireless.wiki.kernel.org/en/developers/regulatory/crda) (Central Regulatory Domain Agent) database `iw reg set DE`
