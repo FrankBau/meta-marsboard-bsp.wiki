@@ -54,7 +54,7 @@ Check/edit `/etc/network/interfaces` to contain the following lines:
     # Wireless interfaces
     auto wlan0
     iface wlan0 inet dhcp
-    wpa-conf /etc/wpa_supplicant.conf
+        wpa-conf /etc/wpa_supplicant.conf
 
 ## Useful tools
 
