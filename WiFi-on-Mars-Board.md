@@ -33,7 +33,7 @@ to unblock all wireless network interfaces.
 
 Scan the available networks with
 
-    iwlist wlan0 scan | grep ESSID
+    iw wlan0 scan | grep ESSID
 
 Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingly:
 
