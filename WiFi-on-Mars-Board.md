@@ -1,6 +1,18 @@
-This is based on Ryan Nguyen's blog: http://embeddedarea.com/usb-wifi-with-yocto-on-mars-board/
+This was tested with Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle (USB ID 7392:7811).
 
-Under construction - still issues with Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle (USB ID 7392:7811)
+Enable Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter in the Linux kernel config:
+
+in menuconfig menu enable:
+
+    -> Device Drivers
+      -> USB support
+         -> USB Wireless Device Management support
+           -> Realtek rtlwifi family of devices
+             -> Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter
+
+    -> Device Drivers
+      -> Network device support
+        -> Wireless LAN
 
 There are a few steps necessary on the target after you have installed the WiFi enabled image.
 
@@ -44,3 +56,4 @@ Check/edit `/etc/network/interfaces` to contain the following lines:
  * bitbake crda - [CRDA](https://wireless.wiki.kernel.org/en/developers/regulatory/crda) (Central Regulatory Domain Agent) database `iw reg set DE`
  * bitbake dhcp - for getting an ip address `dhclient wlan0`
 
+Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
