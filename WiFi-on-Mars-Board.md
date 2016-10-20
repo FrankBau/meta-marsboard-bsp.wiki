@@ -14,13 +14,16 @@ in menuconfig menu enable:
       -> Network device support
         -> Wireless LAN
 
-There are a few steps necessary on the target after you have installed the WiFi enabled image.
+You also need to copy the firmware to the rootfs:
 
-Check with 
+    /lib/firmware/rtlwifi/rtl8192cufw_TMSC.bin
 
-    dmesg | grep  wifi
+This file can be found on your Linux host in the same folder.
 
-that the WiFi dongle was found and the firmware loaded correctly. 
+Boot your target and check that the driver is loaded:
+
+    root@marsboard:~#  dmesg | grep  wifi
+    [    3.897278] rtl8192cu: Loading firmware rtlwifi/rtl8192cufw_TMSC.bin
 
 Use 
 
