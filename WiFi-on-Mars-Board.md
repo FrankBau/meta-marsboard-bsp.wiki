@@ -47,7 +47,7 @@ Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingl
         psk="my secret password"
     }
 
-note: storing the plaintext password in a file is unsafe! It's just for testing, there are better ways to handle WiFi passwords.
+Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords.
  
 Check/edit `/etc/network/interfaces` to contain the following lines:
 
