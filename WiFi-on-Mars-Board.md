@@ -67,3 +67,16 @@ Now, stop and (re)start the network services:
  * bitbake dhcp - for getting an ip address `dhclient wlan0`
 
 Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
+
+### Ubuntu 16.04 for comparison
+(connects to WPA2 PSK network) 
+
+    lsmod
+    rtl8xxxu               73728  0
+    rtl8192cu              69632  0
+    rtl_usb                20480  1 rtl8192cu
+    rtl8192c_common        53248  1 rtl8192cu
+    rtlwifi                77824  3 rtl_usb,rtl8192c_common,rtl8192cu
+    mac80211              737280  4 rtl8xxxu,rtl_usb,rtlwifi,rtl8192cu
+    cfg80211              565248  2 mac80211,rtlwifi
+
