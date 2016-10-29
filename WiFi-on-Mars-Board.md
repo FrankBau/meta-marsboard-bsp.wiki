@@ -29,7 +29,15 @@ Use
 
     rfkill unblock all
 
-to unblock all wireless network interfaces.
+to unblockwlan2     IEEE 802.11bgn  ESSID:"wlan@bauernoeppel.de"  
+          Mode:Managed  Frequency:2.437 GHz  Access Point: 9C:D6:43:2E:5B:80   
+          Bit Rate=72.2 Mb/s   Tx-Power=20 dBm   
+          Retry short limit:7   RTS thr=2347 B   Fragment thr:off
+          Power Management:off
+          Link Quality=70/70  Signal level=-38 dBm  
+          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+          Tx excessive retries:0  Invalid misc:4   Missed beacon:0
+ all wireless network interfaces.
 
 Scan the available networks with
 
@@ -83,3 +91,13 @@ Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
     $ $ modprobe -c | grep -i "7392.7811"
     alias usb:v7392p7811d*dc*dsc*dp*ic*isc*ip*in* rtl8192cu
     alias usb:v7392p7811d*dc*dsc*dp*icFFiscFFipFFin* rtl8xxxu
+
+    $ iwconfig
+    wlan2     IEEE 802.11bgn  ESSID:"XXXXXXXXXXXXXXXXX"  
+              Mode:Managed  Frequency:2.437 GHz  Access Point: 9C:D6:43:2E:5B:80   
+              Bit Rate=72.2 Mb/s   Tx-Power=20 dBm   
+              Retry short limit:7   RTS thr=2347 B   Fragment thr:off
+              Power Management:off
+              Link Quality=70/70  Signal level=-38 dBm  
+              Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
+              Tx excessive retries:0  Invalid misc:4   Missed beacon:0
