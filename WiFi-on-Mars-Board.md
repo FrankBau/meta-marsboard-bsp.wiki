@@ -71,7 +71,7 @@ Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
 ### Ubuntu 16.04 for comparison
 (connects to WPA2 PSK network) 
 
-    lsmod
+    $ lsmod
     rtl8xxxu               73728  0
     rtl8192cu              69632  0
     rtl_usb                20480  1 rtl8192cu
@@ -80,3 +80,6 @@ Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
     mac80211              737280  4 rtl8xxxu,rtl_usb,rtlwifi,rtl8192cu
     cfg80211              565248  2 mac80211,rtlwifi
 
+    $ $ modprobe -c | grep -i "7392.7811"
+    alias usb:v7392p7811d*dc*dsc*dp*ic*isc*ip*in* rtl8192cu
+    alias usb:v7392p7811d*dc*dsc*dp*icFFiscFFipFFin* rtl8xxxu
