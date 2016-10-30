@@ -19,6 +19,7 @@ You also need to copy the firmware to the SD card (e.g. from the Linux host):
     sudo cp '/lib/firmware/rtlwifi'/rtl81* '/media/...
 
 Boot your target and check that the WiFi Dongle is present 
+
     root@marsboard:~# lsusb
     Bus 001 Device 003: ID 7392:7811  --> EW-7811Un 802.11n Wireless Adapter
     Bus 001 Device 002: ID 1a40:0101  --> on-board USB hub
@@ -49,7 +50,7 @@ Unblock RF transmission and check for networks:
 
 Scan the available networks with
 
-    root@marsboard:~# iw wlan0 scan | grep ESSID
+    root@marsboard:~# iw wlan0 scan | grep SSID
 
 Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingly:
 
@@ -60,7 +61,7 @@ Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingl
     network={
         key_mgmt=WPA-PSK
         ssid="my favorite WiFi network"
-        psk="my secret password"
+        psk="my favorite WiFi networks secret password"
     }
 
 Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords.
@@ -76,6 +77,33 @@ Now, stop and (re)start the network services:
 
     /etc/init.d/networking stop
     /etc/init.d/networking start
+
+For the first time, you will start wpa_supplicant manually and watch the output.
+So, first kill existing wpa_supplicant processes:
+
+    root@marsboard:~# killall wpa_supplicant
+
+And run it from the command line as a background process:
+
+    root@marsboard:~# wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf &
+
+The oputput will be like:
+
+    Successfully initialized wpa_supplicant
+    rtl8192cu: MAC auto ON okay!
+    rtl8192cu: Tx queue select: 0x05
+    IPv6: ADDRCONF(NETDEV_UP): wlan0: link is not ready
+    wlan0: SME: Trying to authenticatwlan0: authenticate with 9c:d6:43:xx:xx:xx (SSID='my favorite WiFi network' freq=2437 MHz)
+wlan0: send auth to 9c:d6:43:xx:xx:xx (try 1/3)
+wlan0: authenticated
+wlan0: Trying to associate with 9c:d6:43:xx:xx:xx (SSID='my favorite WiFi network' freq=2437 MHz)
+wlan0: associate with 9c:d6:43:xx:xx:xx (try 1/3)
+wlan0: RX AssocResp from 9c:d6:43:xx:xx:xx (capab=0x431 status=0 aid=1)
+IPv6: ADDRCONF(NETDEV_CHANGE): wlan0: link becomes ready
+wlan0: associated
+wlan0: Associated with 9c:d6:43:xx:xx:xx
+wlan0: WPA: Key negotiation completed with 9c:d6:43:xx:xx:xx [PTK=CCMP GTK=TKIP]
+wlan0: CTRL-EVENT-CONNECTED - Connection to 9c:d6:43:xx:xx:xx completed [id=0 id_str=]
 
 ## Useful tools
 
