@@ -115,3 +115,10 @@ Finally, get a dhcp lease:
     Lease of 192.168.2.148 obtained, lease time 1814400
     /etc/udhcpc.d/50default: Adding DNS 192.168.2.1
 
+Now, your WiFi connection is ready:
+
+    root@marsboard:~# ping 8.8.8.8
+    PING 8.8.8.8 (8.8.8.8): 56 data bytes
+    64 bytes from 8.8.8.8: seq=0 ttl=47 time=32.843 ms
+    64 bytes from 8.8.8.8: seq=1 ttl=47 time=44.033 ms
+    64 bytes from 8.8.8.8: seq=2 ttl=47 time=33.061 ms
