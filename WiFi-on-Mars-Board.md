@@ -30,7 +30,7 @@ Check that driver is loaded (rtl chipset used in this example):
     root@marsboard:~# dmesg | grep  rtl
     [    3.370008] rtl8192cu: Chip version 0x10
     [    3.509996] rtl8192cu: MAC address: 74:da:38:64:34:6f
-    [    3.513928] rtl8192cu: Board Type 0
+    [    3.513928]     rtl8192cu: Board Type 0
     [    3.516484] rtl_usb: rx_max_size 15360, rx_urb_num 8, in_ep 1
     [    3.521339] rtl8192cu: Loading firmware rtlwifi/rtl8192cufw_TMSC.bin
     [    3.582235] ieee80211 phy0: Selected rate control algorithm 'rtl_rc'
@@ -53,7 +53,7 @@ Scan the available networks with
     root@marsboard:~# iw wlan0 scan | grep SSID
 
 Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingly:
-
+    
     ctrl_interface=/var/run/wpa_supplicant
     ctrl_interface_group=0
     update_config=1
@@ -87,7 +87,7 @@ And run it from the command line as a background process:
 
     root@marsboard:~# wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf &
 
-The oputput will be like:
+The output will be like:
 
     Successfully initialized wpa_supplicant
     rtl8192cu: MAC auto ON okay!
