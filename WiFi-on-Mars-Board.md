@@ -1,5 +1,7 @@
 This was tested with Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle (USB ID 7392:7811).
 
+## Setting up a wireless client
+
 On the build host in a [[bitbake shell]] enable Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter in the Linux kernel config:
 
     $ bitbake -c menuconfig virtual/kernel
