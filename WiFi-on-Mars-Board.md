@@ -1,8 +1,8 @@
 This was tested with Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS] USB Dongle (USB ID 7392:7811).
 
-Enable Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter in the Linux kernel config:
+On the build host in a devshell enable Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter in the Linux kernel config:
 
-in menuconfig menu enable:
+    $ bitbake -c menuconfig virtual/kernel
 
     -> Device Drivers
       -> USB support
@@ -107,33 +107,7 @@ wlan0: CTRL-EVENT-CONNECTED - Connection to 9c:d6:43:xx:xx:xx completed [id=0 id
 
 ## Useful tools
 
- * bitbake crda - [CRDA](https://wireless.wiki.kernel.org/en/developers/regulatory/crda) (Central Regulatory Domain Agent) database `iw reg set DE`
  * bitbake dhcp - for getting an ip address `dhclient wlan0`
+ * bitbake crda - [CRDA](https://wireless.wiki.kernel.org/en/developers/regulatory/crda) (Central Regulatory Domain Agent) database `iw reg set DE`
 
 Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
-
-### Ubuntu 16.04 for comparison
-(connects to WPA2 PSK network) 
-
-    $ lsmod
-    rtl8xxxu               73728  0
-    rtl8192cu              69632  0
-    rtl_usb                20480  1 rtl8192cu
-    rtl8192c_common        53248  1 rtl8192cu
-    rtlwifi                77824  3 rtl_usb,rtl8192c_common,rtl8192cu
-    mac80211              737280  4 rtl8xxxu,rtl_usb,rtlwifi,rtl8192cu
-    cfg80211              565248  2 mac80211,rtlwifi
-
-    $ $ modprobe -c | grep -i "7392.7811"
-    alias usb:v7392p7811d*dc*dsc*dp*ic*isc*ip*in* rtl8192cu
-    alias usb:v7392p7811d*dc*dsc*dp*icFFiscFFipFFin* rtl8xxxu
-
-    $ iwconfig
-    wlan2     IEEE 802.11bgn  ESSID:"my favorite WiFi network"  
-              Mode:Managed  Frequency:2.437 GHz  Access Point: 9C:D6:43:XX:XX:XX   
-              Bit Rate=72.2 Mb/s   Tx-Power=20 dBm   
-              Retry short limit:7   RTS thr=2347 B   Fragment thr:off
-              Power Management:off
-              Link Quality=70/70  Signal level=-38 dBm  
-              Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
-              Tx excessive retries:0  Invalid misc:4   Missed beacon:0
