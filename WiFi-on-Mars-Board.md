@@ -86,7 +86,7 @@ So, first kill existing wpa_supplicant processes:
 
 And run it from the command line as a background process:
 
-    root@marsboard:~# wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf &
+    root@marsboard:~# wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf -B
 
 The output will be like:
 
@@ -106,9 +106,12 @@ The output will be like:
     wlan0: WPA: Key negotiation completed with 9c:d6:43:xx:xx:xx [PTK=CCMP GTK=TKIP]
     wlan0: CTRL-EVENT-CONNECTED - Connection to 9c:d6:43:xx:xx:xx completed [id=0 id_str=]
 
-## Useful tools
+Finally, get a dhcp lease:
 
- * bitbake dhcp - for getting an ip address `dhclient wlan0`
- * bitbake crda - [CRDA](https://wireless.wiki.kernel.org/en/developers/regulatory/crda) (Central Regulatory Domain Agent) database `iw reg set DE`
+    root@marsboard:~# udhcpc -i wlan0
+    udhcpc (v1.24.1) started
+    Sending discover...
+    Sending select for 192.168.2.148...
+    Lease of 192.168.2.148 obtained, lease time 1814400
+    /etc/udhcpc.d/50default: Adding DNS 192.168.2.1
 
-Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
