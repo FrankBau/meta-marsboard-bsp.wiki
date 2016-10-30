@@ -14,34 +14,42 @@ in menuconfig menu enable:
       -> Network device support
         -> Wireless LAN
 
-You also need to copy the firmware to the rootfs:
+You also need to copy the firmware to the SD card (e.g. from the Linux host):
 
-    /lib/firmware/rtlwifi/rtl8192cufw_TMSC.bin
+    sudo cp '/lib/firmware/rtlwifi'/rtl81* '/media/...
 
-This file can be found on your Linux host in the same folder.
+Boot your target and check that the WiFi Dongle is present 
+    root@marsboard:~# lsusb
+    Bus 001 Device 003: ID 7392:7811  --> EW-7811Un 802.11n Wireless Adapter
+    Bus 001 Device 002: ID 1a40:0101  --> on-board USB hub
+    Bus 001 Device 001: ID 1d6b:0002  --> Linux root hub
 
-Boot your target and check that the driver is loaded:
+Check that driver is loaded (rtl chipset used in this example):
 
-    root@marsboard:~#  dmesg | grep  wifi
-    [    3.897278] rtl8192cu: Loading firmware rtlwifi/rtl8192cufw_TMSC.bin
+    root@marsboard:~# dmesg | grep  rtl
+    [    3.370008] rtl8192cu: Chip version 0x10
+    [    3.509996] rtl8192cu: MAC address: 74:da:38:64:34:6f
+    [    3.513928] rtl8192cu: Board Type 0
+    [    3.516484] rtl_usb: rx_max_size 15360, rx_urb_num 8, in_ep 1
+    [    3.521339] rtl8192cu: Loading firmware rtlwifi/rtl8192cufw_TMSC.bin
+    [    3.582235] ieee80211 phy0: Selected rate control algorithm 'rtl_rc'
+    [    3.583606] usbcore: registered new interface driver rtl8192cu
 
-Use 
+Unblock RF transmission and check for networks:
+ 
+    root@marsboard:~# rfkill unblock all
 
-    rfkill unblock all
-
-to unblockwlan2     IEEE 802.11bgn  ESSID:"wlan@bauernoeppel.de"  
-          Mode:Managed  Frequency:2.437 GHz  Access Point: 9C:D6:43:2E:5B:80   
-          Bit Rate=72.2 Mb/s   Tx-Power=20 dBm   
-          Retry short limit:7   RTS thr=2347 B   Fragment thr:off
-          Power Management:off
-          Link Quality=70/70  Signal level=-38 dBm  
-          Rx invalid nwid:0  Rx invalid crypt:0  Rx invalid frag:0
-          Tx excessive retries:0  Invalid misc:4   Missed beacon:0
- all wireless network interfaces.
+    root@marsboard:~# ifconfig wlan0
+    wlan0     Link encap:Ethernet  HWaddr 74:DA:38:64:34:6F  
+              UP BROADCAST MULTICAST  MTU:1500  Metric:1
+              RX packets:0 errors:0 dropped:0 overruns:0 frame:0
+              TX packets:0 errors:0 dropped:0 overruns:0 carrier:0
+              collisions:0 txqueuelen:1000 
+              RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
 
 Scan the available networks with
 
-    iw wlan0 scan | grep ESSID
+    root@marsboard:~# iw wlan0 scan | grep ESSID
 
 Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingly:
 
