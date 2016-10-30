@@ -14,16 +14,16 @@ On the build host in a [[bitbake shell]] enable Realtek RTL8192CU/RTL8188CU USB 
       -> Network device support
         -> Wireless LAN
 
-You also need to copy the firmware to the SD card (e.g. from the Linux host):
+You also need to copy the firmware (e.g. from the Linux host) to the SD card:
 
     sudo cp '/lib/firmware/rtlwifi'/rtl81* '/media/...
 
-Boot your target and check that the WiFi Dongle is present 
+Boot your target from the SD card and check that the WiFi Dongle is present:
 
     root@marsboard:~# lsusb
-    Bus 001 Device 003: ID 7392:7811  --> EW-7811Un 802.11n Wireless Adapter
-    Bus 001 Device 002: ID 1a40:0101  --> on-board USB hub
-    Bus 001 Device 001: ID 1d6b:0002  --> Linux root hub
+    Bus 001 Device 003: ID 7392:7811  <--- EW-7811Un 802.11n Wireless Adapter
+    Bus 001 Device 002: ID 1a40:0101  <--- on-board USB hub
+    Bus 001 Device 001: ID 1d6b:0002  <--- Linux root hub
 
 Check that driver is loaded (rtl chipset used in this example):
 
@@ -36,7 +36,7 @@ Check that driver is loaded (rtl chipset used in this example):
     [    3.582235] ieee80211 phy0: Selected rate control algorithm 'rtl_rc'
     [    3.583606] usbcore: registered new interface driver rtl8192cu
 
-Unblock RF transmission and check for networks:
+Unblock RF transmission:
  
     root@marsboard:~# rfkill unblock all
 
@@ -65,7 +65,7 @@ Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingl
         psk="my favorite WiFi network's secret password"
     }
 
-Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords (see `wpa_passphrase` command).
+Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords, see `wpa_passphrase` command.
  
 Check/edit `/etc/network/interfaces` to contain the following lines:
 
@@ -80,15 +80,15 @@ Now, stop and (re)start the network services:
     /etc/init.d/networking start
 
 For the first time, you will start wpa_supplicant manually and watch the output.
-So, first kill existing wpa_supplicant processes:
+So, first kill any existing wpa_supplicant processes:
 
     root@marsboard:~# killall wpa_supplicant
 
-And run it from the command line as a background process:
+and start it again from the command line as a background process:
 
     root@marsboard:~# wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf -B
 
-The output will be like:
+The output will be something like:
 
     Successfully initialized wpa_supplicant
     rtl8192cu: MAC auto ON okay!
