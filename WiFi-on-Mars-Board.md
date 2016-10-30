@@ -94,16 +94,16 @@ The oputput will be like:
     rtl8192cu: Tx queue select: 0x05
     IPv6: ADDRCONF(NETDEV_UP): wlan0: link is not ready
     wlan0: SME: Trying to authenticatwlan0: authenticate with 9c:d6:43:xx:xx:xx (SSID='my favorite WiFi network' freq=2437 MHz)
-wlan0: send auth to 9c:d6:43:xx:xx:xx (try 1/3)
-wlan0: authenticated
-wlan0: Trying to associate with 9c:d6:43:xx:xx:xx (SSID='my favorite WiFi network' freq=2437 MHz)
-wlan0: associate with 9c:d6:43:xx:xx:xx (try 1/3)
-wlan0: RX AssocResp from 9c:d6:43:xx:xx:xx (capab=0x431 status=0 aid=1)
-IPv6: ADDRCONF(NETDEV_CHANGE): wlan0: link becomes ready
-wlan0: associated
-wlan0: Associated with 9c:d6:43:xx:xx:xx
-wlan0: WPA: Key negotiation completed with 9c:d6:43:xx:xx:xx [PTK=CCMP GTK=TKIP]
-wlan0: CTRL-EVENT-CONNECTED - Connection to 9c:d6:43:xx:xx:xx completed [id=0 id_str=]
+    wlan0: send auth to 9c:d6:43:xx:xx:xx (try 1/3)
+    wlan0: authenticated
+    wlan0: Trying to associate with 9c:d6:43:xx:xx:xx (SSID='my favorite WiFi network' freq=2437 MHz)
+    wlan0: associate with 9c:d6:43:xx:xx:xx (try 1/3)
+    wlan0: RX AssocResp from 9c:d6:43:xx:xx:xx (capab=0x431 status=0 aid=1)
+    IPv6: ADDRCONF(NETDEV_CHANGE): wlan0: link becomes ready
+    wlan0: associated
+    wlan0: Associated with 9c:d6:43:xx:xx:xx
+    wlan0: WPA: Key negotiation completed with 9c:d6:43:xx:xx:xx [PTK=CCMP GTK=TKIP]
+    wlan0: CTRL-EVENT-CONNECTED - Connection to 9c:d6:43:xx:xx:xx completed [id=0 id_str=]
 
 ## Useful tools
 
