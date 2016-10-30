@@ -129,8 +129,8 @@ Kernel support: https://wireless.wiki.kernel.org/en/users/drivers/rtl819x
     alias usb:v7392p7811d*dc*dsc*dp*icFFiscFFipFFin* rtl8xxxu
 
     $ iwconfig
-    wlan2     IEEE 802.11bgn  ESSID:"XXXXXXXXXXXXXXXXX"  
-              Mode:Managed  Frequency:2.437 GHz  Access Point: 9C:D6:43:2E:5B:80   
+    wlan2     IEEE 802.11bgn  ESSID:"my favorite WiFi network"  
+              Mode:Managed  Frequency:2.437 GHz  Access Point: 9C:D6:43:XX:XX:XX   
               Bit Rate=72.2 Mb/s   Tx-Power=20 dBm   
               Retry short limit:7   RTS thr=2347 B   Fragment thr:off
               Power Management:off
