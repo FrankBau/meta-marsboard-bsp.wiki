@@ -59,12 +59,13 @@ Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingl
     update_config=1
 
     network={
+        proto=WPA
         key_mgmt=WPA-PSK
         ssid="my favorite WiFi network"
-        psk="my favorite WiFi networks secret password"
+        psk="my favorite WiFi network's secret password"
     }
 
-Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords.
+Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords (see `wpa_passphrase` command).
  
 Check/edit `/etc/network/interfaces` to contain the following lines:
 
