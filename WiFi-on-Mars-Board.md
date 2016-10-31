@@ -124,3 +124,7 @@ Now, your WiFi connection is ready:
     64 bytes from 8.8.8.8: seq=0 ttl=47 time=32.843 ms
     64 bytes from 8.8.8.8: seq=1 ttl=47 time=44.033 ms
     64 bytes from 8.8.8.8: seq=2 ttl=47 time=33.061 ms
+
+## Setting up a Wireless Access Point
+
+t.b.d., see also https://boundarydevices.com/wifi-hotspot-mx6-boards-cellular-ethernet/
