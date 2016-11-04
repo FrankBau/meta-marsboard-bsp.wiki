@@ -34,4 +34,4 @@ Be patient until the `dd` command finishes, otherwise, the sd card might get dam
 Remove the card from the host. You may re-insert it on the build host for checking or better on the MarS board and watch it booting, see [[Boot Linux]].
 
 ## Further reading
-[[https://community.nxp.com/docs/DOC-105521]]
+[Guide to the .sdcard format](https://community.nxp.com/docs/DOC-105521)
