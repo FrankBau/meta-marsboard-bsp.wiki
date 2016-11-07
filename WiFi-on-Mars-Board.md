@@ -127,4 +127,13 @@ Now, your WiFi connection is ready:
 
 ## Setting up a Wireless Access Point
 
-t.b.d., see also https://boundarydevices.com/wifi-hotspot-mx6-boards-cellular-ethernet/
+Loosely adapted from https://boundarydevices.com/wifi-hotspot-mx6-boards-cellular-ethernet/
+
+add two more layers to conf/bblayers.conf
+
+    ${BSPDIR}/sources/meta-openembedded/meta-networking \
+    ${BSPDIR}/sources/meta-openembedded/meta-python \
+
+add some packages to your image:
+
+IMAGE_INSTALL_append += " hostapd dnsmasq iptables lighttpd"
