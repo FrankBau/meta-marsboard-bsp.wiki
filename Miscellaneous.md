@@ -1,2 +1,1 @@
-
-*daemonize tool http://software.clapper.org/daemonize/
+* daemonize tool http://software.clapper.org/daemonize/
