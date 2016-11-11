@@ -36,7 +36,7 @@ Directly writing to the above registers is possible, but not recommended, becaus
  
 In the terminal window enter `ls -lL /sys/class/gpio/`
 
-    root`marsboard:~# ls -lL /sys/class/gpio/
+    root@marsboard:~# ls -lL /sys/class/gpio/
     total 0
     --w------- 1 root root 4096 May 15 14:54 export
     drwxr-xr-x 3 root root    0 Apr 17 13:57 gpiochip0
@@ -50,8 +50,8 @@ In the terminal window enter `ls -lL /sys/class/gpio/`
 
 Besides the GPIO groups (`gpiochip*`) there is the *export* entry. This is used to export individual GPIOs. Enter `echo 171 > /sys/class/gpio/export`. This makes our pin available for user mode access. When you re-enter the ls command you see that a new entry GPIO was created:
 
-    root`marsboard:~# echo 171 > /sys/class/gpio/export 
-    root`marsboard:~# ls -lL /sys/clas/gpio/total 0
+    root@marsboard:~# echo 171 > /sys/class/gpio/export 
+    root@marsboard:~# ls -lL /sys/clas/gpio/total 0
     --w------- 1 root root 4096 May 15 14:54 export
     drwxr-xr-x 3 root root    0 May 15 14:55 gpio171
     drwxr-xr-x 3 root root    0 Apr 17 13:57 gpiochip0
@@ -65,7 +65,7 @@ Besides the GPIO groups (`gpiochip*`) there is the *export* entry. This is used 
 
 Lets take a closer look at it:
 
-    root`marsboard:~# ls -lL /sys/class/gpio/gpio171
+    root@marsboard:~# ls -lL /sys/class/gpio/gpio171
     total 0
     -rw-r--r-- 1 root root 4096 May 15 14:56 active_low
     drwxr-xr-x 4 root root    0 Apr 17 13:57 device
@@ -78,13 +78,13 @@ Lets take a closer look at it:
 
 Setting the *direction* will put the GPIO in output mode and setting the *value* will switch it on (high) and off (low) again.
 
-    root`marsboard:~# echo out > /sys/class/gpio/gpio171/direction
-    root`marsboard:~# echo 1 > /sys/class/gpio/gpio171/value
-    root`marsboard:~# echo 0 > /sys/class/gpio/gpio171/value 
+    root@marsboard:~# echo out > /sys/class/gpio/gpio171/direction
+    root@marsboard:~# echo 1 > /sys/class/gpio/gpio171/value
+    root@marsboard:~# echo 0 > /sys/class/gpio/gpio171/value 
 
 Finally, you should *unexport* the GPIO pin to free the kernel ressources:
 
-    root`marsboard:~# echo 171 > /sys/class/gpio/unexport 
+    root@marsboard:~# echo 171 > /sys/class/gpio/unexport 
 
 If you want to modulate the LED brightness, see [[Using PWM]].
 
@@ -108,7 +108,7 @@ We use Pin 39 of Header J10 which is GPIO1_IO01 (group 1 pin 1 -> linux GPIO num
 
 Finally, you should *unexport* the GPIO pin to free the kernel ressources:
 
-    root`marsboard:~# echo 171 > /sys/class/gpio/unexport 
+    root@marsboard:~# echo 171 > /sys/class/gpio/unexport 
 
 ## Get GPIO value from a kernel module
 
