@@ -51,7 +51,8 @@ In the terminal window enter `ls -lL /sys/class/gpio/`
 Besides the GPIO groups (`gpiochip*`) there is the *export* entry. This is used to export individual GPIOs. Enter `echo 171 > /sys/class/gpio/export`. This makes our pin available for user mode access. When you re-enter the ls command you see that a new entry GPIO was created:
 
     root@marsboard:~# echo 171 > /sys/class/gpio/export 
-    root@marsboard:~# ls -lL /sys/clas/gpio/total 0
+    root@marsboard:~# ls -lL /sys/class/gpio/
+    total 0
     --w------- 1 root root 4096 May 15 14:54 export
     drwxr-xr-x 3 root root    0 May 15 14:55 gpio171
     drwxr-xr-x 3 root root    0 Apr 17 13:57 gpiochip0
@@ -160,13 +161,11 @@ Note that polling has its drawbacks. Below you find interrupt drive code.
 	    return 0;
 	}
 
-
 	static void __exit my_exit(void)
 	{
 	    printk(KERN_INFO "my module: exit\n" );
 	    gpio_free(gpio_pin);
 	}
-
 
 	module_init(my_init);
 	module_exit(my_exit);
