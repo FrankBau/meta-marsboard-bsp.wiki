@@ -77,9 +77,12 @@ Check/edit `/etc/network/interfaces` to contain the following lines:
     # Wireless interfaces
     auto wlan0
     iface wlan0 inet dhcp
+        wireless_mode managed
+        wireless_essid any
+        wpa-driver wext
         wpa-conf /etc/wpa_supplicant.conf
 
-Now, stop and (re)start the network services:
+For testing, stop and (re)start the network services:
 
     /etc/init.d/networking stop
     /etc/init.d/networking start
