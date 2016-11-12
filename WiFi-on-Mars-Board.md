@@ -20,14 +20,14 @@ You also need to copy the firmware (e.g. from the Linux host) to the SD card:
 
     sudo cp '/lib/firmware/rtlwifi'/rtl81* '/media/...
 
-Boot your target from the SD card and check that the WiFi Dongle is present:
+### Boot your target from the SD card and check that the WiFi Dongle is present:
 
     root@marsboard:~# lsusb
     Bus 001 Device 003: ID 7392:7811  <--- EW-7811Un 802.11n Wireless Adapter
     Bus 001 Device 002: ID 1a40:0101  <--- on-board USB hub
     Bus 001 Device 001: ID 1d6b:0002  <--- Linux root hub
 
-Check that driver is loaded (rtl chipset used in this example):
+### Check that driver is loaded (rtl chipset used in this example):
 
     root@marsboard:~# dmesg | grep  rtl
     [    3.370008] rtl8192cu: Chip version 0x10
@@ -38,7 +38,7 @@ Check that driver is loaded (rtl chipset used in this example):
     [    3.582235] ieee80211 phy0: Selected rate control algorithm 'rtl_rc'
     [    3.583606] usbcore: registered new interface driver rtl8192cu
 
-Unblock RF transmission:
+### Unblock RF transmission (rfkill)
  
     root@marsboard:~# rfkill unblock all
 
@@ -50,7 +50,10 @@ Unblock RF transmission:
               collisions:0 txqueuelen:1000 
               RX bytes:0 (0.0 B)  TX bytes:0 (0.0 B)
 
-Scan the available networks with
+To make your changes *permanent*, prevent rfkill kernel module loading
+by adding a new line `rfkill` to file `/etc/modprobe.d/blacklist.conf'
+
+### Scan the available networks with
 
     root@marsboard:~# iw wlan0 scan | grep SSID
 
