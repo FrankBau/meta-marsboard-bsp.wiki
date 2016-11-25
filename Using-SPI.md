@@ -35,16 +35,16 @@ within iomuxc/imx6q-marsboard block add a new block:
 at global level at the very end add a block:
 
     &ecspi2 {
-	fsl,spi-num-chipselects = <1>;
-	cs-gpios = <&gpio1 27 GPIO_ACTIVE_LOW>;
-	pinctrl-names = "default";
-	pinctrl-0 = <&pinctrl_ecspi2>;
-	status = "okay";
+        fsl,spi-num-chipselects = <1>;
+        cs-gpios = <&gpio1 27 GPIO_ACTIVE_LOW>;
+        pinctrl-names = "default";
+        pinctrl-0 = <&pinctrl_ecspi2>;
+        status = "okay";
 
-	spidev@0x00 {
-		compatible = "spidev";
-		spi-max-frequency = <20000000>;
-		reg = <0>;
+        spidev@0x00 {
+            compatible = "spidev";
+            spi-max-frequency = <20000000>;
+            reg = <0>;
 	};
    };
 
@@ -52,7 +52,7 @@ The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree ent
 
 in a bitbake shell enter
 
-    bitbake -c devshell virtual/kernel
+    cse3:build$ bitbake -c devshell virtual/kernel
 
 This will open a new shell. In that shell you may build the linux kerenl, kernel modules and .. the device tree binary. letS' build that:
 
@@ -74,7 +74,7 @@ After MarS Board boot you will see a brand new spi device:
 
 ## Userland Tools
 
-Check your spi device with
+You may want to check your spi device from userland:
 
 ### sample code in Linux kernel docs
 
@@ -100,7 +100,15 @@ The FF are form the open MISO pin. Connect That pin (pin 21 on header J10) to gr
     max speed: 500000 Hz (500 KHz)
     RX | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  | ................................
 
-
 ### spiloop 
 
 * https://github.com/scottellis/spiloop
+
+## Writing your own spidev kernel module
+
+Using the generic spidev driver is not the best way, because it is not hardware function specific, but we leave it that way. The driver may complain during boot:
+
+    [    1.256583] spidev spi1.0: buggy DT: spidev listed directly in DT
+    ...
+
+In order to do so, use the kernel mode driver `https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/drivers/spi/spidev.c` as a template.     
