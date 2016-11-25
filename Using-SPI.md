@@ -4,7 +4,9 @@ You must enable a SPI bus and route it to the MarS board headers in the device t
 
 ### edit/check kernel config 
 
-from a [[bitbake shell]]:
+(See also [[Configure the Linux Kernel]].)
+
+From a [[bitbake shell]]:
 
     bitbake -c menuconfig virtual/kernel
 
