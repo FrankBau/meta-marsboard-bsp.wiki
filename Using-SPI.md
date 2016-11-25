@@ -27,7 +27,7 @@ within iomuxc/imx6q-marsboard block add a new block:
 				MX6QDL_PAD_EIM_CS0__ECSPI2_SCLK		0x100b1
 				MX6QDL_PAD_EIM_CS1__ECSPI2_MOSI		0x100b1
 				MX6QDL_PAD_EIM_OE__ECSPI2_MISO		0x100b1
-				MX6QDL_PAD_EIM_LBA__GPIO2_IO27		0x000b1	/* CS0 */
+				MX6QDL_PAD_EIM_LBA__GPIO1_IO27		0x000b1	/* CS0 */
 				MX6QDL_PAD_EIM_A17__GPIO2_IO21		0x000b1	/* IRQ */
 			>;
 		};
@@ -52,7 +52,7 @@ The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree ent
 
 in a bitbake shell enter
 
-   bitbake -c devshell virtual/kernel
+    bitbake -c devshell virtual/kernel
 
 This will open a new shell. In that shell you may build the linux kerenl, kernel modules and .. the device tree binary. letS' build that:
 
@@ -82,16 +82,23 @@ https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/
 
 Copy `spidev_test.c`to the MarS Board, compile, and start it:
 
-    gcc -o spidev spidev_test.c 
-    ./spidev -D  /dev/spidev1.0 
+    root@marsboard:~# gcc -o spidev spidev_test.c 
+    root@marsboard:~# ./spidev -D  /dev/spidev1.0 
 
 output:
+    root@marsboard:~# ./spidev -D  /dev/spidev1.0 
     spi mode: 0x0
     bits per word: 8
     max speed: 500000 Hz (500 KHz)
     RX | FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF  | ................................
 
+The FF are form the open MISO pin. Connect That pin (pin 21 on header J10) to ground and repeat:
 
+    root@marsboard:~# ./spidev -D  /dev/spidev1.0 
+    spi mode: 0x0
+    bits per word: 8
+    max speed: 500000 Hz (500 KHz)
+    RX | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  | ................................
 
 
 ### spiloop 
