@@ -8,14 +8,17 @@ from a bitbake shell:
 
     bitbake -c menuconfig virtual/kernel
 
-in the kernel config menu enable (if not already enabled:
+in the kernel config menu enable (if not already enabled) check:
 
     Device Drivers
         [*] SPI support
             <*>   Freescale i.MX SPI controllers
-
+            ...
+            <*>   User mode SPI device driver support
 
 ### Device Tree
+
+Edit the device tree source file `imx6q-marsboard.dts` in folder `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/4.1.15-r0/git/arch/arm/boot/dts` as follows:
 
 within iomuxc/imx6q-marsboard block add a new block:
 
@@ -45,9 +48,38 @@ at global level at the very end add a block:
 	};
    };
 
-The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree entry:
+The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree entry.
 
+in a bitbake shell enter
+
+   bitbake -c devshell virtual/kernel
+
+This will open a new shell. In that shell you may build the linux kerenl, kernel modules and .. the device tree binary. letS' build that:
+
+    root:kernel-source$ make imx6q-marsboard.dtb
+
+In case of errors, you get something like:
+
+    Error: .../kernel-source/arch/arm/boot/dts/imx6q-marsboard.dts:387.1-2 syntax error
+    FATAL ERROR: Unable to parse input tree
+
+Which tells you the line number (387) and column number (between column 1 and 2) to check for errors.
+
+On success, you get a device tree binary `imx6q-marsboard.dtb` in folder `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/4.1.15-r0/build/arch/arm/boot/dts`. Copy that to the boot partition of your SD card.
+
+After MarS Board boot you will see a brand new spi device:
+
+    root@marsboard:~# ls /dev/spi*
+    /dev/spidev1.0
 
 ## Userland Tools
+
+Check your spi device with
+
+### sample code in Linux kernel docs
+
+http://lxr.free-electrons.com/source/Documentation/spi/spidev_test.c?v=4.1
+
+### spiloop 
 
 * https://github.com/scottellis/spiloop
