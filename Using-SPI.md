@@ -78,7 +78,21 @@ Check your spi device with
 
 ### sample code in Linux kernel docs
 
-http://lxr.free-electrons.com/source/Documentation/spi/spidev_test.c?v=4.1
+https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/Documentation/spi/spidev_test.c
+
+Copy `spidev_test.c`to the MarS Board, compile, and start it:
+
+    gcc -o spidev spidev_test.c 
+    ./spidev -D  /dev/spidev1.0 
+
+output:
+    spi mode: 0x0
+    bits per word: 8
+    max speed: 500000 Hz (500 KHz)
+    RX | FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF  | ................................
+
+
+
 
 ### spiloop 
 
