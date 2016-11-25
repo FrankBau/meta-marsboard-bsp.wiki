@@ -88,6 +88,7 @@ Copy `spidev_test.c`to the MarS Board, compile, and start it:
     root@marsboard:~# ./spidev -D  /dev/spidev1.0 
 
 output:
+
     root@marsboard:~# ./spidev -D  /dev/spidev1.0 
     spi mode: 0x0
     bits per word: 8
