@@ -37,7 +37,17 @@ at global level at the very end add a block:
 	pinctrl-names = "default";
 	pinctrl-0 = <&pinctrl_ecspi2>;
 	status = "okay";
+
+	spidev@0x00 {
+		compatible = "spidev";
+		spi-max-frequency = <20000000>;
+		reg = <0>;
+	};
    };
+
+The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree entry:
+
+
 ## Userland Tools
 
 * https://github.com/scottellis/spiloop
