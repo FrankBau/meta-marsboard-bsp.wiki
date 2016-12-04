@@ -30,7 +30,7 @@ or add `linux-firmware` to your bitbake image.
 ### Check that driver is loaded (rtl chipset used in this example):
 
     root@marsboard:~# dmesg | grep  rtl
-    [    3.370008] rtl8192cu: Chip version 0x10
+    [    3.370008] rtl8192cu: Chip theversion 0x10
     [    3.509996] rtl8192cu: MAC address: 74:da:38:64:34:6f
     [    3.513928]     rtl8192cu: Board Type 0
     [    3.516484] rtl_usb: rx_max_size 15360, rx_urb_num 8, in_ep 1
@@ -144,7 +144,7 @@ add some packages to your image:
 
 IMAGE_INSTALL_append += " hostapd dnsmasq iptables"
 
-## hostapd
+## hostapd (Wireless Access Point Daemon)
 
 Save the original the hostapd conf file /etc/hostapd.conf and create a new, minimal conf file
 
@@ -163,7 +163,16 @@ Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-supll
 
     hostapd -d /etc/hostapd.conf
 
+Now, you should see a new wireless network test on a nearby wireless client like your laptop or smartphone. but, you cannot connect right now, as the new access point needs a little more configuration. 
 
 ### Further reading:
 * http://w1.fi/hostapd/
 * http://www.linux-magazin.de/Ausgaben/2010/06/Macht-Schule
+
+## connmand (Connection Manager Daemon)
+
+## dnsmasq
+
+Before starting dnsmasq make sure that no other process (like connmand) is using the DNS server port 53. stop or kill that.
+
+* http://www.thekelleys.org.uk/dnsmasq/doc.html
