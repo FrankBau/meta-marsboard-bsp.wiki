@@ -30,7 +30,15 @@ or add `linux-firmware` to your bitbake image.
 ### Check that driver is loaded (rtl chipset used in this example):
 
     root@marsboard:~# dmesg | grep  rtl
-    [    3.370008] rtl8192cu: Chip theversion 0x10
+    [    3.370008] macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=3
+wpa_passphrase=testtest
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
+rtl8192cu: Chip theversion 0x10
     [    3.509996] rtl8192cu: MAC address: 74:da:38:64:34:6f
     [    3.513928]     rtl8192cu: Board Type 0
     [    3.516484] rtl_usb: rx_max_size 15360, rx_urb_num 8, in_ep 1
@@ -93,6 +101,14 @@ So, first kill any existing wpa_supplicant processes:
     root@marsboard:~# killall wpa_supplicant
 
 and start it again from the command line as a background process:
+macaddr_acl=0
+auth_algs=1
+ignore_broadcast_ssid=0
+wpa=3
+wpa_passphrase=testtest
+wpa_key_mgmt=WPA-PSK
+wpa_pairwise=TKIP
+rsn_pairwise=CCMP
 
     root@marsboard:~# wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf -B
 
@@ -151,7 +167,7 @@ Save the original the hostapd conf file /etc/hostapd.conf and create a new, mini
     mv /etc/hostapd.conf /etc/hostapd.conf.original
     vi /etc/hostapd.conf
 
-with the following content:
+with the following minimal content (for an unencrypted open network):
 
     interface=wlan0
     driver=nl80211
@@ -159,20 +175,30 @@ with the following content:
     hw_mode=g
     channel=1
 
-Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-supllicant` is running. If so, kill it. Then start hostapd:
+later you may add some lines to force network authentication:
+
+    macaddr_acl=0
+    auth_algs=1
+    ignore_broadcast_ssid=0
+    wpa=3
+    wpa_passphrase=testtest
+    wpa_key_mgmt=WPA-PSK
+    wpa_pairwise=TKIP
+    rsn_pairwise=CCMP
+
+Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-suplicant` is running. If so, kill it. Then start hostapd:
 
     hostapd -d /etc/hostapd.conf
 
 Now, you should see a new wireless network test on a nearby wireless client like your laptop or smartphone. but, you cannot connect right now, as the new access point needs a little more configuration. 
 
 ### Further reading:
+
 * http://w1.fi/hostapd/
 * http://www.linux-magazin.de/Ausgaben/2010/06/Macht-Schule
 
-## connmand (Connection Manager Daemon)
-
 ## dnsmasq
 
-Before starting dnsmasq make sure that no other process (like connmand) is using the DNS server port 53. stop or kill that.
+Before starting dnsmasq make sure that no other process (like `connmand`) is using the DNS server port 53. stop or kill that.
 
 * http://www.thekelleys.org.uk/dnsmasq/doc.html
