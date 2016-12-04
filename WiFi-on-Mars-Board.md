@@ -6,15 +6,13 @@ On the build host in a [[bitbake shell]] enable Realtek RTL8192CU/RTL8188CU USB 
 
     $ bitbake -c menuconfig virtual/kernel
 
-    -> Device Drivers
-      -> USB support
-         -> USB Wireless Device Management support
-           -> Realtek rtlwifi family of devices
-             -> Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter
-
-    -> Device Drivers
-      -> Network device support
-        -> Wireless LAN
+       Device Drivers
+         [*] USB support
+            {M} USB Wireless Device Management support
+         [*] Network device support  --->
+            [*]   Wireless LAN  --->
+               <M>   Realtek rtlwifi family of devices  --->
+                  <M>   Realtek RTL8192CU/RTL8188CU USB Wireless Network Adapter
 
 You also need to copy the firmware (e.g. from the Linux host) to the SD card:
 
