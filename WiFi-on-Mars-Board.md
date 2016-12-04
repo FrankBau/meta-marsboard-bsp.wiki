@@ -20,6 +20,8 @@ You also need to copy the firmware (e.g. from the Linux host) to the SD card:
 
     sudo cp '/lib/firmware/rtlwifi'/rtl81* '/media/...
 
+or add `linux-firmware` to your bitbake image.
+
 ### Boot your target from the SD card and check that the WiFi Dongle is present:
 
     root@marsboard:~# lsusb
