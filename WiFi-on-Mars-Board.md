@@ -142,4 +142,28 @@ add two more layers to conf/bblayers.conf
 
 add some packages to your image:
 
-IMAGE_INSTALL_append += " hostapd dnsmasq iptables lighttpd"
+IMAGE_INSTALL_append += " hostapd dnsmasq iptables"
+
+## hostapd
+
+Save the original the hostapd conf file /etc/hostapd.conf and create a new, minimal conf file
+
+    mv /etc/hostapd.conf /etc/hostapd.conf.original
+    vi /etc/hostapd.conf
+
+with the following content:
+
+    interface=wlan0
+    driver=nl80211
+    ssid=test
+    hw_mode=g
+    channel=1
+
+Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-supllicant` is running. If so, kill it. Then start hostapd:
+
+    hostapd -d /etc/hostapd.conf
+
+
+### Further reading:
+* http://w1.fi/hostapd/
+* http://www.linux-magazin.de/Ausgaben/2010/06/Macht-Schule
