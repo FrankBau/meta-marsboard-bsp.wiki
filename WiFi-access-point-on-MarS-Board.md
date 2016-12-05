@@ -27,7 +27,7 @@ First, you should edit your network configuration file:
     mv /etc/network/interfaces /etc/network/interfaces
     vi /etc/network/interfaces
 
-content:
+new file content:
 
     auto wlan0
     iface wlan0 inet static
@@ -38,9 +38,10 @@ content:
 
 The network 192.168.0.0 was chosen from the private network pool such that it does not conflict with other nearby networks. You may need to change the `.0.` part of the network according to your needs. 
 
-Finally, restart the networking services to make your changes effective:
+Finally, restart the networking services to make your changes effective and enable wifi:
 
     /etc/init.d/networking stop
+    rfkill unblock wifi
     /etc/init.d/networking start
 
 ## hostapd (Wireless Access Point Daemon)
