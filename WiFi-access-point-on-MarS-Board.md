@@ -24,7 +24,7 @@ build the image, install it on SD card and boot the target.
 
 First, you should edit your network configuration file:
 
-    mv /etc/network/interfaces /etc/network/interfaces
+    mv /etc/network/interfaces /etc/network/interfaces.orig
     vi /etc/network/interfaces
 
 new file content:
@@ -48,7 +48,7 @@ Finally, restart the networking services to make your changes effective and enab
 
 Save the original the hostapd conf file /etc/hostapd.conf and create a new, minimal conf file
 
-    mv /etc/hostapd.conf /etc/hostapd.conf.original
+    mv /etc/hostapd.conf /etc/hostapd.conf.orig
     vi /etc/hostapd.conf
 
 with the following minimal content (for an unencrypted open network):
@@ -63,9 +63,10 @@ later you may add some lines to force network authentication, consult the intern
 
 Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-suplicant` is running. If so, kill it. Then start hostapd as a daemon:
 
+    killall wpa-suplicant
     /etc/init.d/hostapd restart
 
-Now, you should see a new wireless network test on a nearby wireless client like your laptop or smartphone. but, you cannot connect right now, as the new access point needs a little more configuration. 
+Now, you should see a new wireless network `test` on any nearby wireless client like your laptop or smartphone. But, you cannot connect right now, as the new access point needs a little more configuration. 
 
 ### Further reading:
 * http://w1.fi/hostapd/
@@ -85,7 +86,7 @@ Edit `/etc/dnsmasq.conf` (save the original file before overwriting it).
     domain-needed
     dhcp-range=192.168.0.50,192.168.0.150,12h
 
-Restart dnsmasq to make your changes effective.
+Restart `dnsmasq` to make your changes effective.
 
     /etc/init.d/dnsmasq restart
 
