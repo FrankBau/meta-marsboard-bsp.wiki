@@ -1,13 +1,13 @@
-## Preface
+# Preface
 
 If you have not uses WiFi on MarsBoard before, you might want to start with a [[WiFi client on MarS Board]]. 
 
 The goal is that the MarS Board shows its own wifi network and that other clients like smartphones, laptops etc.. can connect to the MarS Board. for testing, you may set up a [[lighttpd web server]].
-This scenario is perfect for wifi communication to the MarS Board.
+This scenario is perfect for wireless communication to a nearby MarS Board, e.g. mounted on a mobile robotic platform.
 
 The MarS Board network as configured her will not be connected to the internet. In order to achieve internet access, you may use the wired network connector and configure the MarS Board as a wireless router (not shown here but there are many tutorial on the internet).
 
-## Setting up a Wireless Access Point
+# Setting up a Wireless Access Point
 
 Add two more layers to conf/bblayers.conf if not yet present:
 
@@ -33,16 +33,7 @@ with the following minimal content (for an unencrypted open network):
     hw_mode=g
     channel=1
 
-later you may add some lines to force network authentication:
-
-    macaddr_acl=0
-    auth_algs=1
-    ignore_broadcast_ssid=0
-    wpa=3
-    wpa_passphrase=testtest
-    wpa_key_mgmt=WPA-PSK
-    wpa_pairwise=TKIP
-    rsn_pairwise=CCMP
+later you may add some lines to force network authentication, consult the internet wisdom.
 
 Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-suplicant` is running. If so, kill it. Then start hostapd:
 
