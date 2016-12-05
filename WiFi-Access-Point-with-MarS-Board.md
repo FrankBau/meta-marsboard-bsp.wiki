@@ -1,0 +1,55 @@
+## Setting up a Wireless Access Point
+
+If you have nnot uses WiFi on MarsBoard before, you might want to start with a [[WiFi client]]. 
+
+add two more layers to conf/bblayers.conf if not yet present:
+
+    ${BSPDIR}/sources/meta-openembedded/meta-networking \
+    ${BSPDIR}/sources/meta-openembedded/meta-python \
+
+add some packages to your image:
+
+IMAGE_INSTALL_append += " hostapd dnsmasq iptables"
+
+## hostapd (Wireless Access Point Daemon)
+
+Save the original the hostapd conf file /etc/hostapd.conf and create a new, minimal conf file
+
+    mv /etc/hostapd.conf /etc/hostapd.conf.original
+    vi /etc/hostapd.conf
+
+with the following minimal content (for an unencrypted open network):
+
+    interface=wlan0
+    driver=nl80211
+    ssid=test
+    hw_mode=g
+    channel=1
+
+later you may add some lines to force network authentication:
+
+    macaddr_acl=0
+    auth_algs=1
+    ignore_broadcast_ssid=0
+    wpa=3
+    wpa_passphrase=testtest
+    wpa_key_mgmt=WPA-PSK
+    wpa_pairwise=TKIP
+    rsn_pairwise=CCMP
+
+Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-suplicant` is running. If so, kill it. Then start hostapd:
+
+    hostapd -d /etc/hostapd.conf
+
+Now, you should see a new wireless network test on a nearby wireless client like your laptop or smartphone. but, you cannot connect right now, as the new access point needs a little more configuration. 
+
+### Further reading:
+
+* http://w1.fi/hostapd/
+* http://www.linux-magazin.de/Ausgaben/2010/06/Macht-Schule
+
+## dnsmasq
+
+Before starting dnsmasq make sure that no other process (like `connmand`) is using the DNS server port 53. stop or kill that.
+
+* http://www.thekelleys.org.uk/dnsmasq/doc.html
