@@ -1,6 +1,6 @@
 ## Setting up a Wireless Access Point
 
-If you have nnot uses WiFi on MarsBoard before, you might want to start with a [[WiFi client]]. 
+If you have nnot uses WiFi on MarsBoard before, you might want to start with a [[WiFi client on MarS Board]]. 
 
 add two more layers to conf/bblayers.conf if not yet present:
 
