@@ -18,6 +18,31 @@ add some packages to your image:
 
 IMAGE_INSTALL_append += " hostapd dnsmasq"
 
+build the image, install it on SD card and boot the target.
+
+## Fixed IP address
+
+First, you should edit your network configuration file:
+
+    mv /etc/network/interfaces /etc/network/interfaces
+    vi /etc/network/interfaces
+
+content:
+
+    auto wlan0
+    iface wlan0 inet static
+        address 192.168.0.1
+        netmask 255.255.255.0
+        network 192.168.0.0
+        broadcast 192.168.0.255
+
+The network 192.168.0.0 was chosen from the private network pool such that it does not conflict with other nearby networks. You may need to change the `.0.` part of the network according to your needs. 
+
+Finally, restart the networking services to make your changes effective:
+
+    /etc/init.d/networking stop
+    /etc/init.d/networking start
+
 ## hostapd (Wireless Access Point Daemon)
 
 Save the original the hostapd conf file /etc/hostapd.conf and create a new, minimal conf file
