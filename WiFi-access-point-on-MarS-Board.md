@@ -103,7 +103,13 @@ Restart `dnsmasq` to make your changes effective (only need to stop it when it w
     /etc/init.d/dnsmasq stop
     /etc/init.d/dnsmasq start
 
-Now, you may connect to the new private network of your MarS Board. 
+## First connect
+
+Tested using Android and Windows 10 clients. The [[lighttpd web server]] should be running and listen on port 80. 
+* search for the test network on your client. 
+* connect to it (The client may complain on missing internet connectivity)
+* open a browser and enter the IP address you have chose above like http://192.168.0.1
+* a webpage should be displayed (lighttpd default says "It works!").
 
 ### further reading
 * http://www.thekelleys.org.uk/dnsmasq/doc.html
