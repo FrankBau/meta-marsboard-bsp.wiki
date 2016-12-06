@@ -35,7 +35,7 @@ connection manager daemon. see https://01.org/connman which may use the DNS serv
 
 se https://w1.fi/wpa_supplicant/. Kill it with
 
-    killall wpa-suplicant
+    killall wpa_supplicant
 
 ## Use fixed IP address
 
