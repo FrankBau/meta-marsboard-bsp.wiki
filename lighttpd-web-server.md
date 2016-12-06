@@ -14,7 +14,7 @@ build the image, install it on SD card and boot the target.
 
     mv /etc/lighttpd.conf /etc/lighttpd.conf.orig
 
-Edit /etc/lighttpd.conf:
+Edit `/etc/lighttpd.conf`:
 
     server.document-root = "/www/pages"
     server.port = 80
@@ -35,23 +35,34 @@ After testing, check the original conf for more settings and consult the home pa
 
 ## enabling PHP
 
-besides the installed php package, you need to extend the lighttpd conf to load some modules:
+The following rpm packages are needed: `lighttpd-module-fastcgi` and `php-cgi`. They were built when the image was bitbaked but not deployed to the target image. Locate these packages in the BSPDIR under `build/deploy/rpm`, copy them to the target and install them on the target:
+
+    rpm --install php-cgi-5.6.23-r0.cortexa9hf_neon.rpm
+    rpm --install lighttpd-module-fastcgi-1.4.39-r0.cortexa9hf_neon.rpm
+
+Besides the installed php package, you need to extend `/etc/lighttpd.conf` to load the fastcgi module and use php-cli:
 
     server.modules = (
-        "mod_access",
-        "mod_accesslog",
-        "mod_fastcgi",
-        "mod_auth"
+        "mod_fastcgi"
     )
+    
+    fastcgi.server = ( ".php" =>
+        ( "localhost" =>
+            (
+                "socket" => "/tmp/php-fastcgi.socket",
+                "bin-path" => "/usr/bin/php-cgi"
+            )
+        )
+    )
+    
     index-file.names = ( "index.php", "index.html" )
 
-Module
-* mod_access: 
-* mod_accesslog:
-* mod_auth:
-* mod_fastcgi: PHP support
+Create a minimal file `/www/pages/index.php` and remove (rename) the previously created file `/www/pages/index.html`.
+The .php file should contain a single line:
 
-restart the web server to make your changes effective:
+    <?php phpinfo(); ?>
+
+Restart the web server to make your changes effective:
 
     /etc/init.d/lighttpd restart
 
