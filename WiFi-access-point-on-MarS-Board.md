@@ -20,7 +20,24 @@ IMAGE_INSTALL_append += " hostapd dnsmasq"
 
 build the image, install it on SD card and boot the target.
 
-## Fixed IP address
+## Preparation
+
+There may be some services/daemons running that interfere with the access point setup. 
+Use `ps -x` to check for:
+
+### connmand
+
+connection manager daemon. see https://01.org/connman which may use the DNS server port 53. Stop connman with 
+
+    /etc/init.d/connman stop
+
+### wpa_supplicant
+
+se https://w1.fi/wpa_supplicant/. Kill it with
+
+    killall wpa-suplicant
+
+## Use fixed IP address
 
 First, you should edit your network configuration file:
 
@@ -61,9 +78,8 @@ with the following minimal content (for an unencrypted open network):
 
 later you may add some lines to force network authentication, consult the internet wisdom.
 
-Before starting hostapd make sure (use `ps -aux`) that no instance of `wpa-suplicant` is running. If so, kill it. Then start hostapd as a daemon:
+Start hostapd as a daemon:
 
-    killall wpa-suplicant
     /etc/init.d/hostapd restart
 
 Now, you should see a new wireless network `test` on any nearby wireless client like your laptop or smartphone. But, you cannot connect right now, as the new access point needs a little more configuration. 
@@ -72,10 +88,6 @@ Now, you should see a new wireless network `test` on any nearby wireless client 
 * http://w1.fi/hostapd/
 
 ## dnsmasq (DHCP and DNS server)
-
-Before starting dnsmasq make sure that no other process (like `connmand`) is using the DNS server port 53. Stop connman with 
-
-    /etc/init.d/connman stop
 
 Edit `/etc/dnsmasq.conf` (save the original file before overwriting it).
 
