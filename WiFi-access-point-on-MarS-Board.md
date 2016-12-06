@@ -98,9 +98,10 @@ Edit `/etc/dnsmasq.conf` (save the original file before overwriting it).
     domain-needed
     dhcp-range=192.168.0.50,192.168.0.150,12h
 
-Restart `dnsmasq` to make your changes effective.
+Restart `dnsmasq` to make your changes effective (only need to stop it when it was running before or use restart).
 
-    /etc/init.d/dnsmasq restart
+    /etc/init.d/dnsmasq stop
+    /etc/init.d/dnsmasq start
 
 Now, you may connect to the new private network of your MarS Board. 
 
