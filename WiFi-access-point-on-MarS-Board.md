@@ -57,9 +57,9 @@ The network 192.168.0.0 was chosen from the private network pool such that it do
 
 Finally, restart the networking services to make your changes effective and enable wifi:
 
-    /etc/init.d/networking stop
+    ifdown wlan0
     rfkill unblock wifi
-    /etc/init.d/networking start
+    ifup wlan0
 
 ## hostapd (Wireless Access Point Daemon)
 
