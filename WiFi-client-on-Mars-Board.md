@@ -19,7 +19,7 @@ You also need to copy the firmware (e.g. from the Linux host) to the SD card:
     sudo cp '/lib/firmware/rtlwifi'/rtl81* '/media/...
 
 or add `linux-firmware` to your bitbake image.
-
+wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf -B
 ### Boot your target from the SD card and check that the WiFi Dongle is present:
 
     root@marsboard:~# lsusb
@@ -129,6 +129,8 @@ The output will be something like:
     wlan0: Associated with 9c:d6:43:xx:xx:xx
     wlan0: WPA: Key negotiation completed with 9c:d6:43:xx:xx:xx [PTK=CCMP GTK=TKIP]
     wlan0: CTRL-EVENT-CONNECTED - Connection to 9c:d6:43:xx:xx:xx completed [id=0 id_str=]
+
+Optionally use wpa_cli like `wpa_cli status` to get moire info about the wlan0 connection. 
 
 Finally, get a dhcp lease:
 
