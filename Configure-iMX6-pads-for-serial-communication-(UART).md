@@ -60,7 +60,9 @@ uart2 is used by the linux terminal for stdin and stdout. This is defined in the
 
     root@marsboard:~# cat /proc/cmdline                                             
     console=ttymxc1,115200 root=/dev/mmcblk0p2 rootwait ... 
-  
+ 
+## Testing
+
 To check uart function, you may cross-connect UART4_TXD --> UART5_RXD (pin 4 and 10 of header J11) with a wire.
 Redirect the output of UART5 (/dev/ttymxc4) to your terminal by entering:
 
@@ -79,5 +81,8 @@ When the wire is connected, you will see the echo in the terminal. If you remove
 
 Note: the flow control signals RTS and CTS have not been used so far. Todo: add more tests with flow control.
 
+## Further reading
+
 You may also use the sysfs entry `/sys/class/tty/ttymxc0/` or the program `stty` to configure the serial port.
 You may use the program `microcom` on the MarS Board to open a serial terminal.  
+For **programming **a serial port, see https://www.cmrr.umn.edu/~strupp/serial.html.
