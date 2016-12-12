@@ -39,10 +39,10 @@ The pin muxing corresponds to the following pins on header J10:
 
 | Pin | Function    |
 |---- |-------------|
-|15   | ECSPI2_SS0  |
-|17   | ECSPI2_SCLK |
-|19   | ECSPI2_MOSI |
-|21   | ECSPI2_MISO |
+| 15  | ECSPI2_SS0  |
+| 17  | ECSPI2_SCLK |
+| 19  | ECSPI2_MOSI |
+| 21  | ECSPI2_MISO |
 
 At the very end of the device tree source file add a block:
 
