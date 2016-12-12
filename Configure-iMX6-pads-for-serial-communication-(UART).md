@@ -16,38 +16,37 @@ UART4 and UART5 are already configured in the device tree file:
 
 * pin multiplexing is done in the blocks
 
-	pinctrl_uart4: uart4grp {
-			fsl,pins = <
-				MX6QDL_PAD_CSI0_DAT12__UART4_TX_DATA	0x1b0b1
-				MX6QDL_PAD_CSI0_DAT13__UART4_RX_DATA	0x1b0b1
-				MX6QDL_PAD_CSI0_DAT16__UART4_RTS_B	0x1b0b1
-				MX6QDL_PAD_CSI0_DAT17__UART4_CTS_B	0x1b0b1
-			>;
-		};
+    pinctrl_uart4: uart4grp {
+            fsl,pins = <
+                MX6QDL_PAD_CSI0_DAT12__UART4_TX_DATA	0x1b0b1
+                MX6QDL_PAD_CSI0_DAT13__UART4_RX_DATA	0x1b0b1
+                MX6QDL_PAD_CSI0_DAT16__UART4_RTS_B	0x1b0b1
+                MX6QDL_PAD_CSI0_DAT17__UART4_CTS_B	0x1b0b1
+            >;
+        };
 
-		pinctrl_uart5: uart5grp {
-			fsl,pins = <
-				MX6QDL_PAD_CSI0_DAT14__UART5_TX_DATA	0x1b0b1
-				MX6QDL_PAD_CSI0_DAT15__UART5_RX_DATA	0x1b0b1
-				MX6QDL_PAD_CSI0_DAT18__UART5_RTS_B	0x1b0b1
-				MX6QDL_PAD_CSI0_DAT19__UART5_CTS_B	0x1b0b1
-			>;
-		};
+        pinctrl_uart5: uart5grp {
+            fsl,pins = <
+                MX6QDL_PAD_CSI0_DAT14__UART5_TX_DATA	0x1b0b1
+                MX6QDL_PAD_CSI0_DAT15__UART5_RX_DATA	0x1b0b1
+                MX6QDL_PAD_CSI0_DAT18__UART5_RTS_B	0x1b0b1
+                MX6QDL_PAD_CSI0_DAT19__UART5_CTS_B	0x1b0b1
+            >;
+        };
 
 and enabled at global level:
 
-	&uart4 {
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_uart4>;
-		status = "okay";
-	};
+    &uart4 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&pinctrl_uart4>;
+        status = "okay";
+    };
 
-
-	&uart5 {
-		pinctrl-names = "default";
-		pinctrl-0 = <&pinctrl_uart5>;
-		status = "okay";
-	};
+    &uart5 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&pinctrl_uart5>;
+        status = "okay";
+    };
 
 All serial ports described in the .dts are already mapped by the linux kernel to serial devices. On the target enter:
 
