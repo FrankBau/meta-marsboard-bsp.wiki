@@ -130,11 +130,11 @@ reply:
 
 * https://github.com/scottellis/spiloop
 
-## Writing your own spidev kernel module
+## Writing your own SPI kernel module
 
 Using the generic spidev driver is not the best way, because it is not hardware function specific, but we leave it that way. The driver may complain during boot:
 
     [    1.256583] spidev spi1.0: buggy DT: spidev listed directly in DT
     ...
 
-In order to do so, use the kernel mode driver `https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/drivers/spi/spidev.c` as a template.     
+In order to write your own SPI kernel module, use the kernel mode driver `https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/drivers/spi/spidev.c` as a template.     
