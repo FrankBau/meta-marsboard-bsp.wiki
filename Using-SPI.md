@@ -46,7 +46,7 @@ at global level at the very end add a block:
             compatible = "spidev";
             spi-max-frequency = <20000000>;
             reg = <0>;
-	};
+        };
     };
 
 The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree entry.
@@ -55,7 +55,7 @@ in a bitbake shell enter
 
     cse3:build$ bitbake -c devshell virtual/kernel
 
-This will open a new shell. In that shell you may build the linux kerenl, kernel modules and .. the device tree binary. letS' build that:
+This will open a new shell. In that shell you may build the linux kernel, kernel modules and .. the device tree binary. let's build that:
 
     root:kernel-source$ make imx6q-marsboard.dtb
 
