@@ -33,7 +33,18 @@ within iomuxc/imx6q-marsboard block add a new block:
 			>;
 		};
 
-at global level at the very end add a block:
+at global level.
+
+The pin muxing corresponds to the following pins on header J10:
+
+| Pin | Function    |
+|---- |-------------|
+|15   | ECSPI2_SS0  |
+|17   | ECSPI2_SCLK |
+|19   | ECSPI2_MOSI |
+|21   | ECSPI2_MISO |
+
+At the very end of the device tree source file add a block:
 
     &ecspi2 {
         fsl,spi-num-chipselects = <1>;
