@@ -12,9 +12,7 @@ In this example we will use the following pins on header J11:
 | UART5_RTS | 	16 | 
 | UART5_CTS | 	18 | 
 
-UART4 and UART5 are already configured in the device tree file:
-
-* pin multiplexing is done in the blocks
+UART4 and UART5 are already configured in the device tree file. Pin multiplexing is done in the blocks:
 
     pinctrl_uart4: uart4grp {
             fsl,pins = <
