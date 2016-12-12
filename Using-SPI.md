@@ -60,7 +60,7 @@ At the very end of the device tree source file add a block:
         };
     };
 
-The `spidev@0x00` subblock loads the spidev driver which creates a /dev tree entry.
+The `spidev@0x00` subblock loads the `spidev` driver which creates a `/dev/spidev1.0` tree entry.
 
 in a bitbake shell enter
 
@@ -84,7 +84,7 @@ After MarS Board boot you will see a brand new spi device:
     root@marsboard:~# ls /dev/spi*
     /dev/spidev1.0
 
-## Userland Tools
+## testing SPI 
 
 You may want to check your spi device from userland:
 
@@ -105,13 +105,26 @@ output:
     max speed: 500000 Hz (500 KHz)
     RX | FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF FF  | ................................
 
-The FF are form the open MISO pin. Connect That pin (pin 21 on header J10) to ground and repeat:
+The FF are form the open MISO pin. 
+
+Connect `MISO` pin (pin 21 on header J10) to GND (pin 2 on header J10) and repeat:
 
     root@marsboard:~# ./spidev -D  /dev/spidev1.0 
     spi mode: 0x0
     bits per word: 8
     max speed: 500000 Hz (500 KHz)
     RX | 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00  | ................................
+
+Connect `MISO` pin (pin 21 on header J10) to MOSI` (pin 2 on header J10) and enter:
+
+    root@marsboard:~# ./spidev_test -D /dev/spidev1.0 -p "Hello world"
+
+reply:
+
+    spi mode: 0x0
+    bits per word: 8
+    max speed: 500000 Hz (500 KHz)
+    RX | 48 65 6C 6C 6F 20 77 6F 72 6C 64 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ __  | Hello.world
 
 ### spiloop 
 
