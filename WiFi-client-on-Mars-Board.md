@@ -31,14 +31,6 @@ wpa_supplicant -iwlan0 -c/etc/wpa_supplicant.conf -B
 
     root@marsboard:~# dmesg | grep  rtl
     [    3.370008] macaddr_acl=0
-auth_algs=1
-ignore_broadcast_ssid=0
-wpa=3
-wpa_passphrase=testtest
-wpa_key_mgmt=WPA-PSK
-wpa_pairwise=TKIP
-rsn_pairwise=CCMP
-rtl8192cu: Chip theversion 0x10
     [    3.509996] rtl8192cu: MAC address: 74:da:38:64:34:6f
     [    3.513928]     rtl8192cu: Board Type 0
     [    3.516484] rtl_usb: rx_max_size 15360, rx_urb_num 8, in_ep 1
