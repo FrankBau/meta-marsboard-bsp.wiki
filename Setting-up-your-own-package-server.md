@@ -29,4 +29,4 @@ In case of duplicate channels, smart will complain. Be careful deleting channels
 
 Now you should be able to install/update/... packages as you need. 
 
-Test: bitbake something new and install it on the target 
+Test: bitbake something new and install it on the target like `bitbake opencv-app`.
