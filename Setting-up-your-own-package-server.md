@@ -17,7 +17,7 @@ Notes:
 
 ## On the Target Board
 
-For simplicity it's assumed that the [smart](https://labix.org/smart) package manager is installed on the target which supports different package formats including rpm. smart greatly simplifies configuration.
+For simplicity it's assumed that the package management [smart](https://labix.org/smart) (used by Yocto) is installed on the target which supports different package formats including rpm. smart greatly simplifies configuration.
 In the example `192.168.2.106` is the local IP address of the build host in a LAN:
 
     smart channel --yes --add all type=rpm-md baseurl=http://192.168.2.106/all 
