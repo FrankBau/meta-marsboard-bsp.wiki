@@ -57,7 +57,9 @@ by adding a new line `rfkill` to file `/etc/modprobe.d/blacklist.conf'
 
     root@marsboard:~# iw wlan0 scan | grep SSID
 
-Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingly:
+Choose your favorite WiFi network. In a private setting, you have 
+typically to enter only a password (PSK: private shared key) to join the network.
+Edit `/etc/wpa_supplicant.conf` accordingly:
     
     ctrl_interface=/var/run/wpa_supplicant
     ctrl_interface_group=0
@@ -71,8 +73,11 @@ Choose your favorite WiFi network and edit `/etc/wpa_supplicant.conf` accordingl
     }
 
 Note: storing the plaintext password in a file is unsafe! It's just for testing, there are more advanced ways to handle WiFi passwords, see `wpa_passphrase` command.
- 
-Check/edit `/etc/network/interfaces` to contain the following lines:
+
+In a corporate setiing, you might have a WPA-EAP network like the popular educational euduroam network.
+Check this for configuring eduroam: https://www.cms.hu-berlin.de/de/dl/netze/wlan/config/eduroam/linux
+
+Now, check or edit `/etc/network/interfaces` to contain the following lines:
 
     # Wireless interfaces
     auto wlan0
