@@ -29,4 +29,15 @@ In case of duplicate channels, smart will complain. Be careful deleting channels
 
 Now you should be able to install/update/... packages as you need. 
 
-Test: bitbake something new and install it on the target like `bitbake opencv-app`.
+## Test
+
+Bitbake something new (baseline image: image-multimedia-full-with-opencv).
+On the build host:
+
+    bitbake opencv-app
+    bitbake package-index
+
+Now, on the target:
+
+    root@marsboard:~# smart update
+    root@marsboard:~# smart install opencv-app
