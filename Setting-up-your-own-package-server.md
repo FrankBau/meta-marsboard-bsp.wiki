@@ -12,8 +12,7 @@ restart ligttpd to make your changes effective:
     sudo /etc/init.d/lighttpd restart
 
 Check with your favorite web browser that you see the rmp folder tree when entering http://127.0.0.1/.
-Notes:
-* you may configure a web subfolder like `http://127.0.0.1/` for the package folder root and/or use a different port for the package server like `http://127.0.0.1/:8080` in case you want to provide more web stuff.
+Note: you may configure a web subfolder like `http://127.0.0.1/` for the package folder root and/or use a different port for the package server like `http://127.0.0.1/:8080` in case you want to provide more web stuff.
 
 ## On the Target Board
 
