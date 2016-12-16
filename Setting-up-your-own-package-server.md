@@ -1,6 +1,6 @@
 When the MarSBoard has network connection to build host, it might be helpful to configure the build host as a package server. 
 
-## on the build host
+## On the Build Host
 
 It's assumed that the packages of the currently installed image are available in `${BSPDIR}/build/tmp/deploy/rpm`.
 
@@ -15,17 +15,18 @@ Check with your favorite web browser that you see the rmp folder tree when enter
 Notes:
 * you may configure a web subfolder like `http://127.0.0.1/` for the package folder root and/or use a different port for the package server like `http://127.0.0.1/:8080` in case you want to provide more web stuff.
 
-## on the target
+## On the Target Board
 
 For simplicity it's assumed that the [smart](https://labix.org/smart) package manager is installed on the target which supports different package formats including rpm. smart greatly simplifies configuration.
 In the example `192.168.2.106` is the local IP address of the build host in a LAN:
 
-    smart channel --remove-all
     smart channel --yes --add all type=rpm-md baseurl=http://192.168.2.106/all 
     smart channel --yes --add cortexa9hf_neon type=rpm-md baseurl=http://192.168.2.106/cortexa9hf_neon 
     smart channel --yes --add cortexa9hf_neon_mx6qdl type=rpm-md baseurl=http://192.168.2.106/cortexa9hf_neon_mx6qdl 
     smart channel --yes --add marsboard type=rpm-md baseurl=http://192.168.2.106/marsboard
     smart update
+
+In case of duplicate channels, smart will complain. Be careful deleting channels. Do not delete rpm-sys, i.e. do not "delete all". Otherwise smart forgets about already installed packages (can be fixed).
 
 Now you should be able to install/update/... packages as you need. 
 
