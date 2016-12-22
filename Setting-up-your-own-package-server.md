@@ -48,6 +48,6 @@ To generate a plenty of packages for the package server use:
 
     bitbake -k world
 
-`world` stands for "all buildable" packages and the `-k` flags says "continue on error". This allows
-for an unattended bitbake process where you can (hopefully) fix errors after most packages have been built.
-Note that the set of packages depends on the layers you have integrated into your `bblayer.conf`.
+`world` stands for "all buildable" packages and the `-k` flag says "continue on error". This allows
+for an unattended, long running bitbake process where you can (hopefully) fix individual errors after most packages have been built.
+Note that the set of packages built depends on the layers you have integrated into your `bblayer.conf`.
