@@ -29,7 +29,7 @@ In case of duplicate channels, smart will complain. Be careful deleting channels
 
 Now you should be able to install/update/... packages as you need. 
 
-## Test
+## Testing
 
 Bitbake something new (baseline image: image-multimedia-full-with-opencv).
 On the build host:
@@ -41,3 +41,13 @@ Now, on the target:
 
     root@marsboard:~# smart update
     root@marsboard:~# smart install opencv-app
+
+## Providing more packages
+
+To generate a plenty of packages for the package server use:
+
+    bitbake -k world
+
+`world` stands for "all buildable" packages and the `-k` flags says "continue on error". This allows
+for an unattended bitbake process where you can (hopefully) fix errors after most packages have been built.
+Note that the set of packages depends on the layers you have integrated into your `bblayer.conf`.
