@@ -1,6 +1,6 @@
-Distro = short for Linux Distribution. A distro usually consists of a Linux kernel plus a larger number of well maintained packages from which images can be built. 
+Distro = short for Linux Distribution. A distro usually consists of a Linux kernel plus a larger number of well maintained packages from which images (kernel + root file system) can be built. 
 
-`DISTRO_FEATURES` do not only apply to a single image, but to all packages built. Many packages will depend on particular distro features like, for example a GUI built on a windowing system: If you are planning a distro with a GUI based on the X11 windowing system, many packages must know that when they are configured. This means, that when you are changing distro features, you need a clean build. 
+`DISTRO_FEATURES` do not only apply to a single image, but to all packages built. Many packages depend on particular distro features like, for example a GUI built on a windowing system: If you are planning a distro with a GUI based on the X11 windowing system, many packages must know that when they are configured. This implies: when you are changing distro features, you need a clean build. 
 
 The variable `DISTRO_FEATURES` is typically set or modified in the `build/conf/local.conf` file.
 
