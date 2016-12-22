@@ -10,7 +10,7 @@ Lets assume that your `build/conf/local.conf` file contained a line
 
 and you already have built an image for a headless (==no GUI) system with this configuration. 
 Now, you want to change that and add X11. 
-You do not want to delete the whole bitbake folder structure. Instead you want to reuse the `download` folder containing the downloaded sources. 
+You do not want to delete the whole bitbake folder structure. Instead you want to reuse at least the `download` folder containing the downloaded sources. 
 
 1. Create a new empty folder `build_X11` parallel to the existing `build` folder
 1. Copy the `conf` subfolder of `build` into the new folder `build_X11`
