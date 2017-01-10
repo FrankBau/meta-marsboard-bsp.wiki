@@ -1,5 +1,5 @@
 When the target board is up and running, there are several possibilities to edit the files on the SD card:
-* text based editors (available in nearly all images)
+* text (terminal) based editors (available in nearly all images)
   * vi
   * nano
 * (available only in GUI based image)
