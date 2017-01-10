@@ -21,9 +21,11 @@ You can start with very few commands:
 
 Note: if the arrow keys don't work as expected in insert mode, use them in default mode only or fix that behaviour by using a search engine.
 
-Note: you may use X11 **copy** (left mouse button drag) and **paste** (middle mouse button click) to copy larger portions of text between the target board and the build host when a X11 based build host like Ubuntu is used.
+Use X11 **copy** (left mouse button drag) and **paste** (middle mouse button click) to copy larger portions of text between the target board and the build host when a X11 based build host like Ubuntu is used.
 
 Search online for `man vi` and grab a good tutorial or cheat sheet.
+
+In the early stages, make a copy of the file before editing or use the root file system in the build/tmp/work folder of the build host as a backup.
 
 ## Using nano
 
