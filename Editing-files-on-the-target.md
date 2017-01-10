@@ -25,7 +25,7 @@ Use X11 **copy** (left mouse button drag) and **paste** (middle mouse button cli
 
 Search online for `man vi` and grab a good tutorial or cheat sheet.
 
-In the early stages, make a copy of the file before editing or use the root file system in the build/tmp/work folder of the build host as a backup.
+In the early stages, make a copy of the file before editing or use the root file system in the `build/tmp/work` folder of the build host as a backup.
 
 ## Using nano
 
