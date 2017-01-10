@@ -1,8 +1,8 @@
 When the target board is up and running, there are several possibilities to edit the files on the SD card:
-* text based editors
+* text based editors (available in nearly all images)
   * vi
   * nano
-* (only GUI based image)
+* (available only in GUI based image)
   * GUI based editors of your choice
 * file transfer and editing on the build host
   * see [[Exchanging files with MarS Board]]
