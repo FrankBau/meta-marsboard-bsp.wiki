@@ -19,6 +19,8 @@ You can start with very few commands:
 * use the key sequence `ESC:wq` to exit vi with saving your changes ("write quit")
 * or use the key sequence `ESC:q!` to exit vi _without_ saving your changes ("quit!") 
 
+Note: you may use X11 **copy** (left mouse button drag) and **paste** (middle mouse button click) to copy larger portions of text between the target board and the build host when X11 based build host like Ubuntu).
+
 Search online for `man vi` and grab a good tutorial or cheat sheet.
 
 ## Using nano
