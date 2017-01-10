@@ -1,0 +1,31 @@
+When the target board is up and running, there are several possibilities to edit the files on the SD card:
+* text based editors
+  * vi
+  * nano
+* (only GUI based image)
+  * GUI based editors of your choice
+* file transfer and editing on the build host
+  * see [[Exchanging files with MarS Board]]
+
+## Using vi
+
+You can start with very few commands:
+
+    vi myfile
+
+* Use the `i` command to switch from **command mode** to **insert mode**.
+* Then, use the keyboard keys to navigate around, insert text or delete text using the backspace key.
+* Use the `ESC`key to switch back from insert mode to command mode. Especially:
+* Use the key sequence `ESC : q!` to exit vi _without_ saving your changes ("quit!") 
+* Use the key sequence `ESC : wq` to exit vi with saving your changes ("write quit")
+
+Search online for `man vi` and grab a good tutorial or cheat sheet.
+
+## Using nano
+
+Some people prefer nano for whatsoever reason. Set the `TERM` variable correctly, before using nano.
+E.g. when connected via `minicom` you may set
+
+    export TERM=vt102
+
+Before editing, because vt102 is supported by minicom.
