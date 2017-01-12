@@ -27,3 +27,6 @@ Start bitbaking your image
     ...../build_X11$ bitbake image-multimedia-full-with-opencv
 
 Bitbake will regularly check for free disk space. When you are running low in disk space you may start deleting all stuff from the old `build` folder. You may keep the old `/build/tmp/deploy` subfolder for a while to be able to use the old distro until you have successfully tested your new image with the new distro features.
+
+Further Reading
+* Marchesin, Stéphane; "Linux Graphics Drivers: an Introduction"; https://people.freedesktop.org/~marcheu/linuxgraphicsdrivers.pdf
