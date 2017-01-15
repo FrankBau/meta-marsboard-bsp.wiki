@@ -1,4 +1,4 @@
-Bitbake is used by [[Yocto]] for building a complete linux distribution, individual packages by executing recipes in the [[bitbake shell]].
+Bitbake is used by [[Yocto]] for building a complete linux distribution and individual packages by executing recipes in the [[bitbake shell]].
 
 During execution, bitbake displays progress like:
 
@@ -35,6 +35,9 @@ Recipes are organized in _layers_. Different layers are usually maintained by di
 
 While bitbake is running, it's a great time to check the `../source` folder for layers and recipes.
 
+# Recipes and Packages
+
+Here is a good overview about the relation between recipes and **packages**: https://blogs.mentor.com/chrishallinan/blog/2012/04/27/more-on-yocto-terminology-recipes-and-packages/
 # Bitbake Tips
 
 * show available tasks for a recipe: `bitbake -c listtasks`
