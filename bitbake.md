@@ -39,13 +39,17 @@ While bitbake is running, it's a great time to check the `../source` folder for 
 
 Here is a good overview about the relation between recipes and **packages**: https://blogs.mentor.com/chrishallinan/blog/2012/04/27/more-on-yocto-terminology-recipes-and-packages/
 
-# Bitbake Tips
+# bitbake Tips
 
 * show the packages that a recipe (example: pulseaudio) builds: `bitbake -e pulseaudio | grep ^PACKAGES=`
 * show available tasks for a recipe: `bitbake -c listtasks`
-* show dependencies graphically: `bitbake -g -u depexp`
-* find certain recipes: `bitbake-layers show-recipes "*-image-*"`
+* show recipe dependencies graphically: `bitbake -g -u depexp`
+* show version of recipes used: `bitbake -s | grep pulseaudio`
+
+# bitbake-layers Tips
+
 * show layers: `bitbake-layers show-layers`
+* find certain recipes in all layers: `bitbake-layers show-recipes "*-image-*"`
 * show recipe dependencies: `bitbake-layers show-cross-depends`
 * show overlayed recipes: `bitbake-layers show-overlayed`
 * show appended recipes: `bitbake-layers show-appends`
