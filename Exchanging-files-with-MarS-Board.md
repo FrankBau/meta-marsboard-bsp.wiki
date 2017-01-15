@@ -67,10 +67,14 @@ root@marsboard:~# lrz
 CTRL-A Z for help | 115200 8N1 | NOR | Minicom 2.7 | VT102 | Offline | ttyUSB0 
 </pre>
 
-Whe finished, the file is on the board.
+When finished, the file is on the board.
 
 Note: this does **not overwrite** existing files, watch out for a "sz: skipped:" message!
 
 ### Downloading 
  
 On the board, use `lsz filename`
+
+# Alternatives
+
+You may instead try [[editing files on the target]].
