@@ -1,4 +1,4 @@
-When the MarSBoard has network connection to build host, it might be helpful to configure the build host as a package server. 
+When the MarSBoard has network connection to build host, it might be helpful to configure the build host as a package server. Read more about the relation between packages and recipes in the [[bitbake]] article.
 
 ## On the Build Host
 
