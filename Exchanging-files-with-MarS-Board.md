@@ -27,14 +27,14 @@ If you are not using the console, use `dmesg | tail` to see that output or use `
 
 A new block device has automagically been created: `/dev/sda`. The name `sda` may vary, check with
 
-    root@marsboard:~# lsblk                                                                                       
-    NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT                                                               
-    sda           8:0    1  3.8G  0 disk                                                                          
-    `-sda1        8:1    1  3.8G  0 part                                                                          
-    mmcblk1     179:0    0  3.7G  0 disk                                                                          
-    |-mmcblk1p1 179:1    0    8M  0 part                                                                          
-    `-mmcblk1p2 179:2    0  3.7G  0 part /                                                                        
-    mtdblock0    31:0    0    2M  0 disk   
+    root@marsboard:~# lsblk
+    NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT
+    sda           8:0    1  3.8G  0 disk
+    `-sda1        8:1    1  3.8G  0 part
+    mmcblk1     179:0    0  3.7G  0 disk
+    |-mmcblk1p1 179:1    0    8M  0 part
+    `-mmcblk1p2 179:2    0  3.7G  0 part /
+    mtdblock0    31:0    0    2M  0 disk
 
 mmcblk1 is the SD card with two partitions `mmcblk1p1` (boot partition) and `mmcblk1p2` (root file system)
 and `mtdblock0` is the SPI flash, a memory technology device (mtd), containing [[U-Boot]] boot loader. Do not use!
@@ -43,10 +43,10 @@ Mount the first partition `/dev/sda1` of the block device to the mounting point.
 Afterwards, you may use the files on the USB stick: 
 
     root@marsboard:~# mount /dev/sda1 /media/usb
-    root@marsboard:~# ls -l /media/usb/                                                                           
-    total 2112                                                                                                    
-    drwxr-xr-x 2 root root    4096 Nov 17  2013 'System Volume Information'                                       
-    drwxr-xr-x 2 root root    4096 Jan 23  2014 Temp                        
+    root@marsboard:~# ls -l /media/usb/
+    total 2112
+    drwxr-xr-x 2 root root    4096 Nov 17  2013 'System Volume Information'
+    drwxr-xr-x 2 root root    4096 Jan 23  2014 Temp
     ...
 
 Unmount the stick before removing it!
