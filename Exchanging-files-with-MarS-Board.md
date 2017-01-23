@@ -4,8 +4,52 @@ There are several choices
 
 ## Using a USB Stick
 
-trivial, eh.
+trivial, eh?
 
+First time only: create a mount point, a new empty directory like this:
+
+    root@marsboard:~# mkdir /media/usb
+
+Connect a USB stick (mass storage class device). On the console, you will see output like
+
+    usb 1-1.2: new high-speed USB device number 6 using ci_hdrc
+    usb-storage 1-1.2:1.0: USB Mass Storage device detected
+    scsi host1: usb-storage 1-1.2:1.0
+    scsi 1:0:0:0: Direct-Access     Intenso  Rainbow Line     1100 PQ: 0 ANSI: 4
+    sd 1:0:0:0: [sda] 7907328 512-byte logical blocks: (4.04 GB/3.77 GiB)
+    sd 1:0:0:0: [sda] Write Protect is off
+    sd 1:0:0:0: [sda] No Caching mode page found
+    sd 1:0:0:0: [sda] Assuming drive cache: write through
+     sda: sda1
+    sd 1:0:0:0: [sda] Attached SCSI removable disk
+
+(If you are not using the console, use `dmesg | tail` to see that output or use `lsusb` to see all usb devices.)
+
+A new block device has been created: `/dev/sda`. The name `sda' may vary, check with
+
+    root@marsboard:~# lsblk                                                                                       
+    NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT                                                               
+    sda           8:0    1  3.8G  0 disk                                                                          
+    `-sda1        8:1    1  3.8G  0 part                                                                          
+    mmcblk1     179:0    0  3.7G  0 disk                                                                          
+    |-mmcblk1p1 179:1    0    8M  0 part                                                                          
+    `-mmcblk1p2 179:2    0  3.7G  0 part /                                                                        
+    mtdblock0    31:0    0    2M  0 disk   
+
+Mount the first partition `/dev/sda1` of the block device to the mounting point.
+Afterwards, you may use the files on the USB stick: 
+
+    root@marsboard:~# mount /dev/sda1 /media/usb
+    root@marsboard:~# ls -l /media/usb/                                                                           
+    total 2112                                                                                                    
+    drwxr-xr-x 2 root root    4096 Nov 17  2013 'System Volume Information'                                       
+    drwxr-xr-x 2 root root    4096 Jan 23  2014 Temp                        
+    ...
+
+Unmount the stick before removing it!
+
+    root@marsboard:~# umount /dev/sda1
+    
 ## Using a network connection
 
 Many images contain a ssh daemon which allows secure file exchange via a network connection by using the `scp` command. E.g. to upload a file `my_module.ko` from the build host to the home folder of user root on a MarS Board with IP address 123.456.78.90 use
