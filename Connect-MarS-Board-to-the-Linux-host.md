@@ -36,7 +36,7 @@ Prerequisites:
 
 Connect host and target to the same network with a DHCP server. 
 
-Find target ip v4 address, say x.y.z.t,  e.g. by using a USB connection and the `ifconfig` command or
+Find target ip v4 address, say `x.y.z.t`,  e.g. by using a USB connection and the `ifconfig` command or
 checking the DHCP server log. 
 
 On the host use the command
