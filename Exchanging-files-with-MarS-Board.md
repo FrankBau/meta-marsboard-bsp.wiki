@@ -23,9 +23,9 @@ Connect a USB stick (mass storage class device). On the console, you will see ou
      sda: sda1
     sd 1:0:0:0: [sda] Attached SCSI removable disk
 
-(If you are not using the console, use `dmesg | tail` to see that output or use `lsusb` to see all usb devices.)
+If you are not using the console, use `dmesg | tail` to see that output or use `lsusb` to see all usb devices.
 
-A new block device has been created: `/dev/sda`. The name `sda' may vary, check with
+A new block device has automagically been created: `/dev/sda`. The name `sda` may vary, check with
 
     root@marsboard:~# lsblk                                                                                       
     NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINT                                                               
