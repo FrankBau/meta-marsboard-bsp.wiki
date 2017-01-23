@@ -36,8 +36,8 @@ A new block device has been created: `/dev/sda`. The name `sda' may vary, check 
     `-mmcblk1p2 179:2    0  3.7G  0 part /                                                                        
     mtdblock0    31:0    0    2M  0 disk   
 
-mmcblk1 is the SD card with two partitions mmcblk1p1 (boot partition) and mmcblk1p2 (root file system)
-and mtdblock0 is the SPI flash, a memory technology device (mtd), containing U-Boot. Do not use!
+mmcblk1 is the SD card with two partitions `mmcblk1p1` (boot partition) and `mmcblk1p2` (root file system)
+and `mtdblock0` is the SPI flash, a memory technology device (mtd), containing [[U-Boot]] boot laoder. Do not use!
 
 Mount the first partition `/dev/sda1` of the block device to the mounting point.
 Afterwards, you may use the files on the USB stick: 
