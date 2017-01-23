@@ -49,7 +49,7 @@ Afterwards, you may use the files on the USB stick:
     drwxr-xr-x 2 root root    4096 Jan 23  2014 Temp
     ...
 
-Unmount the stick before removing it!
+**Always unmount the stick before removing it!**
 
     root@marsboard:~# umount /dev/sda1
     
