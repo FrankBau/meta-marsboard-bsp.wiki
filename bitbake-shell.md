@@ -1,4 +1,4 @@
-[[Yocto]] uses the [OpenEmbedded](http://www.openembedded.org/) [[bitbake]] mechanism to build things (images, packages, ...).
+The [[Yocto Project]] uses the [OpenEmbedded](http://www.openembedded.org/) [[bitbake]] mechanism to build things (images, packages, ...).
 
 Prerequisites: you have set up a Linux build host and installed the Freescale Community BSP Source Code as desribed in [[Setting up the Build Environment]].
 
