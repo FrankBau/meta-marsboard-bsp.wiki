@@ -24,7 +24,7 @@ A simple example is a recipe for [CAN bus](https://en.wikipedia.org/wiki/CAN_bus
 A recipe describes the ingredients (take the source code from the mentioned git repository) and build instructions (bitbake it with autotools with pkgconfig).
 
 With few exceptions, the result of `bitbake` are one or more **packages**. 
-`bitbake can-utils` builds three packages:
+`bitbake can-utils` builds three packages: One contining debug info (dbg), one for further software development on the target (dev) and, most importantly, the package containing the CAN utilities themselves.
 
 The bitbake process takes place in a work folder below `$BSPDIR/build/tmp/work`. In the example, that is `$BSPDIR/build/tmp/work/cortexa9hf-neon-poky-linux-gnueabi/can-utils/`. The work folder contains several subfolders. A typical folder structure is:
 
