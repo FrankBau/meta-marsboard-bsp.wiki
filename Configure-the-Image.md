@@ -2,7 +2,7 @@ There are several ways to configure your Linux distribution for the MarS Board
 
 # edit or change an existing image recipe 
 
-Take $(BSPDIR)/sources/meta-marsboard-bsp/recipes-images/image-multimedia-full/image-multimedia-full.bb as an example.
+Take `$(BSPDIR)/sources/meta-marsboard-bsp/recipes-images/image-multimedia-full/image-multimedia-full.bb` as an example.
 
 When you edit/change an existing image recipe you might not be able to commit your changes because you don't have write access to the repository where the recipe is from. You may fork that layer repo, add your own branch or write your own image recipe in your own [layer](http://www.openembedded.org/wiki/Layers_FAQ) .
 
@@ -22,4 +22,4 @@ This is similar to the above, but changes here will affect **all images** that y
 
 This is quick because only the package is built, not a whole rootfs. You may install the .rpm packages which are generated during by bitbake or even setup your own package server. 
  
-There are "**Hello World**" recipes in the Yocto Reference Manual and on your disk $(BSPDIR)/sources/poky/documentation/ref-manual/examples.
+There are "**Hello World**" recipes in the Yocto Reference Manual and on your disk `$(BSPDIR)/sources/poky/documentation/ref-manual/examples`.
