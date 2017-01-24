@@ -29,9 +29,9 @@ In the early stages, make a copy of the file before editing or use the root file
 
 ## nano
 
-Some people prefer nano for whatsoever reason. Set the `TERM` variable correctly, before using nano.
+Some people prefer GNU [nano](https://www.nano-editor.org/) for whatsoever reason. Set the `TERM` variable correctly, before using nano.
 E.g. when connected via `minicom` you may set
 
     export TERM=vt102
 
-Before editing, because vt102 is supported by minicom.
+before editing, because vt102 is supported by minicom.
