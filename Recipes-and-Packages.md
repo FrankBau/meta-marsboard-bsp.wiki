@@ -26,13 +26,36 @@ A recipe describes the ingredients ("take the source code from the mentioned git
 With few exceptions, the result of `bitbake` are one or more **packages**. 
 `bitbake can-utils` builds three packages: One contining debug info (dbg), one for further software development on the target (dev) and, most importantly, the package containing the CAN utilities themselves.
 
+**In general, there is no 1:1 relation betwenn a recipe name and package names.** 
+For example, the recipe `$BSPDIR/sources/meta-openembedded/meta-networking/recipes-support/ntp/ntp_4.2.8p8.bb` for [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) related tools builds 8 packages, containing one for the `sntp` tool (`sntp-4.2.8p8-r0.cortexa9hf_neon.rpm`).
+ 
 The bitbake process takes place in a work folder below `$BSPDIR/build/tmp/work`. In the example, that is `$BSPDIR/build/tmp/work/cortexa9hf-neon-poky-linux-gnueabi/can-utils/`. The work folder contains several subfolders. A typical folder structure is:
 
-* git/: the downloaded sources
-* temp/: log files of the bitbake stages 
-* build/: intermediate files like compiled object files and libraries
-* deploy-rpms/: thee packages built
-* image/: the files form the packages as deployed on the target (i.e. you will find `/usr/bin/candump` etc. in the root file system of the target if the recipe is included in the image recipe.)
+* `git/`: the downloaded sources
+* `temp/`: log files of the bitbake stages 
+* `build/`: intermediate files like compiled object files and libraries
+* `deploy-rpms/`: thee packages built
+* `image/`: the files form the packages as deployed on the target (i.e. you will find `/usr/bin/candump` etc. in the root file system of the target if the recipe is included in the image recipe.)
+
+## Important Recipes
+
+### Image Recipe
+
+A image recipe builds a whole root file system ready for installation on the target like `image-multimedia-full.bb` in folder `$BSPDIR/sources/meta-marsboard-bsp/recipes-images/image-multimedia-full`.
+
+A copy of the root file system is in the work area of the recipe (`$BSPDIR/build/tmp/work/marsboard-poky-linux-gnueabi/image-multimedia-full/1.0-r0/rootfs`). The final result is in `$BSPDIR/build_X11/tmp/deploy/images/marsboard`, see [[Build a Linux image]].
+
+### Kernel Recipe
+
+There is a _virtual_ recipe for building the Linux Kernel:
+
+    bitbake virtual/kernel
+
+### Boot Loader Recipe
+
+There is a _virtual_ recipe for building the Boot Loader, see [[Build the U Boot boot loader]]:
+
+    bitbake virtual/bootloader
 
 # Package
 
