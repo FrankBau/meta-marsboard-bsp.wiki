@@ -34,7 +34,7 @@ The bitbake process takes place in a work folder below `$BSPDIR/build/tmp/work`.
 * `git/`: the downloaded sources
 * `temp/`: log files of the bitbake stages 
 * `build/`: intermediate files like compiled object files and libraries
-* `deploy-rpms/`: thee packages built
+* `deploy-rpms/`: the packages built
 * `image/`: the files form the packages as deployed on the target (i.e. you will find `/usr/bin/candump` etc. in the root file system of the target if the recipe is included in the image recipe.)
 
 ## Important Recipes
