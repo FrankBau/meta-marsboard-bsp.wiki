@@ -12,4 +12,6 @@ You may also automatically execute some progs/scripts/configurations on login by
     sntp -S 0.de.pool.ntp.org
     /bin/echo "Now, you are live on Mars ..."
 
+The first line is useful for editing files with [nano](https://github.com/FrankBau/meta-marsboard-bsp/wiki/Editing-files-on-the-target#nano).
+
 The second line makes only sense if the board is connected to the mentioned internet (=on Earth) time server and the sntp utility is installed which is included in the ntp recipe.
