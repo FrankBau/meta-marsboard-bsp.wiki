@@ -4,7 +4,7 @@ an inexpensive little board with
 * Freescale iMX6 ARM Cortex A9 dual-core CPU, 
 * lots of interfaces (USB-OTG, Network, UART, microSD, HDMI, LVDS,...)
 * two 40-pin extension headers for general purpose and dedicated IO 
-* running Linux, especially [[Yocto]]
+* running Linux, especially a distro based on the [[Yocto Project]] 
 
 External links:
 * Product Homepage: http://www.embest-tech.com/shop/star/marsboard.html
