@@ -2,7 +2,7 @@
 
 A **recipe** is, in it simplest form, a single text file with a syntax understood by the [[bitbake]] command. 
 
-A simple example is a recipe for [CAN bus](https://en.wikipedia.org/wiki/CAN_bus)) related utility programs  
+A simple example is a recipe for [CAN bus](https://en.wikipedia.org/wiki/CAN_bus) related utility programs  
 `can-utils_git.bb` in folder `$BSPDIR/sources/meta-openembedded/meta-oe/recipes-extended/socketcan`:
 
     SUMMARY = "Linux CAN network development utilities"
