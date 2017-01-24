@@ -10,7 +10,6 @@ You may also automatically execute some progs/scripts/configurations on login by
     #! /bin/bash
     export TERM=vt102
     sntp -S 0.de.pool.ntp.org
-    date
     /bin/echo "Now, you are live on Mars ..."
 
 The second line makes only sense if the board is connected to the mentioned internet (=on Earth) time server and the sntp utility is installed which is included in the ntp recipe.
