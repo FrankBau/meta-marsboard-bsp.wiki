@@ -27,7 +27,7 @@ With few exceptions, the result of `bitbake` are one or more **packages**.
 `bitbake can-utils` builds three packages: One contining debug info (dbg), one for further software development on the target (dev) and, most importantly, the package containing the CAN utilities themselves.
 
 **In general, there is no 1:1 relation betwenn a recipe name and package names.** 
-For example, the recipe `$BSPDIR/sources/meta-openembedded/meta-networking/recipes-support/ntp/ntp_4.2.8p8.bb` for [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) related tools builds 8 packages, containing one for the `sntp` tool (`sntp-4.2.8p8-r0.cortexa9hf_neon.rpm`).
+For example, the recipe `$BSPDIR/sources/meta-openembedded/meta-networking/recipes-support/ntp/ntp_4.2.8p8.bb` for [NTP](https://en.wikipedia.org/wiki/Network_Time_Protocol) related tools builds 8 packages, including one for the `sntp` tool (`sntp-4.2.8p8-r0.cortexa9hf_neon.rpm`). So you bitbake ntp, but install sntp.
  
 The bitbake process takes place in a work folder below `$BSPDIR/build/tmp/work`. In the example, that is `$BSPDIR/build/tmp/work/cortexa9hf-neon-poky-linux-gnueabi/can-utils/`. The work folder contains several subfolders. A typical folder structure is:
 
