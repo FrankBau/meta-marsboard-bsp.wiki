@@ -9,4 +9,4 @@ You may also automatically execute some progs/scripts/configurations on login by
 
     #! /bin/bash
     export TERM=vt102
-    /bin/echo "g'day, mate."
+    /bin/echo "you are live on Mars now"
