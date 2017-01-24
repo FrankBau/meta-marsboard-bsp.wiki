@@ -7,7 +7,7 @@ When the target board is up and running, there are several possibilities to edit
 * file transfer and editing on the build host
   * see [[Exchanging files with MarS Board]]
 
-## Using vi
+## vi
 
 You can start with very few commands:
 
@@ -27,7 +27,7 @@ Search online for `man vi` and grab a good tutorial or cheat sheet.
 
 In the early stages, make a copy of the file before editing or use the root file system in the `build/tmp/work` folder of the build host as a backup.
 
-## Using nano
+## nano
 
 Some people prefer nano for whatsoever reason. Set the `TERM` variable correctly, before using nano.
 E.g. when connected via `minicom` you may set
