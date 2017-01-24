@@ -21,7 +21,7 @@ A simple example is a recipe for [CAN bus](https://en.wikipedia.org/wiki/CAN_bus
     
     inherit autotools pkgconfig
 
-A recipe describes the ingredients (take the source code from the mentioned git repository) and build instructions (bitbake it with autotools with pkgconfig).
+A recipe describes the ingredients ("take the source code from the mentioned git repository") and build instructions ("bitbake it using autotools and pkgconfig").
 
 With few exceptions, the result of `bitbake` are one or more **packages**. 
 `bitbake can-utils` builds three packages: One contining debug info (dbg), one for further software development on the target (dev) and, most importantly, the package containing the CAN utilities themselves.
