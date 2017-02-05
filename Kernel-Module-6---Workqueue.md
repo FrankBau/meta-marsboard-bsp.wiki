@@ -85,8 +85,8 @@ Make sure that no new work items will be enqueued when `flush_workqueue` is call
 
 ## Delayed Work
 
-Sometimes it is desirable to delay the processing of work items. 
-In order to do delayed work, replace in the above code:
+Sometimes it is desirable to delay the processing of work items by some additional amount of time (jiffies).
+In order to do such delayed work, replace in the above code:
 
 * `struct work_struct` by `struct delayed_work`
 * `INIT_WORK` by `INIT_DELAYED_WORK`
@@ -98,4 +98,5 @@ Kernel thread deamon `kthreadd`, see function `kthread_create`.
 
 ## Further Reading
 
+* http://www.makelinux.net/ldd3/chp-7-sect-6
 * http://www.ibm.com/developerworks/library/l-tasklets/
