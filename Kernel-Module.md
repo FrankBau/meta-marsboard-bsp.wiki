@@ -45,7 +45,18 @@ and, if you enter `make` you will get a lot of help information.
 
 Next, we will compile our first module: [Hello World](Kernel Module Hello World).
 
+### Compiling a Kernel Module 
+
 ## Further reading
 
-* Jürgen Quade, Eva-Katharina Kunst; "Linux-Treiber entwickeln" [book](https://www.dpunkt.de/buecher/12176/Linux-Treiber%20entwickeln.html)
+* Jürgen Quade, Eva-Katharina Kunst; "Linux-Treiber entwickeln" [dpunkt.verlag Heidelberg 2016, ISBN 978-3-86490-288-8](https://www.dpunkt.de/buecher/12176/Linux-Treiber%20entwickeln.html)
   or old version online https://ezs.kr.hsnr.de/TreiberBuch/html/
+* A. Rubini, J. Corbet; "Linux-Gerätetreiber" http://www.oreilly.de/german/freebooks/linuxdrive2ger/book1.html
+* A. Rubini, J. Corbet; "Linux Device Drivers" 3rd ed. (LDD3) http://lwn.net/Kernel/LDD3/
+* LDD3 examples adapted to newer 3.x kernels: https://github.com/martinezjavier/ldd3
+* The Linux Kernel Module Programming Guide http://tldp.org/LDP/lkmpg/2.6/html/
+* The Linux Kernel API https://www.kernel.org/doc/htmldocs/kernel-api/index.html
+* Kernel Source Code Cross Reference: http://lxr.free-electrons.com/
+
+Please always check, that the online resources are for a compatible kernel version. 
+There is much stuff around for 2.4 and 2.6. kernels, which may or may not work with current kernels. 
