@@ -1,5 +1,3 @@
-# Recipe
-
 A **recipe** is, in it simplest form, a single text file with a syntax understood by the [[bitbake]] command. 
 
 A simple example is a recipe for [CAN bus](https://en.wikipedia.org/wiki/CAN_bus) related utility programs  
@@ -60,16 +58,6 @@ There is a _virtual_ recipe for building the Boot Loader, see [[Build the U Boot
 ## Package Group Recipe
 
 A package group recipe like `$BSPDIR/sources/meta-openembedded/meta-oe/recipes-core/packagegroups/packagegroup-cli-tools.bb` contains a collection of related packages which can be included in an image recipe by referring to the package group.
-
-# Package
-
-A **package** is a binary file containing a piece of software plus metadata for a Linux distribution. 
-The metadata contains information about the context in which a package may be installed, e.g. names of other
-packages on which a package depends. There are different package formats like `.rpm` or `.ipk`. 
-
-Packages are installed on the target using a [package manager](https://en.wikipedia.org/wiki/Package_manager) like `rpm`, `opkg`, or `smart`.
-
-Packages are either copied to the target and then installed or, better, provided in a network on a [[Package Server]].
 
 # Further Reading
 * https://blogs.mentor.com/chrishallinan/blog/2012/04/27/more-on-yocto-terminology-recipes-and-packages/
