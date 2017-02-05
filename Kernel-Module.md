@@ -13,7 +13,7 @@ The compilation process needs access to kernel header files and linker informati
 Compilation can be done either on the target (where the module will be installed and run) 
 or on a separate build host (cross-compilation).
 
-Using a build host has many advantages:
+Using a separate build host has many advantages:
 * a build host has usually larger disk space, more memory, and more CPU power so building is faster
 * a running kernel module may easily crash the whole target system which hinders the build process 
 
