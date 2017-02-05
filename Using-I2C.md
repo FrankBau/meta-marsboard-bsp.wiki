@@ -49,9 +49,10 @@ So, when a HDMI monitor is connected:
     30: 01 01 01 01 01 01 02 3a 80 18 71 38 2d 40 58 2c    ???????:??q8-@X,
     ...
 
+So, for example, the data array of device 0x50 on i2c bus 1 contains the value 0x15.
 If no monitor is connected, the read will fail and you get a lot of `XX`.
 
-Other usefull i2c commands are
+Other useful i2c commands are
 * **i2cget** get (read) a register, e.g. `i2cget -f -y 1 0x50 0x08` yields the result `0x15`.
 * **i2cset** set (write) a register (EDID devices are read-only, cannot be tested this way).
 
