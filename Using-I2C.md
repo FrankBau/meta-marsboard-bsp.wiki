@@ -1,4 +1,4 @@
-Using a I2C device is similar to using a SPI device.
+Using a I2C device is similar to [[using SPI]] device.
 
 ## Check for i2c Devices on the Target
 
