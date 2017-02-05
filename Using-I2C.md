@@ -52,7 +52,7 @@ So, when a HDMI monitor is connected:
 If no monitor is connected, the read will fail and you get a lot of `XX`.
 
 Other usefull i2c commands are
-* i2cget get (read) a register
+* i2cget get (read) a register, e.g. `i2cget -f -y 1 0x50 0x08` yields the result `0x15`.
 * i2cset set (write) a register
 
 Read the datasheet of your i2c device carefully, because some devices require special command sequences.
