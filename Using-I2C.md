@@ -2,7 +2,10 @@ Using a I2C device is similar to using a SPI device.
 
 ## Check for i2c Devices on the Target
 
-    ls -l /dev/i2c-*
+    root@marsboard:~# ls -l /dev/i2c-*
+    crw------- 1 root root 89, 0 Jan  1  1970 /dev/i2c-0
+    crw------- 1 root root 89, 1 Jan  1  1970 /dev/i2c-1
+    crw------- 1 root root 89, 2 Jan  1  1970 /dev/i2c-2
 
 If the i2c device is not yet present, you must execute the following three steps:
 
