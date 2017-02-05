@@ -118,8 +118,8 @@ Finally, you should *unexport* the GPIO pin to free the kernel ressources:
 In this simple example, the GPIO value is queried only once during `my_init`.
 
 You could combine this example with 
-* [[Kernel Module 2 Char Device]] and call `gpio_get_value` from the `my_read` function
-* [[Keenel Module 4 Timer]] for periodic polling.
+* [[Kernel Module 2 - Char Device]] and call `gpio_get_value` from the `my_read` function
+* [[Kernel Module 4 - Timer]] for periodic polling.
 
 Note that polling has its drawbacks. Below you find interrupt drive code.
 
