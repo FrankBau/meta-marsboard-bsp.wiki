@@ -55,7 +55,7 @@ There is a _virtual_ recipe for building the Boot Loader, see [[Build the U Boot
 
     bitbake virtual/bootloader
 
-## Package Group Recipe
+### Package Group Recipe
 
 A package group recipe like `$BSPDIR/sources/meta-openembedded/meta-oe/recipes-core/packagegroups/packagegroup-cli-tools.bb` contains a collection of related packages which can be included in an image recipe by referring to the package group.
 
