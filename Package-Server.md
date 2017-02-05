@@ -1,12 +1,14 @@
 # Setting up your own package server
 
-When the MarSBoard has network connection to build host, it might be helpful to configure the build host as a package server. Read more about the relation between packages and recipes in the [[bitbake]] article.
+When the MarSBoard has network connection to build host, it might be helpful to configure the build host as a package server. Read more about [[package]]s and [[recipe]]s in the [[bitbake]] article.
 
 ## On the Build Host
 
 It's assumed that the packages of the currently installed image are available in `${BSPDIR}/build/tmp/deploy/rpm`.
 
-A web server should be installed, in this example `lighttpd` is used. 
+In the simple setup presented here, the build host is also the package server, but it could be a separate machine which is exposed in the internet and always online.
+A web server must be installed on the package server, in this example `lighttpd` is used. 
+
 Configure `lighttpd` by editing `/etc/lighttpd/lighttpd.conf`. 
 Make sure that server.module "mod_access" is enabled and let point `server.document-root` to the above rpm folder.
 restart ligttpd to make your changes effective:
