@@ -34,7 +34,8 @@ Open a [[bitbake shell]] and enter a bitbake command:
 
     bitbake -c devshell virtual/kernel
 
-This will open a new shell in the top level directory of the Linux kernel sources. If you enter `ls` you will see something like:
+This will open a new shell in the top level directory of the Linux kernel sources. 
+If you enter `ls` you will see something like:
 
     COPYING        Kbuild       Makefile        arch    drivers   include  kernel  net      security  ubuntunize
     CREDITS        Kconfig      README          block   firmware  init     lib     samples  sound     usr
