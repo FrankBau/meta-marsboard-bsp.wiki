@@ -9,7 +9,6 @@ The Linux Kernel comes with its own build system [kbuild](https://www.kernel.org
 For starting, you don't need to know much about it, because many build tasks are wrapped by **make** targets. 
 So you should never invoke the compiler directly.
 
-The compilation process needs access to kernel header files and linker information for linking. 
 Compilation can be done either on the target (where the module will be installed and run) 
 or on a separate build host (cross-compilation).
 
@@ -17,9 +16,12 @@ Using a separate build host has many advantages:
 * a build host has usually larger disk space, more memory, and more CPU power so building is faster
 * a running kernel module may easily crash the whole target system which hinders the build process 
 
-There is already plenty of documentation about building kernel modules. 
+There is already plenty of general documentation about building kernel modules. 
 So we will focus on cross-compilation of kernel modules in Yocto Project.
+
 We will also build the modules **out-of-tree**, i.e. the module sources and build artefacts are contained in a separate directory out of the kernel source tree.
+
+Finally, the compilation process needs access to kernel header files and linker information for linking, so some preparation steps are needed:
 
 ### Compiling a Kernel Module under [[Yocto Project]]
 
@@ -28,3 +30,16 @@ Prerequisites:
 * [[Build a Linux image]] for compilation of the kernel module
 * [[Prepare SD card]] and [[Exchanging files with MarS Board]] for testing the module on the target
 
+Open a [[bitbake shell]] and enter a bitbake command:
+
+    bitbake -c devshell virtual/kernel
+
+This will open a new shell in the top level directory of the Linux kernel sources. If you enter `ls` you will see something like:
+
+    COPYING        Kbuild       Makefile        arch    drivers   include  kernel  net      security  ubuntunize
+    CREDITS        Kconfig      README          block   firmware  init     lib     samples  sound     usr
+    Documentation  MAINTAINERS  REPORTING-BUGS  crypto  fs        ipc      mm      scripts  tools     virt
+
+and, if you enter `make` you will get a lot of help information.
+
+Next, we will compile our first module: [Hello World](Kernel Module Hello World).
