@@ -12,7 +12,7 @@ If the i2c device is not yet present, you must execute the following steps:
 
 ### Put the .dtb on the boot partition of the SD card
 
-## Accessing I2C devices from userspace
+## Accessing I2C Devices from the Command Line
 
 There is a set of convenient tools available for i2c communication from the command line, the [i2c-tools](www.lm-sensors.org/wiki/I2CTools). There is already a bitbake recipe to build these tools, and possibly the i2c- tools
 are already included in your image. You can test this from the command line on the target by typing
@@ -37,7 +37,7 @@ See [[Configure the Image]], especially the line
 
 Note, that you have to rebuild the image afterwards and install it on the sd card, see [[Prepare SD card]].
 
-## Accessing I2C devices from a C program
+## Accessing I2C Devices from a C Program
 
 ```C
     #include <stdio.h>
