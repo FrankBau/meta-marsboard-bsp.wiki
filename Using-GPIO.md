@@ -48,7 +48,7 @@ In the terminal window enter `ls -lL /sys/class/gpio/`
     drwxr-xr-x 3 root root    0 Apr 17 13:57 gpiochip96
     --w------- 1 root root 4096 May 15 14:54 unexport
 
-Besides the GPIO groups (`gpiochip*`) there is the *export* entry. This is used to export individual GPIOs. Enter `echo 171 > /sys/class/gpio/export`. This makes our pin available for user mode access. When you re-enter the ls command you see that a new entry GPIO was created:
+Besides the GPIO groups (`gpiochip*`) there is the **export** entry. This is used to export individual GPIOs. Enter `echo 171 > /sys/class/gpio/export`. This makes our pin available for user mode access. When you re-enter the ls command you see that a new entry GPIO was created:
 
     root@marsboard:~# echo 171 > /sys/class/gpio/export 
     root@marsboard:~# ls -lL /sys/class/gpio/
@@ -77,13 +77,13 @@ Lets take a closer look at it:
     -rw-r--r-- 1 root root 4096 May 15 14:56 uevent
     -rw-r--r-- 1 root root 4096 May 15 14:56 value
 
-Setting the *direction* will put the GPIO in output mode and setting the *value* will switch it on (high) and off (low) again.
+Setting the **direction** will put the GPIO in output mode and setting the **value** will switch it on (high) and off (low) again.
 
     root@marsboard:~# echo out > /sys/class/gpio/gpio171/direction
     root@marsboard:~# echo 1 > /sys/class/gpio/gpio171/value
     root@marsboard:~# echo 0 > /sys/class/gpio/gpio171/value 
 
-Finally, you should *unexport* the GPIO pin to free the kernel ressources:
+Finally, you should *unexport* the GPIO pin to free the kernel resources:
 
     root@marsboard:~# echo 171 > /sys/class/gpio/unexport 
 
@@ -97,7 +97,7 @@ We use Pin 39 of Header J10 which is GPIO1_IO01 (group 1 pin 1 -> linux GPIO num
 
     echo 1 > /sys/class/gpio/gpio
     echo 1 > /sys/class/gpio/export
-    echo in  > /sys/class/gpio/gpio1/direction
+    echo in > /sys/class/gpio/gpio1/direction
 
     # leave pin open
     cat /sys/class/gpio/gpio1/value
@@ -107,7 +107,7 @@ We use Pin 39 of Header J10 which is GPIO1_IO01 (group 1 pin 1 -> linux GPIO num
     cat /sys/class/gpio/gpio1/value
     0
 
-Finally, you should *unexport* the GPIO pin to free the kernel ressources:
+Finally, you should *unexport* the GPIO pin to free the kernel resources:
 
     root@marsboard:~# echo 171 > /sys/class/gpio/unexport 
 
