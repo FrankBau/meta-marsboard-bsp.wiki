@@ -20,9 +20,28 @@ If the i2c device is not yet present, you must execute the following three steps
 There is a set of convenient tools available for i2c communication from the command line, the [i2c-tools](www.lm-sensors.org/wiki/I2CTools). There is already a bitbake recipe to build these tools, and possibly the i2c-tools
 are already included in your image. You can test this from the command line on the target by typing
 
-    i2cget
+    root@marsboard:~# i2cdetect -y 1
 
-Which should give you usage instructions.
+Which gives you an overview over the attached I2C devices:
+
+         0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
+
+    00:          -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    50: UU -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
+
+    70: -- -- -- -- -- -- -- --
+
 
 If this command is not found, you may
 
