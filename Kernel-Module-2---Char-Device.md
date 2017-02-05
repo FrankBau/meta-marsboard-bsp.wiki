@@ -145,7 +145,6 @@ Login as root on the target and enter:
 
     root@marsboard:~# rmmod my_module
     my module: exit
-```
 
 This simple module has some limitations:
 * `open` and `release` functions are not implemented, so the device can be openend serveral times or by several processes. 
