@@ -60,5 +60,8 @@ There is a _virtual_ recipe for building the Boot Loader, see [[Build the U Boot
 A package group recipe like `$BSPDIR/sources/meta-openembedded/meta-oe/recipes-core/packagegroups/packagegroup-cli-tools.bb` contains a collection of related packages which can be included in an image recipe by referring to the package group.
 
 # Further Reading
+* [Portable (cross-)compilation and a bitbake recipe for an app written in C](https://github.com/FrankBau/hello-cross-compilation/wiki)
+* https://wiki.yoctoproject.org/wiki/Building_your_own_recipes_from_first_principles
+* A skeleton for a [[kernel module recipe]](http://git.yoctoproject.org/cgit.cgi/poky/plain/meta-skeleton/recipes-kernel/hello-mod/)
 * https://blogs.mentor.com/chrishallinan/blog/2012/04/27/more-on-yocto-terminology-recipes-and-packages/
 * http://www.yoctoproject.org/docs/latest/mega-manual/mega-manual.html
