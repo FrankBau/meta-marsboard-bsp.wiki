@@ -99,4 +99,5 @@ Kernel thread deamon `kthreadd`, see function `kthread_create`.
 ## Further Reading
 
 * http://www.makelinux.net/ldd3/chp-7-sect-6
+* http://www.makelinux.net/ldd3/chp-10-sect-4
 * http://www.ibm.com/developerworks/library/l-tasklets/
