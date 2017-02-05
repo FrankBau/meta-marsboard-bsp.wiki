@@ -77,14 +77,17 @@ In case of errors, you get something like:
 
 Which tells you the line number (387) and column number (between column 1 and 2) to check for errors.
 
-On success, you get a device tree binary `imx6q-marsboard.dtb` in folder `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/4.1.15-r0/build/arch/arm/boot/dts`. Copy that to the boot partition of your SD card.
+On success, you get a device tree binary `imx6q-marsboard.dtb` in folder `build/tmp/work/marsboard-poky-linux-gnueabi/linux-marsboard/4.1.15-r0/build/arch/arm/boot/dts`. 
 
+Switch MarS Board off, remove SD card.
+Copy the .dtb file to the boot partition of your SD card
+(use exactly the same name as the .dtb file already on the SD card)
 After MarS Board boot you will see a brand new spi device:
 
     root@marsboard:~# ls /dev/spi*
     /dev/spidev1.0
 
-## testing SPI 
+## Testing SPI 
 
 You may want to check your spi device from userland:
 
