@@ -4,7 +4,7 @@ Using a I2C device is similar to using a SPI device.
 
     ls -l /dev/i2c*
 
-If the i2c device is already present, you may skip the following steps:
+If the i2c device is not yet present, you must execute the following steps:
 
 ### Check/edit the device tree source (.dts file)
 
@@ -12,7 +12,7 @@ If the i2c device is already present, you may skip the following steps:
 
 ### Put the .dtb on the boot partition of the SD card
 
-## Read from/write to I2C devices from userspace
+## Accessing I2C devices from userspace
 
 There is a set of convenient tools available for i2c communication from the command line, the [i2c-tools](www.lm-sensors.org/wiki/I2CTools). There is already a bitbake recipe to build these tools, and possibly the i2c- tools
 are already included in your image. You can test this from the command line on the target by typing
@@ -37,5 +37,46 @@ See [[Configure the Image]], especially the line
 
 Note, that you have to rebuild the image afterwards and install it on the sd card, see [[Prepare SD card]].
 
+## Accessing I2C devices from a C program
+
+```C
+    #include <stdio.h>
+    #include <linux/i2c.h>
+    #include <linux/i2c-dev.h>
+    #include <fcntl.h>
+    #include <stdlib.h>
+    #include <unistd.h>
+    #include <sys/ioctl.h>
+    #include <string.h>
+    ...
+
+    int file = open( "/dev/i2c-0", O_RDWR);
+    if (file < 0) perror("open"); //TODO: error handling 
+
+    unsigned char inbuf
+    unsigned char outbuf;
+    struct i2c_rdwr_ioctl_data packets;
+    struct i2c_msg msg[2];
+
+    msg[0].addr  = addr;
+    msg[0].flags = 0;
+    msg[0].len   = sizeof(outbuf);
+    msg[0].buf   = &outbuf;
+
+    /* The data will get returned in this structure */
+    msg[1].addr  = addr;
+    msg[1].flags = I2C_M_RD/* | I2C_M_NOSTART*/;
+    msg[1].len   = sizeof(inbuf);
+    msg[1].buf   = &inbuf;
+
+    /* Send the request to the kernel and get the result back */
+    packets.msgs      = msg;
+    packets.nmsgs     = 2;
+    if(ioctl(file, I2C_RDWR, &packets) < 0) perror("ioctl"); 
+    ...
+    close(file);
+```
+
 ## Further Reading
+* https://www.kernel.org/doc/Documentation/i2c/dev-interface
 * http://elinux.org/Interfacing_with_I2C_Devices
