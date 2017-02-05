@@ -10,14 +10,16 @@ For starting, you don't need to know much about it, because many build tasks are
 So you should never invoke the compiler directly.
 
 The compilation process needs access to kernel header files and linker information for linking. 
-Compilation can be done either on the target (where the module will be installed and run) or on a separate build host.
+Compilation can be done either on the target (where the module will be installed and run) 
+or on a separate build host (cross-compilation).
 
 Using a build host has many advantages:
-* a build host has usually larger disk space, more memory, and more CPU power
-* a running kernel module may easily crash the whole system which hinders the build process 
+* a build host has usually larger disk space, more memory, and more CPU power so building is faster
+* a running kernel module may easily crash the whole target system which hinders the build process 
 
 There is already plenty of documentation about building kernel modules. 
-So we will focus on cross-compilation of kernel modules in Yocto Project here:
+So we will focus on cross-compilation of kernel modules in Yocto Project.
+We will also build the modules **out-of-tree**, i.e. the module sources and build artefacts are contained in a separate directory out of the kernel source tree.
 
 ### Compiling a Kernel Module under [[Yocto Project]]
 
