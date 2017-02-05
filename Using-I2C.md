@@ -77,41 +77,48 @@ Note, that you have to rebuild the image afterwards and install it on the sd car
 ## Accessing I2C Devices from a C Program
 
 ```C
-    #include <stdio.h>
-    #include <linux/i2c.h>
-    #include <linux/i2c-dev.h>
-    #include <fcntl.h>
-    #include <stdlib.h>
-    #include <unistd.h>
-    #include <sys/ioctl.h>
-    #include <string.h>
-    ...
+#include <stdio.h>
+#include <linux/i2c.h>
+#include <linux/i2c-dev.h>
+#include <fcntl.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/ioctl.h>
+#include <string.h>
 
-    int file = open( "/dev/i2c-0", O_RDWR);
-    if (file < 0) perror("open"); //TODO: error handling 
+int main()
+{
 
-    unsigned char inbuf
-    unsigned char outbuf;
-    struct i2c_rdwr_ioctl_data packets;
-    struct i2c_msg msg[2];
+  int file = open( "/dev/i2c-1", O_RDWR);
+  if (file < 0) perror("open"); //TODO: error handling
 
-    msg[0].addr  = addr;
-    msg[0].flags = 0;
-    msg[0].len   = sizeof(outbuf);
-    msg[0].buf   = &outbuf;
+  unsigned char inbuf[1];
+  unsigned char outbuf[1];
+  struct i2c_rdwr_ioctl_data packets;
+  struct i2c_msg msg[2];
 
-    /* The data will get returned in this structure */
-    msg[1].addr  = addr;
-    msg[1].flags = I2C_M_RD/* | I2C_M_NOSTART*/;
-    msg[1].len   = sizeof(inbuf);
-    msg[1].buf   = &inbuf;
+  msg[0].addr  = 0x50; // device address
+  msg[0].flags = 0;
+  msg[0].len   = sizeof(outbuf);
+  msg[0].buf   = outbuf;
+  outbuf[0]    = 0x08; // register to read
 
-    /* Send the request to the kernel and get the result back */
-    packets.msgs      = msg;
-    packets.nmsgs     = 2;
-    if(ioctl(file, I2C_RDWR, &packets) < 0) perror("ioctl"); 
-    ...
-    close(file);
+  msg[1].addr  = 0x50; // device address
+  msg[1].flags = I2C_M_RD | I2C_M_NOSTART;
+  msg[1].len   = sizeof(inbuf);
+  msg[1].buf   = inbuf;
+
+  /* Send the request to the kernel and get the result back */
+  packets.msgs      = msg;
+  packets.nmsgs     = 2;
+  if(ioctl(file, I2C_RDWR, &packets) < 0) perror("ioctl");
+
+  close(file);
+
+  printf("reg[0x%02x]=0x%02x\n", outbuf[0], inbuf[0] );
+
+  return 0;
+}
 ```
 
 ## Further Reading
