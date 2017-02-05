@@ -22,28 +22,42 @@ are already included in your image. You can test this from the command line on t
 
     root@marsboard:~# i2cdetect -y 1
 
-Which gives you an overview over the attached I2C devices:
+Which gives you an overview over the attached I2C devices on bus 1:
 
          0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
-
     00:          -- -- -- -- -- -- -- -- -- -- -- -- --
-
     10: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
     20: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
     30: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
     40: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
     50: UU -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
     60: -- -- -- -- -- -- -- -- -- -- -- -- -- -- -- --
-
     70: -- -- -- -- -- -- -- --
 
+Explanation: The command scans all possible device addresses (0x03 - 0x77) 
+on I2C bus 1 and finds that address 0x50 is used. This is the I2C driver for
+the HDMI monitor connection. HDMI contains a read-only I2C bus device 
+containing a monitor description (EDID). So, when a HDMI monitor is connected:
 
-If this command is not found, you may
+    root@marsboard:~# i2cdump -f -y 1 0x50
+    No size specified (using byte-data access)
+         0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f    0123456789abcdef
+    00: 00 ff ff ff ff ff ff 00 15 c3 56 23 01 01 01 01    ........??V#????
+    10: 20 16 01 03 80 34 21 78 ea 33 05 ae 4e 35 ae 26     ????4!x?3??N5?&
+    20: 0d 50 54 20 00 00 01 01 01 01 01 01 01 01 01 01    ?PT ..??????????
+    30: 01 01 01 01 01 01 02 3a 80 18 71 38 2d 40 58 2c    ???????:??q8-@X,
+    ...
+
+If no monitor is connected, the read will fail and you get a lot of `XX`.
+
+Other usefull i2c commands are
+* i2cget get (read) a register
+* i2cset set (write) a register
+
+Read the datasheet of your i2c device carefully, because some devices require special command sequences.
+The most flexible way to access i2c devices is from a C program, see below.
+
+If the i2c-tools are not found, you must build them from source:
 
 ### Bitbake i2c-tools
 
