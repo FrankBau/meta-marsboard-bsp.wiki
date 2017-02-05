@@ -45,8 +45,6 @@ and, if you enter `make` you will get a lot of help information.
 
 Next, we will compile our first module: [Hello World](Kernel Module Hello World).
 
-### Compiling a Kernel Module 
-
 ## Further reading
 
 * Jürgen Quade, Eva-Katharina Kunst; "Linux-Treiber entwickeln" [dpunkt.verlag Heidelberg 2016, ISBN 978-3-86490-288-8](https://www.dpunkt.de/buecher/12176/Linux-Treiber%20entwickeln.html)
