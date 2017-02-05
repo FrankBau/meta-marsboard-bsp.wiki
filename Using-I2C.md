@@ -22,7 +22,7 @@ are already included in your image. You can test this from the command line on t
 
     root@marsboard:~# i2cdetect -y 1
 
-Which gives you an overview over the attached I2C devices on bus 1:
+Which, if the i2c-tools are installed, gives you an overview over the attached I2C devices on bus 1:
 
          0  1  2  3  4  5  6  7  8  9  a  b  c  d  e  f
     00:          -- -- -- -- -- -- -- -- -- -- -- -- --
