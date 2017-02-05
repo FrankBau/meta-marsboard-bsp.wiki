@@ -1,10 +1,8 @@
-This example uses a trivial interrupt handler. 
+This example starts with a trivial interrupt handler. 
 Interrupt handlers are not allowed to do lengthy tasks or wait for a resource (e.g. a semaphore).
 Real-world interrupt handlers use techniques like **workqueues** or **tasklets** to postpone the heavy part of their work. 
 
-Workqueues are a more sophisticated approach, while tasklets are somehow simpler. 
-For a detailed discussion see http://www.ibm.com/developerworks/library/l-tasklets/.
-More example code is discussed here: http://www.makelinux.net/ldd3/chp-10-sect-4 for tasklets, workqueues,...
+Workqueues are a more sophisticated approach which is discussed later.
 
 ```C
 #include <linux/module.h>
