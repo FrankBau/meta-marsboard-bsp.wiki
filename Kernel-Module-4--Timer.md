@@ -1,6 +1,6 @@
 h1. My module version 4: timer
 
-Prerequisites: [[Kernel Module 3 GPIO]]
+Prerequisites: [[Kernel Module 3 - GPIO]]
 
 Goal:
 Add a timer `my_timer` to the init function of `my_module` and remove it in the exit function.
@@ -82,6 +82,8 @@ After insmod a message should appear periodically until rmmod my_module is execu
 Note that we see 100 jiffies per message. The delay was initialized to 1 Hz, so **HZ** is 100 on the target. For portability always use HZ or better of the time conversion functions supplied by the kernel, but never the standard (user-mode) library functions.
 
 If you want to wait for, e.g. 5 seconds, use `5*HZ` (which is IMHO counter-intuitive) or use one of the many conversion functions like `msecs_to_jiffies(5000)`.
+
+Next: [[Kernel Module 5 - IRQ]]
 
 ## Alternatives
 
