@@ -130,6 +130,22 @@ int main()
 }
 ```
 
+## Accessing I2C Devices from another Kernel Module
+
+For many i2c devices there is a specific higher-level protocol. 
+Lets take a real-time clock (RTC) as an example like [MAX6900](http://pdfserv.maximintegrated.com/en/ds/MAX6900.pdf).
+
+A RTC is a separate chip counting date and time independently of the main CPU.
+It is usually powered by a battery and keeps track of date and time even if the main CPU is powered off. 
+
+The high level protocol for a real-time clock consists of two functions:
+* **read_time**: read the current date and time stored in the RTC
+* **set_time**: set the RTC date and time to a new value (e.g. after the backup battery was replaced).
+
+I2C bus is merely used for transporting the date and time values from/to the RTC device.
+The following link shows the implementation of both functions: 
+http://lxr.free-electrons.com/source/drivers/rtc/rtc-max6900.c?v=3.14
+
 ## Further Reading
 * http://www.i2c-bus.org/
 * http://elinux.org/Interfacing_with_I2C_Devices
