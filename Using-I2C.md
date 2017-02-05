@@ -130,7 +130,7 @@ int main()
 }
 ```
 
-## Accessing I2C Devices from another Kernel Module
+## Accessing I2C Devices from another Kernel Module (Driver)
 
 For many i2c devices there is a specific higher-level protocol. 
 Lets take a real-time clock (RTC) as an example like [MAX6900](http://pdfserv.maximintegrated.com/en/ds/MAX6900.pdf).
@@ -143,8 +143,11 @@ The high level protocol for a real-time clock consists of two functions:
 * **set_time**: set the RTC date and time to a new value (e.g. after the backup battery was replaced).
 
 I2C bus is merely used for transporting the date and time values from/to the RTC device.
-The following link shows the implementation of both functions: 
+The following link shows the implementation of both functions in a RTC driver:
 http://lxr.free-electrons.com/source/drivers/rtc/rtc-max6900.c?v=3.14
+
+Note that I2C (like SPI) devices are "platform resources" that cannot be detected automatically by using some "plug-and-play" mechanism (like PCI or USB devices). 
+Therefore, a I2C device driver must be explicitly mentioned in the [[device tree]].
 
 ## Further Reading
 * http://www.i2c-bus.org/
