@@ -4,10 +4,12 @@ Kernel modules are written in C, but the usual clib library functions like mallo
 
 A working yocto development environment should be installed and the kernel already built (bitbake virtual/kernel).
 
-Make a new, empty folder and add two files:
+Create a new, empty folder `my_module` and remember the absolute path to this folder, something like `/home/user/my_module`. 
 
-* a source code file my_module.c
-* a Makefile
+In that folder create two files:
+
+* a source code file `my_module.c`
+* a `Makefile`
 
 ### my_module.c
 
@@ -43,7 +45,7 @@ This can be a one liner:
 
 ### Build module
 
-On the build host, setup yocto build environment and open a kernel development shell:
+On the build host, setup yocto build environmentd and open a kernel development shell:
 
     $ . ./setup-environment build
     $ bitbake -c devshell virtual/kernel
@@ -58,17 +60,17 @@ You can test this by invoking the gcc cross-compiler for the board:
     This is free software; see the source for copying conditions.  There is NO
     warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
 
-The module is now built "out-of-tree" in its own directory @<path_to_module>@ as created above. 
+The module is now built "out-of-tree" in its own folder, say `/home/user/my_module` as created above. 
 But, make is executed in the kernel source directory, so don't change the current devshell directory!
 
-    root:kernel-source$ make M=<path_to_module> modules
+    root:kernel-source$ make M=/home/user/my_module modules
 
 The make command generates several files in the module directory. 
 The resulting kernel module is `my_module.ko` (.ko = "kernel object").
 
 ### Test the kernel module
 
-Copy my_module.ko to the target board. You might use a network connection and scp, an USB stick, or the existing "serial minicom connection":https://github.com/FrankBau/meta-marsboard-bsp/wiki/Exchanging-files-with-MarS-Board
+Copy my_module.ko to the target board, see [[Exchanging files with MarS-Board]].
 
 On the target board, load the module into the currently running Linux kernel space. Useful commands:
 
@@ -78,4 +80,4 @@ On the target board, load the module into the currently running Linux kernel spa
 | rmmod my_module | uninstall (unload) module | exit function will be executed |
 | modprobe | convenience function, see man page |
 
-[[My module version 2 char device]] shows how to communicate with the kernel module from a user mode process.
+[[Kernel Module 2 - Char Device]] shows how to communicate with the kernel module from a user mode process.
