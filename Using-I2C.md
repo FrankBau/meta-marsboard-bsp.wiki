@@ -1,8 +1,8 @@
 Using a I2C device is similar to using a SPI device.
 
-## Check for i2c devices on the target
+## Check for i2c Devices on the Target
 
-    ls -l /dev/i2c*
+    ls -l /dev/i2c-*
 
 If the i2c device is not yet present, you must execute the following three steps:
 
@@ -14,7 +14,7 @@ If the i2c device is not yet present, you must execute the following three steps
 
 ## Accessing I2C Devices from the Command Line
 
-There is a set of convenient tools available for i2c communication from the command line, the [i2c-tools](www.lm-sensors.org/wiki/I2CTools). There is already a bitbake recipe to build these tools, and possibly the i2c- tools
+There is a set of convenient tools available for i2c communication from the command line, the [i2c-tools](www.lm-sensors.org/wiki/I2CTools). There is already a bitbake recipe to build these tools, and possibly the i2c-tools
 are already included in your image. You can test this from the command line on the target by typing
 
     i2cget
