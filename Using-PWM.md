@@ -21,11 +21,11 @@ Note that this copy will be overwritten by a clean build (among others). So, fin
 
 Near the end of the `&iomuxc` section, after the closing `}` of `pinctrl_usbotg: usbotggrp {` add a new pin group:
 
-	pinctrl_pwm4: pwm4grp {
-                	fsl,pins = <
-                	        MX6QDL_PAD_SD1_CMD__PWM4_OUT            0x1b0b1
-                	>;
-	};
+    pinctrl_pwm4: pwm4grp {
+        fsl,pins = <
+            MX6QDL_PAD_SD1_CMD__PWM4_OUT            0x1b0b1
+        >;
+    };
 
 See [[iMX6 Pad Mux and Pad Control]] for detailed explanation of the settings.
 
@@ -33,11 +33,11 @@ See [[iMX6 Pad Mux and Pad Control]] for detailed explanation of the settings.
 
 At the very end of the Device Tree, add an entirely new top-level section:
 
-	&pwm4 {
-	        pinctrl-names = "default";
-	        pinctrl-0 = <&pinctrl_pwm4>;
-	        status = "okay";
-	};
+    &pwm4 {
+        pinctrl-names = "default";
+        pinctrl-0 = <&pinctrl_pwm4>;
+        status = "okay";
+    };
 
 The line `pinctrl-0 = <&pinctrl_pwm4>;` connects PWM4 to the pin group `pinctrl_pwm4` defined above
 and the line `status = "okay";` enables the PWM4 function of the i.MX6 SoC.
@@ -69,7 +69,7 @@ If you like to leave the microSD card on the target, you can mount the BOOT part
 Now you are ready to use the PWM4 function on the MarS Board.
 
 
-## PWM Access from command line
+## PWM Access from the Command Line
 
 Use case: This is primarily a debugging aid.
 
@@ -119,38 +119,45 @@ The above steps can be executed in a similar way from a kernel module:
 
 ### define global variables
 
-    static const int my_pwm_id = 3; // header J10 pin 1 == GPIO1_18 == PWM4
-    struct pwm_device *my_pwm_dev;
+```C
+static const int my_pwm_id = 3; // header J10 pin 1 == GPIO1_18 == PWM4
+struct pwm_device *my_pwm_dev;
+```
 
 ### request the pwm in the kernel module init function call
 
-    my_pwm_dev = pwm_request( my_pwm_id, "my pwm" );
-
+```C
+my_pwm_dev = pwm_request( my_pwm_id, "my pwm" );
+```
 ### to disable/enable the pwm pin call
 
-    pwm_enable(my_pwm_dev);
-    pwm_disable(my_pwm_dev);
-
+```C
+pwm_enable(my_pwm_dev);
+pwm_disable(my_pwm_dev);
+```
 ### to set the period and duty cycle call
 
-     pwm_config( my_pwm_dev, 200000, 1000000 );
-
+```C
+pwm_config( my_pwm_dev, 200000, 1000000 );
+```
 ### to free the resource call in the module exit function
 
-    pwm_free(my_pwm_dev)
-    
+```C
+pwm_free(my_pwm_dev)
+```
+
 ### Discussion
 
 The kernel module, as is, is a nice starting point during development. It has several drawbacks, however:
 * it needs manual loading (`insmod`) and unloading (`rmmod`) which is convenient during development but not suitable for autonomous embedded systems.
-* it uses board specific knowledge, because `my_pwm_id`is hard-coded in the source code.
+* it uses board specific knowledge, because `my_pwm_id` is hard-coded in the source code.
 
 
 ### Improvements (t.b.d.)
 
 1. There are "of" functions to get the pwm number from the Device Tree. this is more portable as the same kernel module driver can be used on different boards with different pin assignments by simply using unique device trees for each board.
 
-1. There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded. `devm_of_pwm_get` uses both approaches. Todo: give a working example using devm_of_pwm_get
+1. There are "devm" functions for resource management that automatically free resources when init fails or the module is unloaded. `devm_of_pwm_get` uses both approaches. Todo: give a working example using `devm_of_pwm_get`.
 
 1. The module could be extended to a **platform device driver** which is listed in the Device Tree and available through [sysfs](https://www.kernel.org/pub/linux/kernel/people/mochel/doc/papers/ols-2005/mochel.pdf). This unifies the resource access pattern and allows for automatic module loading on start-up.
 
