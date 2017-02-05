@@ -102,22 +102,23 @@ int main()
   unsigned char outbuf[1];
   struct i2c_rdwr_ioctl_data packets;
   struct i2c_msg msg[2];
-
+ 
+  // prepare the first i2c request (a write)
   msg[0].addr  = 0x50; // device address
-  msg[0].flags = 0;
-  msg[0].len   = sizeof(outbuf);
-  msg[0].buf   = outbuf;
-  outbuf[0]    = 0x08; // register to read
+  msg[0].flags = 0;    // type of request: 0=write
+  msg[0].len   = sizeof(outbuf); // number of bytes to write
+  msg[0].buf   = outbuf; // pointer to the first data byte
+  outbuf[0]    = 0x08; // first data byte: register to read
 
   msg[1].addr  = 0x50; // device address
-  msg[1].flags = I2C_M_RD | I2C_M_NOSTART;
-  msg[1].len   = sizeof(inbuf);
-  msg[1].buf   = inbuf;
+  msg[1].flags = I2C_M_RD | I2C_M_NOSTART; // read request without an intermediate start condition
+  msg[1].len   = sizeof(inbuf);  // number of bytes to read
+  msg[1].buf   = inbuf; // // pointer to the first byte to read
 
-  /* Send the request to the kernel and get the result back */
+  // send both requests to the device
   packets.msgs      = msg;
   packets.nmsgs     = 2;
-  if(ioctl(file, I2C_RDWR, &packets) < 0) perror("ioctl");
+  if(ioctl(file, I2C_RDWR, &packets) < 0) perror("ioctl"); //TODO: error handling
 
   close(file);
 
@@ -128,5 +129,6 @@ int main()
 ```
 
 ## Further Reading
+* http://www.i2c-bus.org/
 * https://www.kernel.org/doc/Documentation/i2c/dev-interface
 * http://elinux.org/Interfacing_with_I2C_Devices
