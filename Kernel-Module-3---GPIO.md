@@ -21,7 +21,7 @@ see http://lxr.free-electrons.com/source/arch/arm/boot/dts/imx6q-pinfunc.h?v=3.1
 The second configures the pad IO driver 
 see http://lxr.free-electrons.com/source/Documentation/devicetree/bindings/pinctrl/fsl,imx6q-pinctrl.txt?v=3.10
 
-Note, that linux uses number 130 for this GPIO. See [[GPIO]] for how this number is calculated.
+Note, that linux uses number 130 for this GPIO. See [[Using GPIO]] for how this number is calculated.
  
 Add the following lines to my_module.c at global scope:
 
@@ -30,7 +30,6 @@ Add the following lines to my_module.c at global scope:
 
 const int my_gpio = 130;
 int my_value = 0;
-</pre>
 ```
 
 Extend my_init function:
@@ -75,11 +74,13 @@ static void __exit my_exit(void)
 }
 ```
 
-Cross-compile the kernel module, copy it to the target and load the module (insmod my_module.ko).
+Cross-compile the kernel module, copy it to the target and load the module on the target:
+
+    insmod my_module.ko
 
 ## Accessing the module from a shell
 
-Now, you can set and clear the LED using the device /dev/cse3 exposed by the module:
+Now, you can set and clear the LED using the device `/dev/cse3` exposed by the module:
 
     echo s > /dev/cse3 
     echo c > /dev/cse3 
@@ -87,14 +88,13 @@ Now, you can set and clear the LED using the device /dev/cse3 exposed by the mod
 You may also read the response from your module:
 
     cat /dev/cse3 
-    </code></pre>
 
 The response should be OK when you issued a valid command and ERROR else.
 Each response is only given *once* per command.
 
 ## Accessing the module form a C program
 
-Use the device /dev/cse3 exposed by your loaded module my_module.ko with the usual Posix IO functions:
+Use the device `/dev/cse3` exposed by your loaded module `my_module.ko` with the usual Posix IO functions:
 
 ```C
 #include <sys/types.h>
