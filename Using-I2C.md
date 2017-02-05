@@ -4,7 +4,7 @@ Using a I2C device is similar to using a SPI device.
 
     ls -l /dev/i2c*
 
-If the i2c device is not yet present, you must execute the following steps:
+If the i2c device is not yet present, you must execute the following three steps:
 
 ### Check/edit the device tree source (.dts file)
 
