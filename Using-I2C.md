@@ -37,7 +37,8 @@ Which gives you an overview over the attached I2C devices on bus 1:
 Explanation: The command scans all possible device addresses (0x03 - 0x77) 
 on I2C bus 1 and finds that address 0x50 is used. This is the I2C driver for
 the HDMI monitor connection. HDMI contains a read-only I2C bus device 
-containing a monitor description (EDID). So, when a HDMI monitor is connected:
+containing a monitor description [EDID](https://en.wikipedia.org/wiki/Extended_Display_Identification_Data). 
+So, when a HDMI monitor is connected:
 
     root@marsboard:~# i2cdump -f -y 1 0x50
     No size specified (using byte-data access)
