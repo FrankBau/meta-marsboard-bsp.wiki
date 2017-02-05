@@ -76,6 +76,11 @@ Note, that you have to rebuild the image afterwards and install it on the sd car
 
 ## Accessing I2C Devices from a C Program
 
+The following code will read "register" 0x08 of device 0x50 on i2c bus 1 and print its value (0x15, see above).
+For this special type of device (EDID), a "register" is just an offset into the data array. 
+Register access within a device is described in the device's datasheet. 
+Different devices may require different access sequences.
+
 ```C
 #include <stdio.h>
 #include <linux/i2c.h>
