@@ -44,3 +44,8 @@ If you enter `ls` you will see something like:
 and, if you enter `make` you will get a lot of help information.
 
 Next, we will compile our first module: [Hello World](Kernel Module Hello World).
+
+## Further reading
+
+* Jürgen Quade, Eva-Katharina Kunst; "Linux-Treiber entwickeln" [book](https://www.dpunkt.de/buecher/12176/Linux-Treiber%20entwickeln.html)
+  or old version online https://ezs.kr.hsnr.de/TreiberBuch/html/
