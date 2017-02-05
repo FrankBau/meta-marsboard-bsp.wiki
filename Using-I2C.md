@@ -130,5 +130,5 @@ int main()
 
 ## Further Reading
 * http://www.i2c-bus.org/
-* https://www.kernel.org/doc/Documentation/i2c/dev-interface
 * http://elinux.org/Interfacing_with_I2C_Devices
+* https://www.kernel.org/doc/Documentation/i2c/dev-interface
