@@ -92,6 +92,7 @@ There is a `gpio_set_debounce` function but it  is often not (correctly) impleme
 ### Blocking read
 
 Consider the following pattern: A user mode process should do something as soon as an interrupt happened. This can be implemented by a blocking read.
+
 Take [[Kernel Module 2 - Char Device]] as an example and add the irq handling code form here. 
 
 The next listing shows the additional kernel module code needed to communicate interrupts to a user mode process:
