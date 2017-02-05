@@ -136,7 +136,7 @@ For many i2c devices there is a specific higher-level protocol.
 Lets take a real-time clock (RTC) as an example like [MAX6900](http://pdfserv.maximintegrated.com/en/ds/MAX6900.pdf).
 
 A RTC is a separate chip counting date and time independently of the main CPU.
-It is usually powered by a battery and keeps track of date and time even if the main CPU is powered off. 
+It is usually powered by a backup battery or large capacitor and keeps track of date and time even if the main CPU is powered off. 
 
 The high level protocol for a real-time clock consists of two functions:
 * **read_time**: read the current date and time stored in the RTC
