@@ -118,61 +118,62 @@ Finally, you should *unexport* the GPIO pin to free the kernel ressources:
 In this simple example, the GPIO value is queried only once during `my_init`.
 
 You could combine this example with 
-* [[My module version 2 char device]] and call `gpio_get_value` from the `my_read` function
-* [[My module version 4 timer]] for periodic polling.
+* [[Kernel Module 2 Char Device]] and call `gpio_get_value` from the `my_read` function
+* [[Keenel Module 4 Timer]] for periodic polling.
 
 Note that polling has its drawbacks. Below you find interrupt drive code.
 
-    #include <linux/module.h>
-    #include <linux/kernel.h>
-    #include <linux/device.h> 
-    #include <linux/gpio.h>
-    #include <linux/interrupt.h>
-    #include <asm/uaccess.h>
+```C
+#include <linux/module.h>
+#include <linux/kernel.h>
+#include <linux/device.h> 
+#include <linux/gpio.h>
+#include <linux/interrupt.h>
+#include <asm/uaccess.h>
 
-    static const int gpio_pin = 32*(6-1) + 11; // GPIO6_11 Mars Board pin 4 on header J10
+static const int gpio_pin = 32*(6-1) + 11; // GPIO6_11 Mars Board pin 4 on header J10
 
-	static int __init my_init(void)
-	{
-	    int rc;
+static int __init my_init(void)
+{
+    int rc;
+    printk(KERN_INFO "my module: init\n");
 
-	    printk(KERN_INFO "my module: init\n");
+    rc = gpio_request( gpio_pin, "my gpio pin" );
+    if( rc < 0 ) {
+	printk(KERN_ERR "my module: gpio_request failed with error %d\n", rc );
+	return rc;
+    }
 
-	    rc = gpio_request( gpio_pin, "my gpio pin" );
-	    if( rc < 0 ) {
-		printk(KERN_ERR "my module: gpio_request failed with error %d\n", rc );
-		return rc;
-	    }
+    rc = gpio_direction_input( gpio_pin );
+    if( rc < 0 ) {
+	printk(KERN_ERR "my module: gpio_direction_input failed with error %d\n", rc );
+	gpio_free(gpio_pin);
+	return rc;
+    }
 
-	    rc = gpio_direction_input( gpio_pin );
-	    if( rc < 0 ) {
-		printk(KERN_ERR "my module: gpio_direction_input failed with error %d\n", rc );
-		gpio_free(gpio_pin);
-		return rc;
-	    }
+    if( gpio_get_value(gpio_pin) == 0 ) {
+	 printk(KERN_ERR "my module: gpio is lo" );
+    }
+    else {
+	 printk(KERN_ERR "my module: gpio is hi" );
+    }
 
-	    if( gpio_get_value(gpio_pin) == 0 ) {
-		 printk(KERN_ERR "my module: gpio is lo" );
-	    }
-	    else {
-		 printk(KERN_ERR "my module: gpio is hi" );
-	    }
+    return 0;
+}
 
-	    return 0;
-	}
+static void __exit my_exit(void)
+{
+    printk(KERN_INFO "my module: exit\n" );
+    gpio_free(gpio_pin);
+}
 
-	static void __exit my_exit(void)
-	{
-	    printk(KERN_INFO "my module: exit\n" );
-	    gpio_free(gpio_pin);
-	}
+module_init(my_init);
+module_exit(my_exit);
 
-	module_init(my_init);
-	module_exit(my_exit);
-
-	MODULE_LICENSE("Dual BSD/GPL");
-	MODULE_AUTHOR("F.B.");
-	MODULE_DESCRIPTION("My GPIO Polling Driver");
+MODULE_LICENSE("Dual BSD/GPL");
+MODULE_AUTHOR("F.B.");
+MODULE_DESCRIPTION("My GPIO Polling Driver");
+```
 
 ### By Interrupt
 
