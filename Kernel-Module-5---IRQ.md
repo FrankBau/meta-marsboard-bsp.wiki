@@ -1,5 +1,3 @@
-h1. My module version 5 irq
-
 This example uses a trivial interrupt handler. 
 Interrupt handlers are not allowed to do lengthy tasks or wait for a resource (e.g. a semaphore).
 Real-world interrupt handlers use techniques like **workqueues** or **tasklets** to postpone the heavy part of their work. 
@@ -147,3 +145,4 @@ Notes:
 * this simple example does not support non-blocking ( flag O_NONBLOC ) IO
 * this simple example does not protect the **irq_counter** variable from race conditions. See `linux/atomic.h` for protection.
 
+Next: [[Kernel Module 6 - Workqueue]]
