@@ -140,4 +140,7 @@ Using the generic spidev driver is not the best way, because it is not hardware 
     [    1.256583] spidev spi1.0: buggy DT: spidev listed directly in DT
     ...
 
-In order to write your own SPI kernel module, use the kernel mode driver `https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/drivers/spi/spidev.c` as a template.     
+In order to write your own SPI kernel module, use kernel mode drivers like 
+* https://github.com/boundarydevices/linux-imx6/blob/boundary-imx_4.1.15_2.0.0_ga/drivers/spi/spidev.c 
+* http://lxr.free-electrons.com/source/drivers/rtc/rtc-max6916.c
+as a template.
