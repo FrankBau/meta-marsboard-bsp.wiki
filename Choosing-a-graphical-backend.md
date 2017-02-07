@@ -11,7 +11,7 @@ their applications for a specific graphical backend. Add a line to local.conf (i
 
     DISTRO_FEATURES_remove = "x11 wayland"  
 
-If the DISTRO_FEATURES were changed during the last step, a clean build is necessary. It is recommended that you setup a new, empty build folder say "build_fb" in your build environment parallel to the existing build folder:
+If the DISTRO_FEATURES were changed during the last step, a **clean build** is necessary. It is recommended that you setup a new, empty build folder say "build_fb" in your build environment parallel to the existing build folder:
 
     source setup-environment build_fb
 
