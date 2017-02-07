@@ -16,3 +16,6 @@ If the DISTRO_FEATURES were changed during the last step, a clean build is neces
     source setup-environment build_fb
 
 This allows to share the same download folder for different builds.
+
+If you have chosen framebuffer, you might probably want to disable 
+the framebuffer console (prompt on the screen), see [[Qt5 on MarS Board]].
