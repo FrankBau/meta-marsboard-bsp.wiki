@@ -80,7 +80,7 @@ Use case: This is primarily a debugging aid.
 
     echo 0 > /sys/class/pwm/pwmchip3/export
 
-Each pwmchip represents a single pwm device on the iMX6. There are 4 pwm devices pwmchip0 .. pwmchip3, so PWM4 is the last.
+Each pwmchip represents a single pwm device on the iMX6. There are 4 pwm devices pwmchip0 .. pwmchip3, so PWM4 is the last. Each pwmchip implements exactly one pwm pin with the number 0, therefore the `echo 0`.
 
 ### Set PWM Period and Duty Cycle
 
