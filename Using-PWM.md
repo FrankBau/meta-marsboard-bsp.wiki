@@ -1,10 +1,10 @@
-Starting with commit 64701b8 (12 Dec 2016) all 4 PWMs are already enabled in the device tree
-and routed to pins 11, 9, 7, and 1 of header J10.
+**Starting with commit 64701b8 (12 Dec 2016) all 4 PWMs are already enabled in the device tree**
+**and routed to pins 11, 9, 7, and 1 of header J10.**
 
 Prerequisites: 
 * ready to [[Boot Linux]] on the MarS Board
 * Build Host with a [[bitbake shell]]
-* Basic knowlegde of the [[Device Tree]]
+* Basic knowledge of the [[Device Tree]]
 
 ## Extending the Device Tree for PWM4 function
 
