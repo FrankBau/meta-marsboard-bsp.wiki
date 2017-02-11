@@ -1,3 +1,5 @@
+Starting with commit 64701b8 (12 Dec 2016) all 4 PWMs are already enable in the device tree.
+
 Prerequisites: 
 * ready to [[Boot Linux]] on the MarS Board
 * Build Host with a [[bitbake shell]]
