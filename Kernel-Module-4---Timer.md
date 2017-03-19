@@ -1,5 +1,3 @@
-h1. My module version 4: timer
-
 Prerequisites: [[Kernel Module 3 - GPIO]]
 
 Goal:
