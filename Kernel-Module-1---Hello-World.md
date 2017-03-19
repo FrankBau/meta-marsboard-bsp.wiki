@@ -1,7 +1,6 @@
 ## My module version 1: "Hello world"
 
-Kernel modules are written in C, but the usual **library functions** like malloc, fopen, close, **must not be used**
- because their implementation is targeted to user space.
+Kernel modules are mostly written in C, but the usual **library functions** like malloc, fopen, close, **must not be used** because their implementation is targeted to user space.
 
 A working yocto development environment should be installed and the kernel already built (bitbake virtual/kernel).
 
