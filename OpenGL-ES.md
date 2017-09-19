@@ -2,7 +2,7 @@ i.MX& supports OpenGL ES Version 2 and 3, see https://github.com/danginsburg/ope
 
 If you are using the framebuffer backend instead of X11, use the following code instead of esUtil_X11.c:
 
-```
+```C
 //
 // Book:      OpenGL(R) ES 2.0 Programming Guide
 // Authors:   Aaftab Munshi, Dan Ginsburg, Dave Shreiner
