@@ -13,9 +13,9 @@ If you are using the framebuffer backend instead of X11, use the following code 
 //            http://www.opengles-book.com
 //
 
-// esUtil_X11.c
+// esUtil_FB.c
 //
-//    This file contains the LinuxX11 implementation of the windowing functions.
+//    This file contains the Linux implementation of the windowing functions using framebuffer backend.
 
 ///
 // Includes
