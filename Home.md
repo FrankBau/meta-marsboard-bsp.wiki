@@ -18,10 +18,10 @@ You might want to continue reading
 
 You might also check the **individual wiki** pages **listed on the right** and directly jump to your topic of interest.
 
-### Other MarS Board Ressources
+### Other MarS Board Resources
 
 * https://github.com/essensium-mind 
 
-### Other i.MX6 Yocto Ressorces
+### Other i.MX6 Yocto Resources
 
 http://trac.gateworks.com/wiki/Yocto
