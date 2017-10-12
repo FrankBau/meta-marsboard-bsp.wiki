@@ -5,7 +5,7 @@ Prerequisites:
 * MarS Board with a boot loader (U-Boot) that is configured to boot Linux from microSD card, see [[Build the U-Boot boot loader]] and [[Update U-Boot in SPI Flash]]
 
 [[Build a Linux image]] builds the image in the subfolder `$(BSPDIR)/build/tmp/deploy/images/marsboard`.
-The `core-imageminimal-marsboard.wic.gz` file is a compressed sector by sector copy of a bootable microSD card containing two partitions:
+The `core-image-minimal-marsboard.wic.gz` file is a compressed sector by sector copy of a bootable microSD card containing two partitions:
 * a boot (FAT) partition containing the Linux Kernel (zImage) and Device Tree Blob (*.dtb) 
 * a root (ext) partition containing the root file system.
 The partition sizes are as small as possible to fit on any microSD card. You may increase the rootfs partition size by setting `IMAGE_ROOTFS_EXTRA_SPACE` see [[Configure the image]].
