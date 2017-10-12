@@ -11,7 +11,11 @@ Sudo access is not needed for the Yocto build process, but the user on the build
 
 Check the [[Yocto Project]] documentation ["3. Setting Up to Use the Yocto Project"](http://www.yoctoproject.org/docs/latest/mega-manual/mega-manual.html) and install the packages needed for your distribution.
 
-In addition, you need to install the `repo` utiliy:
+In addition, you need to install the `repo` utiliy which might be available as a package:
+
+    sudo apt-get install repo
+
+If not, you may install it from the sources:
 
     mkdir ~/bin
     curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/bin/repo
@@ -26,10 +30,10 @@ The last instructions will setup the fsl-community-bsp (meta-)source code:
 
     mkdir mars
     cd mars
-    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b krogoth
+    repo init -u https://github.com/Freescale/fsl-community-bsp-platform -b pyro
     repo sync 
 
-The top level directory (in this example: mars) is called **BSPDIR** in yocto.
+The top level directory (in this example: mars) is called **BSPDIR** in Yocto.
 
 Note that one cannot move the directory tree to another top level directory later, because the absolute path will be hardcoded in nearly every build artefact. Choose BSPDIR carefully.
 
@@ -40,7 +44,7 @@ You may repeat `repo sync` later to stay in touch with remote updates. But, be c
 It's assumed you are in BSPDIR.
 
     cd sources
-    git clone -b krogoth https://github.com/FrankBau/meta-marsboard-bsp
+    git clone -b pyro https://github.com/FrankBau/meta-marsboard-bsp
 
 (Use the same branch as for the Freescale Community BSP)
 
@@ -48,33 +52,37 @@ This will create a `meta-marsboard-bsp` folder parallel to the existing `meta-*`
 
 Now, return to the BSPDIR and enter
 
-      MACHINE=marsboard source setup-environment build
+      MACHINE=marsboard DISTRO=fslc-framebuffer source setup-environment build
 
 This will create a `build` folder where all build artefacts will be created. That folder also contains
-some configuration fiiles which need to be adapted next.
+some configuration files which need to be adapted next.
 
 Goto the `build` folder and edit the `bblayers.conf` file in the `conf` subfolder. In the `bblayers.conf` file, add a last line to the list of layer describing the `meta-marsboard-bsp` layer as follows:
 
-      ${BSPDIR}/sources/meta-fsl-arm \
-      ${BSPDIR}/sources/meta-fsl-arm-extra \
-      ${BSPDIR}/sources/meta-fsl-demos \  
-      ${BSPDIR}/sources/meta-marsboard-bsp \
-    "
+```
+BBLAYERS = " \
+  ${BSPDIR}/sources/poky/meta \
+  ${BSPDIR}/sources/poky/meta-poky \
+  \
+  ${BSPDIR}/sources/meta-openembedded/meta-oe \
+  ${BSPDIR}/sources/meta-openembedded/meta-multimedia \
+  \
+  ${BSPDIR}/sources/meta-freescale \
+  ${BSPDIR}/sources/meta-freescale-3rdparty \
+  ${BSPDIR}/sources/meta-freescale-distro \
+  \
+  ${BSPDIR}/sources/meta-marsboard-bsp \
+"
+```
 
 There is another important file in the `conf` subfolder: `local.conf`. It contains many settings (like the `MACHINE` name) and may also be used to add more packages to images. 
 
 Check resp. change the machine definition in `local.conf`. It should be:
 
-      MACHINE ??= 'marsboard'
-
-This is also the right moment to change DISTRO_FEATURES. This depends on your project.
-For example, I prefer to use a plain framebuffer for HDMI output, not a windowing system.
-to achieve this, add a line:
-
-    # we are using framebuffer but no windowing system
-    DISTRO_FEATURES_remove = "x11 wayland"
-
-You may change DISTRO_FEATURES later. But, after changing it, a clean build of all packages is required because certain DISTRO_FEATURES trigger reconfiguration of many packages.
+```
+MACHINE ??= 'marsboard'
+DISTRO ?= 'fslc-framebuffer'
+```
 
 Now you are ready to build a first Linux image from the build folder:
 
