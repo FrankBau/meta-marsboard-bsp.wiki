@@ -30,7 +30,7 @@ Note: The SPI-Flash layout is described in the [U-Boot board specific header fil
 The first line is only needed if the environment was erased. Replace the question marks by a valid MAC address, e.g. the one you printed out earlier.
 
     setenv ethaddr "00:30:d5:00:10:06"
-    setenv bootargs "console=ttymxc1,115200 rw root=/dev/mmcblk1p2 rootwait ethaddr=$ethaddr"
+    setenv bootargs "console=ttymxc1,115200 rw root=/dev/mmcblk1p2 rootwait consoleblank=0 ethaddr=$ethaddr"
     setenv bootcmd "mmc rescan; fatload mmc 0:1 0x10800000 /zimage; fatload mmc 0:1 0x12000000 /imx6q-marsboard.dtb; bootz 0x10800000 - 0x12000000"
     saveenv
     boot
