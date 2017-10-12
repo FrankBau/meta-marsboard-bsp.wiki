@@ -1,4 +1,4 @@
-A desktop Linux **build host** is needed for cross-compilation and building all packages and the embedded Linux image. For reference, Ubuntu 14.04 on a 64-Bit machine with i7 quad-core CPU, 32 GB of main memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more on this machine.
+A desktop Linux **build host** is needed for cross-compilation and building all packages and the embedded Linux image. For reference, Ubuntu 16.04 on a 64-Bit machine with i7 quad-core CPU, 32 GB of main memory and two fast SDDs was used. Expect 30 to 90 GB of disk space for a clean build which may last 2 hours or more on this machine.
 
 Using a fast laptop is also possible. Using a *virtual machine* is nearly impossible because the build process needs fast CPUs, lots of memory and a fast disk.  
 
