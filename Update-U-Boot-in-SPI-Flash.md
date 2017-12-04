@@ -5,7 +5,7 @@ Note: **this voids your warranty**. You might want to save the original U-Boot f
 ### Prerequisites
 
 * [[MarS Board]] in USB-OTG Bootmode [[USB-OTG Boot]]
-* A `u-boot.im x` file, see [[Build the U-Boot boot loader]]
+* A `u-boot.imx` file, see [[Build the U-Boot boot loader]]
 * The `imx_usb_loader` tool from Boundary Devices installed on your build host (You can download and build it from https://github.com/boundarydevices/imx_usb_loader)
 
 ### Procedure
