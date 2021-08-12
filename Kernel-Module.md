@@ -52,7 +52,7 @@ Next, we will compile our first module: [Hello World](Kernel Module Hello World)
 * A. Rubini, J. Corbet; "Linux-Gerätetreiber" http://www.oreilly.de/german/freebooks/linuxdrive2ger/book1.html
 * A. Rubini, J. Corbet; "Linux Device Drivers" 3rd ed. (LDD3) http://lwn.net/Kernel/LDD3/
 * LDD3 examples adapted to newer 3.x kernels: https://github.com/martinezjavier/ldd3
-* The Linux Kernel Module Programming Guide http://tldp.org/LDP/lkmpg/2.6/html/
+* The Linux Kernel Module Programming Guide https://sysprog21.github.io/lkmpg/
 * The Linux Kernel API https://www.kernel.org/doc/htmldocs/kernel-api/index.html
 * Kernel Source Code Cross Reference: http://lxr.free-electrons.com/
 
